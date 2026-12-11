@@ -1,0 +1,211 @@
+{
+ "workload": "pact-bench",
+ "base_commit": "02fc2a1",
+ "verify_common": "cargo test -q && ! cargo build --all-targets 2>&1 | grep -q '^warning'",
+ "ids": "pb-c* (chain), pb-i* (independent), pb-s* (shared file): chosen so the chain head sorts first, which makes the t=0 choice the same in both arms of Experiment B",
+ "tasks": [
+  {
+   "id": "pb-c1",
+   "depends_on": [],
+   "est_min": 1.5,
+   "budget_usd": 1,
+   "files": [
+    "src/expr/token.rs"
+   ],
+   "objective": "In src/expr/token.rs: `#[derive(Debug, Clone, PartialEq)] pub enum Token { Num(f64), Plus, Minus, Star, Slash, LParen, RParen }` and `pub fn tokenize(src: &str) -> Result<Vec<Token>, String>`. Whitespace is skipped; a number is digits with at most one '.', e.g. 3 or 2.5; any other character is an Err naming it.",
+   "acceptance": "tokenize(\"3 + 2.5*(1-4)\") gives the 9 tokens in order; tokenize(\"2 $ 3\") is an Err mentioning '$'.",
+   "test": "expr::token::tests::tokenizes_numbers_and_operators",
+   "class": "chain"
+  },
+  {
+   "id": "pb-c2",
+   "depends_on": [
+    "pb-c1"
+   ],
+   "est_min": 1.5,
+   "budget_usd": 1,
+   "files": [
+    "src/expr/parse.rs"
+   ],
+   "objective": "In src/expr/parse.rs, using crate::expr::token::Token: `#[derive(Debug, Clone, Copy, PartialEq)] pub enum Op { Add, Sub, Mul, Div }`, `#[derive(Debug, Clone, PartialEq)] pub enum Expr { Num(f64), Neg(Box<Expr>), Bin(Box<Expr>, Op, Box<Expr>) }` and `pub fn parse(tokens: &[Token]) -> Result<Expr, String>`: * and / bind tighter than + and -, all left-associative, unary minus, parentheses; leftover or missing tokens are an Err.",
+   "acceptance": "1+2*3 parses as Bin(1, Add, Bin(2, Mul, 3)); (1+2)*3 as Bin(Bin(1, Add, 2), Mul, 3); 1-2-3 is left-associative; -2 is Neg; \"1 +\" and \"(1\" are Errs.",
+   "test": "expr::parse::tests::respects_precedence_and_parentheses",
+   "class": "chain"
+  },
+  {
+   "id": "pb-c3",
+   "depends_on": [
+    "pb-c2"
+   ],
+   "est_min": 1.5,
+   "budget_usd": 1,
+   "files": [
+    "src/expr/eval.rs"
+   ],
+   "objective": "In src/expr/eval.rs, using crate::expr::parse::{Expr, Op}: `pub fn eval(e: &Expr) -> Result<f64, String>`. Division by zero is an Err(\"division by zero\").",
+   "acceptance": "the tree of (1+2)*3 evaluates to 9; -(4/2) to -2; 1/0 is Err(\"division by zero\").",
+   "test": "expr::eval::tests::evaluates_and_rejects_division_by_zero",
+   "class": "chain"
+  },
+  {
+   "id": "pb-c4",
+   "depends_on": [
+    "pb-c3"
+   ],
+   "est_min": 1.5,
+   "budget_usd": 1,
+   "files": [
+    "src/expr/show.rs"
+   ],
+   "objective": "In src/expr/show.rs, using crate::expr::parse::{Expr, Op}: `pub fn show(e: &Expr) -> String` prints an expression with single spaces around binary operators and only the parentheses its structure needs. Whole numbers print without a decimal point (3, not 3.0).",
+   "acceptance": "show of the trees for (1+2)*3, 1+2*3, 1-(2-3), -(1+2) and 2.5 prints \"(1 + 2) * 3\", \"1 + 2 * 3\", \"1 - (2 - 3)\", \"-(1 + 2)\" and \"2.5\".",
+   "test": "expr::show::tests::prints_with_minimal_parentheses",
+   "class": "chain"
+  },
+  {
+   "id": "pb-c5",
+   "depends_on": [
+    "pb-c4"
+   ],
+   "est_min": 1.5,
+   "budget_usd": 1,
+   "files": [
+    "src/expr/run.rs"
+   ],
+   "objective": "In src/expr/run.rs: `pub fn run(src: &str) -> String`, which tokenizes, parses, evaluates and shows the input, returning \"<shown> = <value>\" (the value printed like show prints numbers), or \"error: <message>\" from whichever step failed.",
+   "acceptance": "run(\"(1+2) * 3\") is \"(1 + 2) * 3 = 9\"; run(\"1/0\") is \"error: division by zero\"; run(\"2 $\") starts with \"error: \".",
+   "test": "expr::run::tests::runs_a_line_end_to_end",
+   "class": "chain"
+  },
+  {
+   "id": "pb-s1",
+   "depends_on": [],
+   "est_min": 1.0,
+   "budget_usd": 1,
+   "files": [
+    "src/text.rs"
+   ],
+   "objective": "Append to src/text.rs (two other tasks append to it too; keep your code in one block at the end, with its own test module named as below, and change nothing else in the file): `pub fn word_count(s: &str) -> usize`, counting maximal runs of non-whitespace.",
+   "acceptance": "\"\" is 0, \"  a  b\\tc\\n\" is 3.",
+   "test": "text::tests_word_count::counts_words",
+   "class": "shared"
+  },
+  {
+   "id": "pb-s2",
+   "depends_on": [],
+   "est_min": 1.0,
+   "budget_usd": 1,
+   "files": [
+    "src/text.rs"
+   ],
+   "objective": "Append to src/text.rs (two other tasks append to it too; keep your code in one block at the end, with its own test module named as below, and change nothing else in the file): `pub fn is_palindrome(s: &str) -> bool`, ignoring case and every non-alphanumeric character.",
+   "acceptance": "\"A man, a plan, a canal: Panama\" is true, \"pact\" is false, \"\" is true.",
+   "test": "text::tests_palindrome::ignores_case_and_punctuation",
+   "class": "shared"
+  },
+  {
+   "id": "pb-s3",
+   "depends_on": [],
+   "est_min": 1.0,
+   "budget_usd": 1,
+   "files": [
+    "src/text.rs"
+   ],
+   "objective": "Append to src/text.rs (two other tasks append to it too; keep your code in one block at the end, with its own test module named as below, and change nothing else in the file): `pub fn caesar(s: &str, shift: i32) -> String`, shifting ASCII letters by `shift` (negative allowed, wrapping), keeping case, leaving everything else unchanged.",
+   "acceptance": "caesar(\"Hello, World!\", 3) is \"Khoor, Zruog!\"; caesar(\"abc\", -1) is \"zab\"; shifting by 26 is the identity.",
+   "test": "text::tests_caesar::shifts_and_wraps",
+   "class": "shared"
+  },
+  {
+   "id": "pb-i1",
+   "depends_on": [],
+   "est_min": 1.0,
+   "budget_usd": 1,
+   "files": [
+    "src/ind/luhn.rs"
+   ],
+   "objective": "In src/ind/luhn.rs: `pub fn luhn_valid(s: &str) -> bool`: spaces are ignored, any other non-digit makes it false, and fewer than two digits is false.",
+   "acceptance": "\"4539 3195 0343 6467\" is true, \"8273 1232 7352 0569\" is false, \"0\" is false.",
+   "test": "ind::luhn::tests::accepts_valid_numbers_and_rejects_others",
+   "class": "independent"
+  },
+  {
+   "id": "pb-i2",
+   "depends_on": [],
+   "est_min": 1.0,
+   "budget_usd": 1,
+   "files": [
+    "src/ind/roman.rs"
+   ],
+   "objective": "In src/ind/roman.rs: `pub fn to_roman(n: u32) -> Option<String>`, in standard subtractive form, for 1..=3999; None outside.",
+   "acceptance": "1994 is \"MCMXCIV\", 4 is \"IV\", 3999 is \"MMMCMXCIX\", 0 and 4000 are None.",
+   "test": "ind::roman::tests::converts_and_bounds",
+   "class": "independent"
+  },
+  {
+   "id": "pb-i3",
+   "depends_on": [],
+   "est_min": 1.0,
+   "budget_usd": 1,
+   "files": [
+    "src/ind/rle.rs"
+   ],
+   "objective": "In src/ind/rle.rs: `pub fn encode(s: &str) -> String` (run-length: \"aaab\" -> \"3a1b\") and `pub fn decode(s: &str) -> Option<String>` (None on malformed input such as \"a3\" or \"3\").",
+   "acceptance": "decode(encode(x)) == Some(x) for \"\", \"aaab\" and \"abcccccccccccd\"; decode(\"a3\") is None.",
+   "test": "ind::rle::tests::round_trips",
+   "class": "independent"
+  },
+  {
+   "id": "pb-i4",
+   "depends_on": [],
+   "est_min": 1.0,
+   "budget_usd": 1,
+   "files": [
+    "src/ind/semver.rs"
+   ],
+   "objective": "In src/ind/semver.rs: `#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)] pub struct Version { pub major: u64, pub minor: u64, pub patch: u64 }` with `pub fn parse(s: &str) -> Option<Version>` for exactly three dot-separated numbers.",
+   "acceptance": "parse(\"1.10.0\") > parse(\"1.9.9\"); \"1.2\", \"1.2.x\" and \"1.2.3.4\" are None.",
+   "test": "ind::semver::tests::parses_and_orders",
+   "class": "independent"
+  },
+  {
+   "id": "pb-i5",
+   "depends_on": [],
+   "est_min": 1.0,
+   "budget_usd": 1,
+   "files": [
+    "src/ind/duration.rs"
+   ],
+   "objective": "In src/ind/duration.rs: `pub fn parse_duration(s: &str) -> Option<u64>`: seconds in a string of number+unit pairs with units h, m, s, each at most once and in that order.",
+   "acceptance": "\"1h30m\" is 5400, \"45s\" is 45, \"2m5s\" is 125; \"\", \"5\", \"1m1h\" and \"1x\" are None.",
+   "test": "ind::duration::tests::parses_compound_units",
+   "class": "independent"
+  },
+  {
+   "id": "pb-i6",
+   "depends_on": [],
+   "est_min": 1.0,
+   "budget_usd": 1,
+   "files": [
+    "src/ind/isbn.rs"
+   ],
+   "objective": "In src/ind/isbn.rs: `pub fn isbn10_valid(s: &str) -> bool`: hyphens are ignored, the last character may be X (10), the weighted sum must be divisible by 11.",
+   "acceptance": "\"0-306-40615-2\" and \"0-8044-2957-X\" are true; \"0-306-40615-3\" and \"123\" are false.",
+   "test": "ind::isbn::tests::checks_isbn10",
+   "class": "independent"
+  },
+  {
+   "id": "pb-i7",
+   "depends_on": [],
+   "est_min": 1.0,
+   "budget_usd": 1,
+   "files": [
+    "src/ind/base36.rs"
+   ],
+   "objective": "In src/ind/base36.rs: `pub fn to_base36(n: u64) -> String` (lower case, \"0\" for zero) and `pub fn from_base36(s: &str) -> Option<u64>` (either case; None on empty, invalid or overflowing input).",
+   "acceptance": "round trip of 0, 35, 36 and u64::MAX; from_base36(\"Z\") is Some(35); from_base36(\"!\") is None.",
+   "test": "ind::base36::tests::round_trips",
+   "class": "independent"
+  }
+ ]
+}
