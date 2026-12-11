@@ -5,4 +5,6 @@
 
 pub mod expr;
 pub mod ind;
+pub mod reg;
+pub mod sem;
 pub mod text;
