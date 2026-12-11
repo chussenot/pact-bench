@@ -1,0 +1,96 @@
+## wt list
+  Branch  Status       @±        ^↕        ^…±     Remote⇅  Path  Commit    Age  Message
+@ main        ^                                             .     964a4ff   now  Merge pb-i06 into main
+
+○ Showing 1 worktree
+## leases
+no active leases
+## main
+964a4ff Merge pb-i06 into main | orch
+01d0a3b Merge pb-i04 into main | orch
+efb613b Merge pb-i02 into main | orch
+0820ad5 feat(ind): run-length encode/decode | pb-i03
+3940ec4 feat(ind): add isbn10_valid | pb-i06
+7190023 feat(ind): semver Version type and strict three-part parse | pb-i04
+a8921e2 feat(ind): add to_roman for 1..=3999 | pb-i02
+6eff9b9 feat(ind): parse_duration for h/m/s compound strings | pb-i05
+7114c83 feat(ind): add luhn_valid checksum | pb-i01
+05031f4 chore: worktrunk config for the pact-02v.1 field run | 
+b3d4ef0 chore(pact): sync the coordination protocol block | 
+c03f73d fix: one slot per shared-file task in src/text.rs, no union merge | 
+02fc2a1 feat: pact-bench workload skeleton, every task's module declared and empty | 
+## audit commit-correlation (since 29s)
+commit-correlation: scanned 33 event(s)
+  9 commit(s) carry a Pact-Agent trailer, 0 do not
+no concurrent write landed, no commit fell outside every hold's window, and every attributed commit was made by an agent that held the path
+
+12 hold(s) correlated by their recorded HEAD range — an exact commit set per hold, not a timestamp window
+
+6 hold(s) closed with no commit landing in their window (informational, not counted as a finding — a read-only lease produces no commit):
+  .pact/internal/merge-to-main             pb-i01           2026-12-11T14:32:14.203076281+00:00 -> 2026-12-11T14:32:14.377242065+00:00
+  .pact/internal/merge-to-main             pb-i05           2026-12-11T14:32:14.654669339+00:00 -> 2026-12-11T14:32:15.644120497+00:00
+  .pact/internal/merge-to-main             pb-i03           2026-12-11T14:32:16.935804409+00:00 -> 2026-12-11T14:32:17.559056555+00:00
+  .pact/internal/merge-to-main             orch             2026-12-11T14:32:19.817009146+00:00 -> 2026-12-11T14:32:20.745379021+00:00
+  .pact/internal/merge-to-main             orch             2026-12-11T14:32:20.903978054+00:00 -> 2026-12-11T14:32:21.861297069+00:00
+  .pact/internal/merge-to-main             orch             2026-12-11T14:32:22.039015217+00:00 -> 2026-12-11T14:32:23.023677924+00:00
+
+attribution (nothing here fails a check)
+  orch                     claude-code, branch main
+  pb-i01                   claude-code, model claude-sonnet-5-5 (declared), branch main
+  pb-i02                   claude-code, model claude-sonnet-5-5 (declared), branch pb-i02
+  pb-i03                   claude-code, model claude-sonnet-5-5 (declared), branch main
+  pb-i04                   claude-code, model claude-sonnet-5-5 (declared), branch pb-i04
+  pb-i05                   claude-code, model claude-sonnet-5-5 (declared), branch main
+  pb-i06                   claude-code, model claude-sonnet-5-5 (declared), branch pb-i06
+## audit topology (since 29s)
+topology: scanned 33 event(s)
+  expected worktrees; 0 event(s) carry no invocation context (written before pact recorded it)
+  9 event(s) excused from the main checkout by --allow-main
+
+TOPOLOGY MISMATCH: 3 event(s) invoked from "main", which --expect worktrees does not allow
+
+The run did not use the topology it was asked to. Under an orchestrated-wave fleet 
+this usually means agents edited in their worktrees but ran pact from the main 
+checkout, so the lease/edit binding rests on convention — see 
+docs/fleet-patterns.md.
+
+attribution (nothing here fails a check)
+  orch                     claude-code, branch main
+  pb-i01                   claude-code, model claude-sonnet-5-5 (declared), branch main
+  pb-i02                   claude-code, model claude-sonnet-5-5 (declared), branch pb-i02
+  pb-i03                   claude-code, model claude-sonnet-5-5 (declared), branch main
+  pb-i04                   claude-code, model claude-sonnet-5-5 (declared), branch pb-i04
+  pb-i05                   claude-code, model claude-sonnet-5-5 (declared), branch main
+  pb-i06                   claude-code, model claude-sonnet-5-5 (declared), branch pb-i06
+## doctor
+✓ git repo: /home/chussenot/Documents/chussenot/pb-runs/wt-field/repo
+✓ .pact/ present: present at /home/chussenot/Documents/chussenot/pb-runs/wt-field/repo/.pact
+✓ worktree: not a worktree (ordinary checkout)
+✓ coordination scope: shared (default) — state at /home/chussenot/Documents/chussenot/pb-runs/wt-field/repo/.pact
+✓ state placement: plain — repo root (.git is a directory)
+✓ state dir writable: /home/chussenot/Documents/chussenot/pb-runs/wt-field/repo/.pact is writable
+✓ state dir isolation: PACT_STATE_DIR is not set — not applicable
+✓ worktree schema marker: no worktrees here — not applicable
+✓ worktree carries copied state: not a linked worktree — not applicable
+✓ attribution: agent=orch, harness=claude-code, model=<absent, declare with PACT_MODEL>, harness_session=4ddbb9b8-5670-4909-9bf0-f0dcc70acc8d, harness_subagent=<absent, set PACT_HARNESS_SUBAGENT — no harness exposes this>, branch=main, worktree=<absent, no linked worktrees here>
+✓ fleet liveness: no live leases — nothing is being held here
+✓ retry budget: policy.retry-max not set: no retry budget to check (`pact context set policy.retry-max <n>`)
+! event log survives a clone: .pact/events.jsonl is ignored by .gitignore:2:/.pact/, so every clone of this repo starts with NO record of who held what. Leases, waits and read cursors are runtime state and SHOULD stay ignored; this file is one of the two pact cannot derive. Re-run `pact init` to narrow the rule.
+✓ message store survives a clone: .pact/messages.jsonl is not ignored and not yet committed — commit it and it travels
+✓ AGENTS.md block current: up to date
+✓ no duplicated instruction blocks: no repeated heading found outside pact's own block
+✓ CLAUDE.md reaches the protocol: imports AGENTS.md
+✓ other instruction files current: none present
+✓ protocol files reach a clone: tracked or committable
+✓ write-set symlinks: no managed file is a symlink escaping the repository
+✓ otel export: built in, off (no OTEL_EXPORTER_OTLP_ENDPOINT)
+✓ one Beads store: no conflicting store
+✓ Beads CLI: bd (bd version 1.3.4 (7ef2fd05e)), attributes writes to the acting agent (--actor)
+✓ Beads actor attribution: no .beads/interactions.jsonl — not applicable
+✓ Beads audit sidecar: no .beads/ — not applicable
+✓ stale leases: 0 stale (`pact lease ls` collects them)
+✓ corrupt leases: none
+✓ orphaned staging files: none
+✓ stale wait markers: none
+
+all checks passed, 1 warning

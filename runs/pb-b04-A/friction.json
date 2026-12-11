@@ -1,0 +1,3976 @@
+{
+  "command": "friction",
+  "schema": 1,
+  "repo": "/home/chussenot/Documents/chussenot/pb-runs/pb-b04-A/repo",
+  "window": {
+    "since": "2026-12-11T09:59:21.457Z",
+    "until": "2026-12-11T10:04:04Z"
+  },
+  "gap_secs": 7200,
+  "sources": {
+    "events_path": "/home/chussenot/Documents/chussenot/pb-runs/pb-b04-A/repo/.pact/events.jsonl",
+    "events": 106,
+    "events_in_window": 99,
+    "event_parse_failures": 0,
+    "retention": {
+      "state": "bounded-retention",
+      "line_count": 106,
+      "max_lines": 5000,
+      "keep_lines": 4000,
+      "note": "pact keeps the last 4000 rows once the file passes 5000 and marks nothing; earlier history may have been removed, and nothing here can show whether it was"
+    },
+    "messages_path": "/home/chussenot/Documents/chussenot/pb-runs/pb-b04-A/repo/.pact/messages.jsonl",
+    "messages_present": true,
+    "messages_in_window": 4,
+    "read_receipts": true,
+    "plan": "present",
+    "transcripts": 15,
+    "transcripts_keyed": 0,
+    "transcripts_inferred": 15,
+    "transcripts_unattributed": 0
+  },
+  "runs": [
+    {
+      "index": 1,
+      "run": "pb-b04-A",
+      "start": "2026-12-11T09:59:26.957892106Z",
+      "end": "2026-12-11T10:02:04.520942604Z",
+      "wall_secs": 157,
+      "events": 99,
+      "agents": {
+        "w-pb-c01": {
+          "first": "2026-12-11T09:59:27.186586423Z",
+          "last": "2026-12-11T09:59:35.987394137Z",
+          "events": 3
+        },
+        "w-pb-c02": {
+          "first": "2026-12-11T09:59:46.216356527Z",
+          "last": "2026-12-11T10:00:00.207584262Z",
+          "events": 4
+        },
+        "w-pb-c03": {
+          "first": "2026-12-11T10:00:11.461701796Z",
+          "last": "2026-12-11T10:00:19.429865257Z",
+          "events": 4
+        },
+        "w-pb-c04": {
+          "first": "2026-12-11T10:00:30.706743452Z",
+          "last": "2026-12-11T10:00:43.492263569Z",
+          "events": 4
+        },
+        "w-pb-c05": {
+          "first": "2026-12-11T10:01:25.646260125Z",
+          "last": "2026-12-11T10:01:30.712530125Z",
+          "events": 4
+        },
+        "w-pb-i01": {
+          "first": "2026-12-11T09:59:26.957892106Z",
+          "last": "2026-12-11T09:59:32.529697002Z",
+          "events": 3
+        },
+        "w-pb-i02": {
+          "first": "2026-12-11T09:59:44.250997777Z",
+          "last": "2026-12-11T09:59:51.558268351Z",
+          "events": 3
+        },
+        "w-pb-i03": {
+          "first": "2026-12-11T10:00:02.563094550Z",
+          "last": "2026-12-11T10:00:12.366769157Z",
+          "events": 3
+        },
+        "w-pb-i04": {
+          "first": "2026-12-11T10:00:27.227299044Z",
+          "last": "2026-12-11T10:00:34.826944156Z",
+          "events": 3
+        },
+        "w-pb-i05": {
+          "first": "2026-12-11T10:00:45.811792683Z",
+          "last": "2026-12-11T10:00:54.299401483Z",
+          "events": 3
+        },
+        "w-pb-i06": {
+          "first": "2026-12-11T10:00:55.442775273Z",
+          "last": "2026-12-11T10:01:04.569294964Z",
+          "events": 3
+        },
+        "w-pb-i07": {
+          "first": "2026-12-11T10:01:06.028766766Z",
+          "last": "2026-12-11T10:01:15.421269070Z",
+          "events": 3
+        },
+        "w-pb-s01": {
+          "first": "2026-12-11T10:01:16.873760803Z",
+          "last": "2026-12-11T10:01:27.464806760Z",
+          "events": 3
+        },
+        "w-pb-s02": {
+          "first": "2026-12-11T10:01:39.174335466Z",
+          "last": "2026-12-11T10:01:46.971703269Z",
+          "events": 3
+        },
+        "w-pb-s03": {
+          "first": "2026-12-11T10:01:41.960147284Z",
+          "last": "2026-12-11T10:01:57.678986953Z",
+          "events": 8
+        },
+        "xb-orch": {
+          "first": "2026-12-11T09:59:37.588742835Z",
+          "last": "2026-12-11T10:02:04.520942604Z",
+          "events": 45
+        }
+      },
+      "agent_span_secs": 277,
+      "peak_concurrency": 3,
+      "completion_order": [
+        "w-pb-i01",
+        "w-pb-c01",
+        "w-pb-i02",
+        "w-pb-c02",
+        "w-pb-i03",
+        "w-pb-c03",
+        "w-pb-i04",
+        "w-pb-c04",
+        "w-pb-i05",
+        "w-pb-i06",
+        "w-pb-i07",
+        "w-pb-s01",
+        "w-pb-c05",
+        "w-pb-s02",
+        "w-pb-s03",
+        "xb-orch"
+      ],
+      "critical_path": {
+        "status": "estimated",
+        "basis": "plan-edges",
+        "chain": [
+          "w-pb-c05",
+          "w-pb-c04",
+          "w-pb-c03",
+          "w-pb-c02",
+          "w-pb-c01"
+        ],
+        "beads": [
+          "pb-c05",
+          "pb-c04",
+          "pb-c03",
+          "pb-c02",
+          "pb-c01"
+        ],
+        "note": "reconstructed from the plan's dependency edges, not recorded by the run: no lease wait chains into the last finisher. It assumes the plan's edges were the real dependencies, and a cap on concurrent agents is invisible to it",
+        "accounting": {
+          "duration": {
+            "value": 129.313,
+            "unit": "seconds",
+            "kind": "estimated",
+            "sources": [
+              "ledger",
+              "plan.json",
+              "merged-row"
+            ],
+            "coverage": {
+              "observed": 5,
+              "eligible": 5,
+              "population": "steps on the critical path"
+            },
+            "limitations": []
+          },
+          "work": {
+            "value": 48.549,
+            "unit": "seconds",
+            "kind": "estimated",
+            "sources": [
+              "ledger",
+              "plan.json",
+              "merged-row"
+            ],
+            "coverage": {
+              "observed": 5,
+              "eligible": 5,
+              "population": "steps on the critical path"
+            },
+            "limitations": [
+              "bounds of each step's observed activity (first row to last release), not continuous work: an agent may have worked before its first row"
+            ]
+          },
+          "wait": {
+            "value": 28.354,
+            "unit": "seconds",
+            "kind": "estimated",
+            "sources": [
+              "ledger",
+              "plan.json",
+              "merged-row"
+            ],
+            "coverage": {
+              "observed": 5,
+              "eligible": 5,
+              "population": "steps on the critical path"
+            },
+            "limitations": [
+              "only lease waits and released-but-not-merged intervals count as evidence; any other wait is in unattributed",
+              "released-but-not-merged includes the merge verification run (the integrator's work) and anything the worker did after its last release"
+            ]
+          },
+          "unattributed": {
+            "value": 52.41,
+            "unit": "seconds",
+            "kind": "estimated",
+            "sources": [
+              "ledger",
+              "plan.json",
+              "merged-row"
+            ],
+            "coverage": {
+              "observed": 5,
+              "eligible": 5,
+              "population": "steps on the critical path"
+            },
+            "limitations": [
+              "time no record explains: agent start-up, reading before the first lease, model time; never read as idle"
+            ]
+          },
+          "start_delay": {
+            "value": 52.406,
+            "unit": "seconds",
+            "kind": "estimated",
+            "sources": [
+              "ledger",
+              "plan.json",
+              "merged-row"
+            ],
+            "coverage": {
+              "observed": 4,
+              "eligible": 5,
+              "population": "steps on the critical path"
+            },
+            "limitations": [
+              "not a dispatch delay: nothing records when the agent was started; this time is inside unattributed unless a record covers it",
+              "a step with no recorded dependency has no ready time"
+            ]
+          },
+          "merge_delay": {
+            "value": 28.349,
+            "unit": "seconds",
+            "kind": "estimated",
+            "sources": [
+              "ledger",
+              "plan.json",
+              "merged-row"
+            ],
+            "coverage": {
+              "observed": 5,
+              "eligible": 5,
+              "population": "steps on the critical path"
+            },
+            "limitations": [
+              "last release → landing; counted inside wait"
+            ]
+          }
+        }
+      },
+      "verification": {
+        "merged_rows": {
+          "value": 15,
+          "unit": "count",
+          "kind": "observed",
+          "sources": [
+            "merged-row"
+          ],
+          "coverage": {
+            "observed": 15,
+            "eligible": 15,
+            "population": "merge-mutex acquires in the run"
+          },
+          "limitations": []
+        },
+        "verdicts": {
+          "verified": 15
+        },
+        "verify_secs_total": {
+          "value": 6.533,
+          "unit": "seconds",
+          "kind": "derived",
+          "sources": [
+            "merged-row"
+          ],
+          "coverage": {
+            "observed": 15,
+            "eligible": 15,
+            "population": "merged rows in the run"
+          },
+          "limitations": []
+        },
+        "merges": [
+          {
+            "line": 15,
+            "at": "2026-12-11T09:59:38.425247695Z",
+            "verdict": "verified",
+            "branches": [
+              "cc/pb-i01-1"
+            ],
+            "beads": [
+              "pb-i01"
+            ],
+            "verify_secs": 0.382
+          },
+          {
+            "line": 18,
+            "at": "2026-12-11T09:59:41.418273078Z",
+            "verdict": "verified",
+            "branches": [
+              "cc/pb-c01-1"
+            ],
+            "beads": [
+              "pb-c01"
+            ],
+            "verify_secs": 0.432
+          },
+          {
+            "line": 26,
+            "at": "2026-12-11T09:59:56.442048722Z",
+            "verdict": "verified",
+            "branches": [
+              "cc/pb-i02-1"
+            ],
+            "beads": [
+              "pb-i02"
+            ],
+            "verify_secs": 0.423
+          },
+          {
+            "line": 32,
+            "at": "2026-12-11T10:00:05.431979441Z",
+            "verdict": "verified",
+            "branches": [
+              "cc/pb-c02-1"
+            ],
+            "beads": [
+              "pb-c02"
+            ],
+            "verify_secs": 0.435
+          },
+          {
+            "line": 41,
+            "at": "2026-12-11T10:00:20.425710494Z",
+            "verdict": "verified",
+            "branches": [
+              "cc/pb-i03-1"
+            ],
+            "beads": [
+              "pb-i03"
+            ],
+            "verify_secs": 0.425
+          },
+          {
+            "line": 44,
+            "at": "2026-12-11T10:00:25.368129547Z",
+            "verdict": "verified",
+            "branches": [
+              "cc/pb-c03-1"
+            ],
+            "beads": [
+              "pb-c03"
+            ],
+            "verify_secs": 0.395
+          },
+          {
+            "line": 52,
+            "at": "2026-12-11T10:00:40.437320122Z",
+            "verdict": "verified",
+            "branches": [
+              "cc/pb-i04-1"
+            ],
+            "beads": [
+              "pb-i04"
+            ],
+            "verify_secs": 0.491
+          },
+          {
+            "line": 58,
+            "at": "2026-12-11T10:00:49.434996590Z",
+            "verdict": "verified",
+            "branches": [
+              "cc/pb-c04-1"
+            ],
+            "beads": [
+              "pb-c04"
+            ],
+            "verify_secs": 0.437
+          },
+          {
+            "line": 64,
+            "at": "2026-12-11T10:01:00.419327332Z",
+            "verdict": "verified",
+            "branches": [
+              "cc/pb-i05-1"
+            ],
+            "beads": [
+              "pb-i05"
+            ],
+            "verify_secs": 0.423
+          },
+          {
+            "line": 70,
+            "at": "2026-12-11T10:01:11.426394991Z",
+            "verdict": "verified",
+            "branches": [
+              "cc/pb-i06-1"
+            ],
+            "beads": [
+              "pb-i06"
+            ],
+            "verify_secs": 0.443
+          },
+          {
+            "line": 76,
+            "at": "2026-12-11T10:01:20.444435729Z",
+            "verdict": "verified",
+            "branches": [
+              "cc/pb-i07-1"
+            ],
+            "beads": [
+              "pb-i07"
+            ],
+            "verify_secs": 0.447
+          },
+          {
+            "line": 85,
+            "at": "2026-12-11T10:01:33.474397633Z",
+            "verdict": "verified",
+            "branches": [
+              "cc/pb-s01-1"
+            ],
+            "beads": [
+              "pb-s01"
+            ],
+            "verify_secs": 0.451
+          },
+          {
+            "line": 88,
+            "at": "2026-12-11T10:01:36.500329023Z",
+            "verdict": "verified",
+            "branches": [
+              "cc/pb-c05-1"
+            ],
+            "beads": [
+              "pb-c05"
+            ],
+            "verify_secs": 0.458
+          },
+          {
+            "line": 100,
+            "at": "2026-12-11T10:01:53.551702596Z",
+            "verdict": "verified",
+            "branches": [
+              "cc/pb-s02-1"
+            ],
+            "beads": [
+              "pb-s02"
+            ],
+            "verify_secs": 0.464
+          },
+          {
+            "line": 105,
+            "at": "2026-12-11T10:02:04.518075848Z",
+            "verdict": "verified",
+            "branches": [
+              "cc/pb-s03-1"
+            ],
+            "beads": [
+              "pb-s03"
+            ],
+            "verify_secs": 0.427
+          }
+        ]
+      }
+    }
+  ],
+  "plan": {
+    "source": "plan.json",
+    "plan_at": "2026-12-11T09:59:21.419860860Z",
+    "beads": [
+      {
+        "bead": "pb-c01",
+        "wave": 1,
+        "gate": false,
+        "planned": true,
+        "deps": [],
+        "agents": [
+          "w-pb-c01"
+        ],
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "worktrees": [
+          "pb-c01"
+        ],
+        "rows": 2,
+        "start": "2026-12-11T09:59:27.186586423Z",
+        "last_release": "2026-12-11T09:59:35.981540970Z",
+        "closed": "2026-12-11T09:59:35.974155840Z",
+        "closed_from": "handoff",
+        "handed_off": "2026-12-11T09:59:35.974155840Z",
+        "handoff_fields": [],
+        "added": null,
+        "merged": "2026-12-11T09:59:41.418273078Z",
+        "merged_from": "merged-row",
+        "verdict": "verified",
+        "verify_secs": 0.432,
+        "available": "2026-12-11T09:59:41.418273078Z",
+        "span_secs": 8,
+        "ready": null,
+        "ready_to_first_activity_secs": null,
+        "ready_to_first_observed_activity": null,
+        "paused_secs": null,
+        "merge_lag_secs": 5,
+        "merge_lag": {
+          "value": 5.444,
+          "unit": "seconds",
+          "kind": "estimated",
+          "sources": [
+            "merged-row",
+            "handoff"
+          ],
+          "coverage": null,
+          "limitations": []
+        },
+        "merge_count": 1,
+        "outcome": "verified-merged",
+        "outcome_why": "a merged row with verdict verified"
+      },
+      {
+        "bead": "pb-c02",
+        "wave": 2,
+        "gate": false,
+        "planned": true,
+        "deps": [
+          "pb-c01"
+        ],
+        "agents": [
+          "w-pb-c02"
+        ],
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "worktrees": [
+          "pb-c02"
+        ],
+        "rows": 2,
+        "start": "2026-12-11T09:59:46.223577910Z",
+        "last_release": "2026-12-11T10:00:00.202319522Z",
+        "closed": "2026-12-11T10:00:00.195368469Z",
+        "closed_from": "handoff",
+        "handed_off": "2026-12-11T10:00:00.195368469Z",
+        "handoff_fields": [],
+        "added": null,
+        "merged": "2026-12-11T10:00:05.431979441Z",
+        "merged_from": "merged-row",
+        "verdict": "verified",
+        "verify_secs": 0.435,
+        "available": "2026-12-11T10:00:05.431979441Z",
+        "span_secs": 13,
+        "ready": "2026-12-11T09:59:41.418273078Z",
+        "ready_to_first_activity_secs": 4,
+        "ready_to_first_observed_activity": {
+          "value": 4.805,
+          "unit": "seconds",
+          "kind": "derived",
+          "sources": [
+            "plan.json",
+            "ledger",
+            "merged-row"
+          ],
+          "coverage": null,
+          "limitations": [
+            "the first ledger row naming the bead is not its dispatch: the agent may have started earlier and leased late"
+          ]
+        },
+        "paused_secs": null,
+        "merge_lag_secs": 5,
+        "merge_lag": {
+          "value": 5.236,
+          "unit": "seconds",
+          "kind": "estimated",
+          "sources": [
+            "merged-row",
+            "handoff"
+          ],
+          "coverage": null,
+          "limitations": []
+        },
+        "merge_count": 1,
+        "outcome": "verified-merged",
+        "outcome_why": "a merged row with verdict verified"
+      },
+      {
+        "bead": "pb-c03",
+        "wave": 3,
+        "gate": false,
+        "planned": true,
+        "deps": [
+          "pb-c02"
+        ],
+        "agents": [
+          "w-pb-c03"
+        ],
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "worktrees": [
+          "pb-c03"
+        ],
+        "rows": 2,
+        "start": "2026-12-11T10:00:11.469753922Z",
+        "last_release": "2026-12-11T10:00:19.423712195Z",
+        "closed": "2026-12-11T10:00:19.415231102Z",
+        "closed_from": "handoff",
+        "handed_off": "2026-12-11T10:00:19.415231102Z",
+        "handoff_fields": [],
+        "added": null,
+        "merged": "2026-12-11T10:00:25.368129547Z",
+        "merged_from": "merged-row",
+        "verdict": "verified",
+        "verify_secs": 0.395,
+        "available": "2026-12-11T10:00:25.368129547Z",
+        "span_secs": 7,
+        "ready": "2026-12-11T10:00:05.431979441Z",
+        "ready_to_first_activity_secs": 6,
+        "ready_to_first_observed_activity": {
+          "value": 6.037,
+          "unit": "seconds",
+          "kind": "derived",
+          "sources": [
+            "plan.json",
+            "ledger",
+            "merged-row"
+          ],
+          "coverage": null,
+          "limitations": [
+            "the first ledger row naming the bead is not its dispatch: the agent may have started earlier and leased late"
+          ]
+        },
+        "paused_secs": null,
+        "merge_lag_secs": 5,
+        "merge_lag": {
+          "value": 5.952,
+          "unit": "seconds",
+          "kind": "estimated",
+          "sources": [
+            "merged-row",
+            "handoff"
+          ],
+          "coverage": null,
+          "limitations": []
+        },
+        "merge_count": 1,
+        "outcome": "verified-merged",
+        "outcome_why": "a merged row with verdict verified"
+      },
+      {
+        "bead": "pb-c04",
+        "wave": 4,
+        "gate": false,
+        "planned": true,
+        "deps": [
+          "pb-c03"
+        ],
+        "agents": [
+          "w-pb-c04"
+        ],
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "worktrees": [
+          "pb-c04"
+        ],
+        "rows": 2,
+        "start": "2026-12-11T10:00:30.714609779Z",
+        "last_release": "2026-12-11T10:00:43.487519901Z",
+        "closed": "2026-12-11T10:00:43.479888527Z",
+        "closed_from": "handoff",
+        "handed_off": "2026-12-11T10:00:43.479888527Z",
+        "handoff_fields": [],
+        "added": null,
+        "merged": "2026-12-11T10:00:49.434996590Z",
+        "merged_from": "merged-row",
+        "verdict": "verified",
+        "verify_secs": 0.437,
+        "available": "2026-12-11T10:00:49.434996590Z",
+        "span_secs": 12,
+        "ready": "2026-12-11T10:00:25.368129547Z",
+        "ready_to_first_activity_secs": 5,
+        "ready_to_first_observed_activity": {
+          "value": 5.346,
+          "unit": "seconds",
+          "kind": "derived",
+          "sources": [
+            "plan.json",
+            "ledger",
+            "merged-row"
+          ],
+          "coverage": null,
+          "limitations": [
+            "the first ledger row naming the bead is not its dispatch: the agent may have started earlier and leased late"
+          ]
+        },
+        "paused_secs": null,
+        "merge_lag_secs": 5,
+        "merge_lag": {
+          "value": 5.955,
+          "unit": "seconds",
+          "kind": "estimated",
+          "sources": [
+            "merged-row",
+            "handoff"
+          ],
+          "coverage": null,
+          "limitations": []
+        },
+        "merge_count": 1,
+        "outcome": "verified-merged",
+        "outcome_why": "a merged row with verdict verified"
+      },
+      {
+        "bead": "pb-c05",
+        "wave": 5,
+        "gate": false,
+        "planned": true,
+        "deps": [
+          "pb-c04"
+        ],
+        "agents": [
+          "w-pb-c05"
+        ],
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "worktrees": [
+          "pb-c05"
+        ],
+        "rows": 2,
+        "start": "2026-12-11T10:01:25.653829392Z",
+        "last_release": "2026-12-11T10:01:30.706544108Z",
+        "closed": "2026-12-11T10:01:30.706544108Z",
+        "closed_from": "last-release",
+        "handed_off": null,
+        "handoff_fields": [],
+        "added": null,
+        "merged": "2026-12-11T10:01:36.500329023Z",
+        "merged_from": "merged-row",
+        "verdict": "verified",
+        "verify_secs": 0.458,
+        "available": "2026-12-11T10:01:36.500329023Z",
+        "span_secs": 5,
+        "ready": "2026-12-11T10:00:49.434996590Z",
+        "ready_to_first_activity_secs": 36,
+        "ready_to_first_observed_activity": {
+          "value": 36.218,
+          "unit": "seconds",
+          "kind": "derived",
+          "sources": [
+            "plan.json",
+            "ledger",
+            "merged-row"
+          ],
+          "coverage": null,
+          "limitations": [
+            "the first ledger row naming the bead is not its dispatch: the agent may have started earlier and leased late"
+          ]
+        },
+        "paused_secs": null,
+        "merge_lag_secs": 5,
+        "merge_lag": {
+          "value": 5.793,
+          "unit": "seconds",
+          "kind": "estimated",
+          "sources": [
+            "merged-row",
+            "last-release"
+          ],
+          "coverage": null,
+          "limitations": []
+        },
+        "merge_count": 1,
+        "outcome": "verified-merged",
+        "outcome_why": "a merged row with verdict verified"
+      },
+      {
+        "bead": "pb-i01",
+        "wave": 1,
+        "gate": false,
+        "planned": true,
+        "deps": [],
+        "agents": [
+          "w-pb-i01"
+        ],
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "worktrees": [
+          "pb-i01"
+        ],
+        "rows": 2,
+        "start": "2026-12-11T09:59:26.957892106Z",
+        "last_release": "2026-12-11T09:59:32.525158239Z",
+        "closed": "2026-12-11T09:59:32.525158239Z",
+        "closed_from": "last-release",
+        "handed_off": null,
+        "handoff_fields": [],
+        "added": null,
+        "merged": "2026-12-11T09:59:38.425247695Z",
+        "merged_from": "merged-row",
+        "verdict": "verified",
+        "verify_secs": 0.382,
+        "available": "2026-12-11T09:59:38.425247695Z",
+        "span_secs": 5,
+        "ready": null,
+        "ready_to_first_activity_secs": null,
+        "ready_to_first_observed_activity": null,
+        "paused_secs": null,
+        "merge_lag_secs": 5,
+        "merge_lag": {
+          "value": 5.9,
+          "unit": "seconds",
+          "kind": "estimated",
+          "sources": [
+            "merged-row",
+            "last-release"
+          ],
+          "coverage": null,
+          "limitations": []
+        },
+        "merge_count": 1,
+        "outcome": "verified-merged",
+        "outcome_why": "a merged row with verdict verified"
+      },
+      {
+        "bead": "pb-i02",
+        "wave": 1,
+        "gate": false,
+        "planned": true,
+        "deps": [],
+        "agents": [
+          "w-pb-i02"
+        ],
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "worktrees": [
+          "pb-i02"
+        ],
+        "rows": 2,
+        "start": "2026-12-11T09:59:44.250997777Z",
+        "last_release": "2026-12-11T09:59:51.553521486Z",
+        "closed": "2026-12-11T09:59:51.553521486Z",
+        "closed_from": "last-release",
+        "handed_off": null,
+        "handoff_fields": [],
+        "added": null,
+        "merged": "2026-12-11T09:59:56.442048722Z",
+        "merged_from": "merged-row",
+        "verdict": "verified",
+        "verify_secs": 0.423,
+        "available": "2026-12-11T09:59:56.442048722Z",
+        "span_secs": 7,
+        "ready": null,
+        "ready_to_first_activity_secs": null,
+        "ready_to_first_observed_activity": null,
+        "paused_secs": null,
+        "merge_lag_secs": 4,
+        "merge_lag": {
+          "value": 4.888,
+          "unit": "seconds",
+          "kind": "estimated",
+          "sources": [
+            "merged-row",
+            "last-release"
+          ],
+          "coverage": null,
+          "limitations": []
+        },
+        "merge_count": 1,
+        "outcome": "verified-merged",
+        "outcome_why": "a merged row with verdict verified"
+      },
+      {
+        "bead": "pb-i03",
+        "wave": 1,
+        "gate": false,
+        "planned": true,
+        "deps": [],
+        "agents": [
+          "w-pb-i03"
+        ],
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "worktrees": [
+          "pb-i03"
+        ],
+        "rows": 2,
+        "start": "2026-12-11T10:00:02.563094550Z",
+        "last_release": "2026-12-11T10:00:12.361213059Z",
+        "closed": "2026-12-11T10:00:12.361213059Z",
+        "closed_from": "last-release",
+        "handed_off": null,
+        "handoff_fields": [],
+        "added": null,
+        "merged": "2026-12-11T10:00:20.425710494Z",
+        "merged_from": "merged-row",
+        "verdict": "verified",
+        "verify_secs": 0.425,
+        "available": "2026-12-11T10:00:20.425710494Z",
+        "span_secs": 9,
+        "ready": null,
+        "ready_to_first_activity_secs": null,
+        "ready_to_first_observed_activity": null,
+        "paused_secs": null,
+        "merge_lag_secs": 8,
+        "merge_lag": {
+          "value": 8.064,
+          "unit": "seconds",
+          "kind": "estimated",
+          "sources": [
+            "merged-row",
+            "last-release"
+          ],
+          "coverage": null,
+          "limitations": []
+        },
+        "merge_count": 1,
+        "outcome": "verified-merged",
+        "outcome_why": "a merged row with verdict verified"
+      },
+      {
+        "bead": "pb-i04",
+        "wave": 1,
+        "gate": false,
+        "planned": true,
+        "deps": [],
+        "agents": [
+          "w-pb-i04"
+        ],
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "worktrees": [
+          "pb-i04"
+        ],
+        "rows": 2,
+        "start": "2026-12-11T10:00:27.227299044Z",
+        "last_release": "2026-12-11T10:00:34.821487435Z",
+        "closed": "2026-12-11T10:00:34.821487435Z",
+        "closed_from": "last-release",
+        "handed_off": null,
+        "handoff_fields": [],
+        "added": null,
+        "merged": "2026-12-11T10:00:40.437320122Z",
+        "merged_from": "merged-row",
+        "verdict": "verified",
+        "verify_secs": 0.491,
+        "available": "2026-12-11T10:00:40.437320122Z",
+        "span_secs": 7,
+        "ready": null,
+        "ready_to_first_activity_secs": null,
+        "ready_to_first_observed_activity": null,
+        "paused_secs": null,
+        "merge_lag_secs": 5,
+        "merge_lag": {
+          "value": 5.615,
+          "unit": "seconds",
+          "kind": "estimated",
+          "sources": [
+            "merged-row",
+            "last-release"
+          ],
+          "coverage": null,
+          "limitations": []
+        },
+        "merge_count": 1,
+        "outcome": "verified-merged",
+        "outcome_why": "a merged row with verdict verified"
+      },
+      {
+        "bead": "pb-i05",
+        "wave": 1,
+        "gate": false,
+        "planned": true,
+        "deps": [],
+        "agents": [
+          "w-pb-i05"
+        ],
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "worktrees": [
+          "pb-i05"
+        ],
+        "rows": 2,
+        "start": "2026-12-11T10:00:45.811792683Z",
+        "last_release": "2026-12-11T10:00:54.293381652Z",
+        "closed": "2026-12-11T10:00:54.293381652Z",
+        "closed_from": "last-release",
+        "handed_off": null,
+        "handoff_fields": [],
+        "added": null,
+        "merged": "2026-12-11T10:01:00.419327332Z",
+        "merged_from": "merged-row",
+        "verdict": "verified",
+        "verify_secs": 0.423,
+        "available": "2026-12-11T10:01:00.419327332Z",
+        "span_secs": 8,
+        "ready": null,
+        "ready_to_first_activity_secs": null,
+        "ready_to_first_observed_activity": null,
+        "paused_secs": null,
+        "merge_lag_secs": 6,
+        "merge_lag": {
+          "value": 6.125,
+          "unit": "seconds",
+          "kind": "estimated",
+          "sources": [
+            "merged-row",
+            "last-release"
+          ],
+          "coverage": null,
+          "limitations": []
+        },
+        "merge_count": 1,
+        "outcome": "verified-merged",
+        "outcome_why": "a merged row with verdict verified"
+      },
+      {
+        "bead": "pb-i06",
+        "wave": 1,
+        "gate": false,
+        "planned": true,
+        "deps": [],
+        "agents": [
+          "w-pb-i06"
+        ],
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "worktrees": [
+          "pb-i06"
+        ],
+        "rows": 2,
+        "start": "2026-12-11T10:00:55.442775273Z",
+        "last_release": "2026-12-11T10:01:04.564153156Z",
+        "closed": "2026-12-11T10:01:04.564153156Z",
+        "closed_from": "last-release",
+        "handed_off": null,
+        "handoff_fields": [],
+        "added": null,
+        "merged": "2026-12-11T10:01:11.426394991Z",
+        "merged_from": "merged-row",
+        "verdict": "verified",
+        "verify_secs": 0.443,
+        "available": "2026-12-11T10:01:11.426394991Z",
+        "span_secs": 9,
+        "ready": null,
+        "ready_to_first_activity_secs": null,
+        "ready_to_first_observed_activity": null,
+        "paused_secs": null,
+        "merge_lag_secs": 6,
+        "merge_lag": {
+          "value": 6.862,
+          "unit": "seconds",
+          "kind": "estimated",
+          "sources": [
+            "merged-row",
+            "last-release"
+          ],
+          "coverage": null,
+          "limitations": []
+        },
+        "merge_count": 1,
+        "outcome": "verified-merged",
+        "outcome_why": "a merged row with verdict verified"
+      },
+      {
+        "bead": "pb-i07",
+        "wave": 1,
+        "gate": false,
+        "planned": true,
+        "deps": [],
+        "agents": [
+          "w-pb-i07"
+        ],
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "worktrees": [
+          "pb-i07"
+        ],
+        "rows": 2,
+        "start": "2026-12-11T10:01:06.028766766Z",
+        "last_release": "2026-12-11T10:01:15.416468203Z",
+        "closed": "2026-12-11T10:01:15.416468203Z",
+        "closed_from": "last-release",
+        "handed_off": null,
+        "handoff_fields": [],
+        "added": null,
+        "merged": "2026-12-11T10:01:20.444435729Z",
+        "merged_from": "merged-row",
+        "verdict": "verified",
+        "verify_secs": 0.447,
+        "available": "2026-12-11T10:01:20.444435729Z",
+        "span_secs": 9,
+        "ready": null,
+        "ready_to_first_activity_secs": null,
+        "ready_to_first_observed_activity": null,
+        "paused_secs": null,
+        "merge_lag_secs": 5,
+        "merge_lag": {
+          "value": 5.027,
+          "unit": "seconds",
+          "kind": "estimated",
+          "sources": [
+            "merged-row",
+            "last-release"
+          ],
+          "coverage": null,
+          "limitations": []
+        },
+        "merge_count": 1,
+        "outcome": "verified-merged",
+        "outcome_why": "a merged row with verdict verified"
+      },
+      {
+        "bead": "pb-s01",
+        "wave": 1,
+        "gate": false,
+        "planned": true,
+        "deps": [],
+        "agents": [
+          "w-pb-s01"
+        ],
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "worktrees": [
+          "pb-s01"
+        ],
+        "rows": 2,
+        "start": "2026-12-11T10:01:16.873760803Z",
+        "last_release": "2026-12-11T10:01:27.459809684Z",
+        "closed": "2026-12-11T10:01:27.459809684Z",
+        "closed_from": "last-release",
+        "handed_off": null,
+        "handoff_fields": [],
+        "added": null,
+        "merged": "2026-12-11T10:01:33.474397633Z",
+        "merged_from": "merged-row",
+        "verdict": "verified",
+        "verify_secs": 0.451,
+        "available": "2026-12-11T10:01:33.474397633Z",
+        "span_secs": 10,
+        "ready": null,
+        "ready_to_first_activity_secs": null,
+        "ready_to_first_observed_activity": null,
+        "paused_secs": null,
+        "merge_lag_secs": 6,
+        "merge_lag": {
+          "value": 6.014,
+          "unit": "seconds",
+          "kind": "estimated",
+          "sources": [
+            "merged-row",
+            "last-release"
+          ],
+          "coverage": null,
+          "limitations": []
+        },
+        "merge_count": 1,
+        "outcome": "verified-merged",
+        "outcome_why": "a merged row with verdict verified"
+      },
+      {
+        "bead": "pb-s02",
+        "wave": 2,
+        "gate": false,
+        "planned": true,
+        "deps": [],
+        "agents": [
+          "w-pb-s02"
+        ],
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "worktrees": [
+          "pb-s02"
+        ],
+        "rows": 2,
+        "start": "2026-12-11T10:01:39.174335466Z",
+        "last_release": "2026-12-11T10:01:46.966518721Z",
+        "closed": "2026-12-11T10:01:46.966518721Z",
+        "closed_from": "last-release",
+        "handed_off": null,
+        "handoff_fields": [],
+        "added": null,
+        "merged": "2026-12-11T10:01:53.551702596Z",
+        "merged_from": "merged-row",
+        "verdict": "verified",
+        "verify_secs": 0.464,
+        "available": "2026-12-11T10:01:53.551702596Z",
+        "span_secs": 7,
+        "ready": null,
+        "ready_to_first_activity_secs": null,
+        "ready_to_first_observed_activity": null,
+        "paused_secs": null,
+        "merge_lag_secs": 6,
+        "merge_lag": {
+          "value": 6.585,
+          "unit": "seconds",
+          "kind": "estimated",
+          "sources": [
+            "merged-row",
+            "last-release"
+          ],
+          "coverage": null,
+          "limitations": []
+        },
+        "merge_count": 1,
+        "outcome": "verified-merged",
+        "outcome_why": "a merged row with verdict verified"
+      },
+      {
+        "bead": "pb-s03",
+        "wave": 3,
+        "gate": false,
+        "planned": true,
+        "deps": [],
+        "agents": [
+          "w-pb-s03"
+        ],
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "worktrees": [
+          "pb-s03"
+        ],
+        "rows": 2,
+        "start": "2026-12-11T10:01:50.799662866Z",
+        "last_release": "2026-12-11T10:01:57.673707767Z",
+        "closed": "2026-12-11T10:01:57.673707767Z",
+        "closed_from": "last-release",
+        "handed_off": null,
+        "handoff_fields": [],
+        "added": null,
+        "merged": "2026-12-11T10:02:04.518075848Z",
+        "merged_from": "merged-row",
+        "verdict": "verified",
+        "verify_secs": 0.427,
+        "available": "2026-12-11T10:02:04.518075848Z",
+        "span_secs": 6,
+        "ready": null,
+        "ready_to_first_activity_secs": null,
+        "ready_to_first_observed_activity": null,
+        "paused_secs": null,
+        "merge_lag_secs": 6,
+        "merge_lag": {
+          "value": 6.844,
+          "unit": "seconds",
+          "kind": "estimated",
+          "sources": [
+            "merged-row",
+            "last-release"
+          ],
+          "coverage": null,
+          "limitations": []
+        },
+        "merge_count": 1,
+        "outcome": "verified-merged",
+        "outcome_why": "a merged row with verdict verified"
+      }
+    ],
+    "waves": [
+      {
+        "wave": 1,
+        "planned": 9,
+        "seen": 9,
+        "gates": [],
+        "start": "2026-12-11T09:59:26.957892106Z",
+        "end": "2026-12-11T10:01:33.474397633Z",
+        "span_secs": 126,
+        "gap_after_secs": -107
+      },
+      {
+        "wave": 2,
+        "planned": 2,
+        "seen": 2,
+        "gates": [],
+        "start": "2026-12-11T09:59:46.223577910Z",
+        "end": "2026-12-11T10:01:53.551702596Z",
+        "span_secs": 127,
+        "gap_after_secs": -102
+      },
+      {
+        "wave": 3,
+        "planned": 2,
+        "seen": 2,
+        "gates": [],
+        "start": "2026-12-11T10:00:11.469753922Z",
+        "end": "2026-12-11T10:02:04.518075848Z",
+        "span_secs": 113,
+        "gap_after_secs": -93
+      },
+      {
+        "wave": 4,
+        "planned": 1,
+        "seen": 1,
+        "gates": [],
+        "start": "2026-12-11T10:00:30.714609779Z",
+        "end": "2026-12-11T10:00:49.434996590Z",
+        "span_secs": 18,
+        "gap_after_secs": 36
+      },
+      {
+        "wave": 5,
+        "planned": 1,
+        "seen": 1,
+        "gates": [],
+        "start": "2026-12-11T10:01:25.653829392Z",
+        "end": "2026-12-11T10:01:36.500329023Z",
+        "span_secs": 10,
+        "gap_after_secs": null
+      }
+    ],
+    "unplanned": [],
+    "merges": 15,
+    "outcomes": {
+      "abandoned": 0,
+      "closed-unmerged": 0,
+      "merged-unverified": 0,
+      "open": 0,
+      "verified-merged": 15
+    },
+    "outcome_figures": {
+      "abandoned": {
+        "value": 0,
+        "unit": "count",
+        "kind": "estimated",
+        "sources": [
+          "plan.json"
+        ],
+        "coverage": {
+          "observed": 0,
+          "eligible": 0,
+          "population": "beads with this outcome decided by a recorded row, not by the absence of one"
+        },
+        "limitations": [
+          "the tracker's export (.beads/interactions.jsonl) is absent: a bead closed in the tracker without a handoff counts as open or abandoned here",
+          "an expired or reclaimed last hold is read as giving up; the agent may have finished without releasing"
+        ]
+      },
+      "closed-unmerged": {
+        "value": 0,
+        "unit": "count",
+        "kind": "estimated",
+        "sources": [
+          "plan.json"
+        ],
+        "coverage": {
+          "observed": 0,
+          "eligible": 0,
+          "population": "beads with this outcome decided by a recorded row, not by the absence of one"
+        },
+        "limitations": [
+          "the tracker's export (.beads/interactions.jsonl) is absent: a bead closed in the tracker without a handoff counts as open or abandoned here"
+        ]
+      },
+      "merged-unverified": {
+        "value": 0,
+        "unit": "count",
+        "kind": "derived",
+        "sources": [
+          "plan.json"
+        ],
+        "coverage": {
+          "observed": 0,
+          "eligible": 0,
+          "population": "beads with this outcome decided by a recorded row, not by the absence of one"
+        },
+        "limitations": []
+      },
+      "open": {
+        "value": 0,
+        "unit": "count",
+        "kind": "estimated",
+        "sources": [
+          "plan.json"
+        ],
+        "coverage": {
+          "observed": 0,
+          "eligible": 0,
+          "population": "beads with this outcome decided by a recorded row, not by the absence of one"
+        },
+        "limitations": [
+          "the tracker's export (.beads/interactions.jsonl) is absent: a bead closed in the tracker without a handoff counts as open or abandoned here",
+          "open is what is left when no landing, close or lost hold is recorded: in progress, not started, or closed where nothing recorded it"
+        ]
+      },
+      "verified-merged": {
+        "value": 15,
+        "unit": "count",
+        "kind": "derived",
+        "sources": [
+          "merged-row",
+          "plan.json"
+        ],
+        "coverage": {
+          "observed": 15,
+          "eligible": 15,
+          "population": "beads with this outcome decided by a recorded row, not by the absence of one"
+        },
+        "limitations": []
+      }
+    },
+    "handoffs": [
+      {
+        "message": "pact-msg-59808075e36aa5d2",
+        "line": 1,
+        "at": "2026-12-11T09:59:35.974155840Z",
+        "from_bead": "pb-c01",
+        "from_agent": "w-pb-c01",
+        "to_bead": "pb-c02",
+        "form": "free-text",
+        "fields": [],
+        "receiver": "w-pb-c02",
+        "read_at": "2026-12-11T09:59:46.216356527Z",
+        "sent_to_read_secs": 10,
+        "also_read_by": [],
+        "receiver_start": "2026-12-11T09:59:46.223577910Z",
+        "sent_to_first_activity_secs": 10,
+        "started_before": false
+      },
+      {
+        "message": "pact-msg-15fbfa66b86c7f3f",
+        "line": 2,
+        "at": "2026-12-11T10:00:00.195368469Z",
+        "from_bead": "pb-c02",
+        "from_agent": "w-pb-c02",
+        "to_bead": "pb-c03",
+        "form": "free-text",
+        "fields": [],
+        "receiver": "w-pb-c03",
+        "read_at": "2026-12-11T10:00:11.461701796Z",
+        "sent_to_read_secs": 11,
+        "also_read_by": [],
+        "receiver_start": "2026-12-11T10:00:11.469753922Z",
+        "sent_to_first_activity_secs": 11,
+        "started_before": false
+      },
+      {
+        "message": "pact-msg-bf365a8ab83b270a",
+        "line": 3,
+        "at": "2026-12-11T10:00:19.415231102Z",
+        "from_bead": "pb-c03",
+        "from_agent": "w-pb-c03",
+        "to_bead": "pb-c04",
+        "form": "free-text",
+        "fields": [],
+        "receiver": "w-pb-c04",
+        "read_at": "2026-12-11T10:00:30.706743452Z",
+        "sent_to_read_secs": 11,
+        "also_read_by": [],
+        "receiver_start": "2026-12-11T10:00:30.714609779Z",
+        "sent_to_first_activity_secs": 11,
+        "started_before": false
+      },
+      {
+        "message": "pact-msg-4be28667554c8fd4",
+        "line": 4,
+        "at": "2026-12-11T10:00:43.479888527Z",
+        "from_bead": "pb-c04",
+        "from_agent": "w-pb-c04",
+        "to_bead": "pb-c05",
+        "form": "free-text",
+        "fields": [],
+        "receiver": "w-pb-c05",
+        "read_at": "2026-12-11T10:01:25.646260125Z",
+        "sent_to_read_secs": 42,
+        "also_read_by": [],
+        "receiver_start": "2026-12-11T10:01:25.653829392Z",
+        "sent_to_first_activity_secs": 42,
+        "started_before": false
+      }
+    ],
+    "critical_path": [
+      {
+        "bead": "pb-c05",
+        "start": "2026-12-11T10:01:25.653829392Z",
+        "available": "2026-12-11T10:01:36.500329023Z"
+      },
+      {
+        "bead": "pb-c04",
+        "start": "2026-12-11T10:00:30.714609779Z",
+        "available": "2026-12-11T10:00:49.434996590Z"
+      },
+      {
+        "bead": "pb-c03",
+        "start": "2026-12-11T10:00:11.469753922Z",
+        "available": "2026-12-11T10:00:25.368129547Z"
+      },
+      {
+        "bead": "pb-c02",
+        "start": "2026-12-11T09:59:46.223577910Z",
+        "available": "2026-12-11T10:00:05.431979441Z"
+      },
+      {
+        "bead": "pb-c01",
+        "start": "2026-12-11T09:59:27.186586423Z",
+        "available": "2026-12-11T09:59:41.418273078Z"
+      }
+    ],
+    "critical_path_note": "estimated: follows the plan's dependency edges (and handoff threads) back from the last bead with a dependency to become available, taking at each step the dependency that became available latest. Dependencies outside the plan, and any limit on how many beads ran at once, are not visible to it."
+  },
+  "context": [
+    {
+      "key": "run",
+      "value": "pb-b04-A",
+      "from": "2026-12-11T09:59:21.425048544Z",
+      "until": null,
+      "line": 1
+    },
+    {
+      "key": "experiment",
+      "value": "pb-b",
+      "from": "2026-12-11T09:59:21.428890536Z",
+      "until": null,
+      "line": 2
+    },
+    {
+      "key": "arm",
+      "value": "A",
+      "from": "2026-12-11T09:59:21.436966597Z",
+      "until": null,
+      "line": 3
+    },
+    {
+      "key": "workload",
+      "value": "pact-bench@c03f73d",
+      "from": "2026-12-11T09:59:21.440950876Z",
+      "until": null,
+      "line": 4
+    },
+    {
+      "key": "policy.concurrency-cap",
+      "value": "2",
+      "from": "2026-12-11T09:59:21.444795202Z",
+      "until": null,
+      "line": 5
+    },
+    {
+      "key": "policy.retry-max",
+      "value": "0",
+      "from": "2026-12-11T09:59:21.448006577Z",
+      "until": null,
+      "line": 6
+    },
+    {
+      "key": "merge-policy",
+      "value": "one-at-a-time",
+      "from": "2026-12-11T09:59:21.451299775Z",
+      "until": null,
+      "line": 7
+    }
+  ],
+  "context_in_force": {
+    "arm": "A",
+    "experiment": "pb-b",
+    "merge-policy": "one-at-a-time",
+    "policy.concurrency-cap": "2",
+    "policy.retry-max": "0",
+    "run": "pb-b04-A",
+    "workload": "pact-bench@c03f73d"
+  },
+  "policy": {
+    "basis": "declared",
+    "in_force": [
+      {
+        "key": "policy.concurrency-cap",
+        "recorded": "2",
+        "value": 2,
+        "unit": "count",
+        "kind": "observed",
+        "sources": [
+          "context-row"
+        ],
+        "coverage": {
+          "observed": 1,
+          "eligible": 1,
+          "population": "the key, set by a context row"
+        },
+        "limitations": [
+          "a declared threshold, not a measure of whether the run kept to it"
+        ]
+      },
+      {
+        "key": "policy.dispatch-max",
+        "recorded": null,
+        "value": null,
+        "unit": "seconds",
+        "kind": "observed",
+        "sources": [
+          "context-row"
+        ],
+        "coverage": {
+          "observed": 0,
+          "eligible": 1,
+          "population": "the key, set by a context row"
+        },
+        "limitations": [
+          "not set: no context row records policy.dispatch-max",
+          "a declared threshold, not a measure of whether the run kept to it"
+        ]
+      },
+      {
+        "key": "policy.merge-lag-max",
+        "recorded": null,
+        "value": null,
+        "unit": "seconds",
+        "kind": "observed",
+        "sources": [
+          "context-row"
+        ],
+        "coverage": {
+          "observed": 0,
+          "eligible": 1,
+          "population": "the key, set by a context row"
+        },
+        "limitations": [
+          "not set: no context row records policy.merge-lag-max",
+          "a declared threshold, not a measure of whether the run kept to it"
+        ]
+      },
+      {
+        "key": "policy.retry-max",
+        "recorded": "0",
+        "value": 0,
+        "unit": "count",
+        "kind": "observed",
+        "sources": [
+          "context-row"
+        ],
+        "coverage": {
+          "observed": 1,
+          "eligible": 1,
+          "population": "the key, set by a context row"
+        },
+        "limitations": [
+          "a declared threshold, not a measure of whether the run kept to it"
+        ]
+      }
+    ],
+    "history": [
+      {
+        "key": "policy.concurrency-cap",
+        "value": "2",
+        "from": "2026-12-11T09:59:21.444795202Z",
+        "until": null,
+        "line": 5
+      },
+      {
+        "key": "policy.retry-max",
+        "value": "0",
+        "from": "2026-12-11T09:59:21.448006577Z",
+        "until": null,
+        "line": 6
+      }
+    ]
+  },
+  "agents": [
+    {
+      "agent": "pb-c01",
+      "events": 0,
+      "first": null,
+      "last": null,
+      "span_secs": 0,
+      "lease_held_secs": 0,
+      "lease_blocked_secs": 0,
+      "refusals": 0,
+      "mail_sent": 0,
+      "mail_received": 0,
+      "notices_received": 0,
+      "transcripts": 1,
+      "tool_secs": 1,
+      "waiting_tool_secs": 0,
+      "unattributed_secs": 11,
+      "tool_calls": 3,
+      "failed_tool_calls": 0,
+      "compactions": 0,
+      "time": {
+        "tool": {
+          "value": 1.0,
+          "unit": "seconds",
+          "kind": "derived",
+          "sources": [
+            "transcript"
+          ],
+          "coverage": {
+            "observed": 1,
+            "eligible": 1,
+            "population": "transcripts"
+          },
+          "limitations": [
+            "union of call→result intervals as the harness stamped them"
+          ]
+        },
+        "turn_wall": {
+          "value": null,
+          "unit": "seconds",
+          "kind": "derived",
+          "sources": [
+            "transcript"
+          ],
+          "coverage": {
+            "observed": 0,
+            "eligible": 1,
+            "population": "transcripts with turn_duration lines"
+          },
+          "limitations": [
+            "each turn_duration is a user turn's wall time from its prompt: tools, subagents and waiting included, not model time",
+            "subagent transcripts and older harness versions write no turn_duration"
+          ]
+        },
+        "unattributed": {
+          "value": 11.0,
+          "unit": "seconds",
+          "kind": "estimated",
+          "sources": [
+            "transcript"
+          ],
+          "coverage": {
+            "observed": 1,
+            "eligible": 1,
+            "population": "transcripts"
+          },
+          "limitations": [
+            "active span minus tool time: generation, human turns, harness overhead and idleness, which no line tells apart"
+          ]
+        },
+        "waiting_in_tool": {
+          "value": 0.0,
+          "unit": "seconds",
+          "kind": "derived",
+          "sources": [
+            "transcript"
+          ],
+          "coverage": {
+            "observed": 1,
+            "eligible": 1,
+            "population": "transcripts"
+          },
+          "limitations": [
+            "the part of tool time spent in a tool whose job is to wait (sleep, wait loops)"
+          ]
+        }
+      },
+      "findings": 0
+    },
+    {
+      "agent": "pb-c02",
+      "events": 0,
+      "first": null,
+      "last": null,
+      "span_secs": 0,
+      "lease_held_secs": 0,
+      "lease_blocked_secs": 0,
+      "refusals": 0,
+      "mail_sent": 0,
+      "mail_received": 0,
+      "notices_received": 0,
+      "transcripts": 1,
+      "tool_secs": 1,
+      "waiting_tool_secs": 0,
+      "unattributed_secs": 13,
+      "tool_calls": 5,
+      "failed_tool_calls": 0,
+      "compactions": 0,
+      "time": {
+        "tool": {
+          "value": 1.0,
+          "unit": "seconds",
+          "kind": "derived",
+          "sources": [
+            "transcript"
+          ],
+          "coverage": {
+            "observed": 1,
+            "eligible": 1,
+            "population": "transcripts"
+          },
+          "limitations": [
+            "union of call→result intervals as the harness stamped them"
+          ]
+        },
+        "turn_wall": {
+          "value": null,
+          "unit": "seconds",
+          "kind": "derived",
+          "sources": [
+            "transcript"
+          ],
+          "coverage": {
+            "observed": 0,
+            "eligible": 1,
+            "population": "transcripts with turn_duration lines"
+          },
+          "limitations": [
+            "each turn_duration is a user turn's wall time from its prompt: tools, subagents and waiting included, not model time",
+            "subagent transcripts and older harness versions write no turn_duration"
+          ]
+        },
+        "unattributed": {
+          "value": 13.0,
+          "unit": "seconds",
+          "kind": "estimated",
+          "sources": [
+            "transcript"
+          ],
+          "coverage": {
+            "observed": 1,
+            "eligible": 1,
+            "population": "transcripts"
+          },
+          "limitations": [
+            "active span minus tool time: generation, human turns, harness overhead and idleness, which no line tells apart"
+          ]
+        },
+        "waiting_in_tool": {
+          "value": 0.0,
+          "unit": "seconds",
+          "kind": "derived",
+          "sources": [
+            "transcript"
+          ],
+          "coverage": {
+            "observed": 1,
+            "eligible": 1,
+            "population": "transcripts"
+          },
+          "limitations": [
+            "the part of tool time spent in a tool whose job is to wait (sleep, wait loops)"
+          ]
+        }
+      },
+      "findings": 0
+    },
+    {
+      "agent": "pb-c03",
+      "events": 0,
+      "first": null,
+      "last": null,
+      "span_secs": 0,
+      "lease_held_secs": 0,
+      "lease_blocked_secs": 0,
+      "refusals": 0,
+      "mail_sent": 0,
+      "mail_received": 0,
+      "notices_received": 0,
+      "transcripts": 1,
+      "tool_secs": 1,
+      "waiting_tool_secs": 0,
+      "unattributed_secs": 10,
+      "tool_calls": 4,
+      "failed_tool_calls": 0,
+      "compactions": 0,
+      "time": {
+        "tool": {
+          "value": 1.0,
+          "unit": "seconds",
+          "kind": "derived",
+          "sources": [
+            "transcript"
+          ],
+          "coverage": {
+            "observed": 1,
+            "eligible": 1,
+            "population": "transcripts"
+          },
+          "limitations": [
+            "union of call→result intervals as the harness stamped them"
+          ]
+        },
+        "turn_wall": {
+          "value": null,
+          "unit": "seconds",
+          "kind": "derived",
+          "sources": [
+            "transcript"
+          ],
+          "coverage": {
+            "observed": 0,
+            "eligible": 1,
+            "population": "transcripts with turn_duration lines"
+          },
+          "limitations": [
+            "each turn_duration is a user turn's wall time from its prompt: tools, subagents and waiting included, not model time",
+            "subagent transcripts and older harness versions write no turn_duration"
+          ]
+        },
+        "unattributed": {
+          "value": 10.0,
+          "unit": "seconds",
+          "kind": "estimated",
+          "sources": [
+            "transcript"
+          ],
+          "coverage": {
+            "observed": 1,
+            "eligible": 1,
+            "population": "transcripts"
+          },
+          "limitations": [
+            "active span minus tool time: generation, human turns, harness overhead and idleness, which no line tells apart"
+          ]
+        },
+        "waiting_in_tool": {
+          "value": 0.0,
+          "unit": "seconds",
+          "kind": "derived",
+          "sources": [
+            "transcript"
+          ],
+          "coverage": {
+            "observed": 1,
+            "eligible": 1,
+            "population": "transcripts"
+          },
+          "limitations": [
+            "the part of tool time spent in a tool whose job is to wait (sleep, wait loops)"
+          ]
+        }
+      },
+      "findings": 0
+    },
+    {
+      "agent": "pb-c04",
+      "events": 0,
+      "first": null,
+      "last": null,
+      "span_secs": 0,
+      "lease_held_secs": 0,
+      "lease_blocked_secs": 0,
+      "refusals": 0,
+      "mail_sent": 0,
+      "mail_received": 0,
+      "notices_received": 0,
+      "transcripts": 1,
+      "tool_secs": 1,
+      "waiting_tool_secs": 0,
+      "unattributed_secs": 14,
+      "tool_calls": 4,
+      "failed_tool_calls": 0,
+      "compactions": 0,
+      "time": {
+        "tool": {
+          "value": 1.0,
+          "unit": "seconds",
+          "kind": "derived",
+          "sources": [
+            "transcript"
+          ],
+          "coverage": {
+            "observed": 1,
+            "eligible": 1,
+            "population": "transcripts"
+          },
+          "limitations": [
+            "union of call→result intervals as the harness stamped them"
+          ]
+        },
+        "turn_wall": {
+          "value": null,
+          "unit": "seconds",
+          "kind": "derived",
+          "sources": [
+            "transcript"
+          ],
+          "coverage": {
+            "observed": 0,
+            "eligible": 1,
+            "population": "transcripts with turn_duration lines"
+          },
+          "limitations": [
+            "each turn_duration is a user turn's wall time from its prompt: tools, subagents and waiting included, not model time",
+            "subagent transcripts and older harness versions write no turn_duration"
+          ]
+        },
+        "unattributed": {
+          "value": 14.0,
+          "unit": "seconds",
+          "kind": "estimated",
+          "sources": [
+            "transcript"
+          ],
+          "coverage": {
+            "observed": 1,
+            "eligible": 1,
+            "population": "transcripts"
+          },
+          "limitations": [
+            "active span minus tool time: generation, human turns, harness overhead and idleness, which no line tells apart"
+          ]
+        },
+        "waiting_in_tool": {
+          "value": 0.0,
+          "unit": "seconds",
+          "kind": "derived",
+          "sources": [
+            "transcript"
+          ],
+          "coverage": {
+            "observed": 1,
+            "eligible": 1,
+            "population": "transcripts"
+          },
+          "limitations": [
+            "the part of tool time spent in a tool whose job is to wait (sleep, wait loops)"
+          ]
+        }
+      },
+      "findings": 0
+    },
+    {
+      "agent": "pb-c05",
+      "events": 0,
+      "first": null,
+      "last": null,
+      "span_secs": 0,
+      "lease_held_secs": 0,
+      "lease_blocked_secs": 0,
+      "refusals": 0,
+      "mail_sent": 0,
+      "mail_received": 0,
+      "notices_received": 0,
+      "transcripts": 1,
+      "tool_secs": 1,
+      "waiting_tool_secs": 0,
+      "unattributed_secs": 8,
+      "tool_calls": 3,
+      "failed_tool_calls": 0,
+      "compactions": 0,
+      "time": {
+        "tool": {
+          "value": 1.0,
+          "unit": "seconds",
+          "kind": "derived",
+          "sources": [
+            "transcript"
+          ],
+          "coverage": {
+            "observed": 1,
+            "eligible": 1,
+            "population": "transcripts"
+          },
+          "limitations": [
+            "union of call→result intervals as the harness stamped them"
+          ]
+        },
+        "turn_wall": {
+          "value": null,
+          "unit": "seconds",
+          "kind": "derived",
+          "sources": [
+            "transcript"
+          ],
+          "coverage": {
+            "observed": 0,
+            "eligible": 1,
+            "population": "transcripts with turn_duration lines"
+          },
+          "limitations": [
+            "each turn_duration is a user turn's wall time from its prompt: tools, subagents and waiting included, not model time",
+            "subagent transcripts and older harness versions write no turn_duration"
+          ]
+        },
+        "unattributed": {
+          "value": 8.0,
+          "unit": "seconds",
+          "kind": "estimated",
+          "sources": [
+            "transcript"
+          ],
+          "coverage": {
+            "observed": 1,
+            "eligible": 1,
+            "population": "transcripts"
+          },
+          "limitations": [
+            "active span minus tool time: generation, human turns, harness overhead and idleness, which no line tells apart"
+          ]
+        },
+        "waiting_in_tool": {
+          "value": 0.0,
+          "unit": "seconds",
+          "kind": "derived",
+          "sources": [
+            "transcript"
+          ],
+          "coverage": {
+            "observed": 1,
+            "eligible": 1,
+            "population": "transcripts"
+          },
+          "limitations": [
+            "the part of tool time spent in a tool whose job is to wait (sleep, wait loops)"
+          ]
+        }
+      },
+      "findings": 0
+    },
+    {
+      "agent": "pb-i01",
+      "events": 0,
+      "first": null,
+      "last": null,
+      "span_secs": 0,
+      "lease_held_secs": 0,
+      "lease_blocked_secs": 0,
+      "refusals": 0,
+      "mail_sent": 0,
+      "mail_received": 0,
+      "notices_received": 0,
+      "transcripts": 1,
+      "tool_secs": 1,
+      "waiting_tool_secs": 0,
+      "unattributed_secs": 8,
+      "tool_calls": 3,
+      "failed_tool_calls": 0,
+      "compactions": 0,
+      "time": {
+        "tool": {
+          "value": 1.0,
+          "unit": "seconds",
+          "kind": "derived",
+          "sources": [
+            "transcript"
+          ],
+          "coverage": {
+            "observed": 1,
+            "eligible": 1,
+            "population": "transcripts"
+          },
+          "limitations": [
+            "union of call→result intervals as the harness stamped them"
+          ]
+        },
+        "turn_wall": {
+          "value": null,
+          "unit": "seconds",
+          "kind": "derived",
+          "sources": [
+            "transcript"
+          ],
+          "coverage": {
+            "observed": 0,
+            "eligible": 1,
+            "population": "transcripts with turn_duration lines"
+          },
+          "limitations": [
+            "each turn_duration is a user turn's wall time from its prompt: tools, subagents and waiting included, not model time",
+            "subagent transcripts and older harness versions write no turn_duration"
+          ]
+        },
+        "unattributed": {
+          "value": 8.0,
+          "unit": "seconds",
+          "kind": "estimated",
+          "sources": [
+            "transcript"
+          ],
+          "coverage": {
+            "observed": 1,
+            "eligible": 1,
+            "population": "transcripts"
+          },
+          "limitations": [
+            "active span minus tool time: generation, human turns, harness overhead and idleness, which no line tells apart"
+          ]
+        },
+        "waiting_in_tool": {
+          "value": 0.0,
+          "unit": "seconds",
+          "kind": "derived",
+          "sources": [
+            "transcript"
+          ],
+          "coverage": {
+            "observed": 1,
+            "eligible": 1,
+            "population": "transcripts"
+          },
+          "limitations": [
+            "the part of tool time spent in a tool whose job is to wait (sleep, wait loops)"
+          ]
+        }
+      },
+      "findings": 0
+    },
+    {
+      "agent": "pb-i02",
+      "events": 0,
+      "first": null,
+      "last": null,
+      "span_secs": 0,
+      "lease_held_secs": 0,
+      "lease_blocked_secs": 0,
+      "refusals": 0,
+      "mail_sent": 0,
+      "mail_received": 0,
+      "notices_received": 0,
+      "transcripts": 1,
+      "tool_secs": 1,
+      "waiting_tool_secs": 0,
+      "unattributed_secs": 9,
+      "tool_calls": 4,
+      "failed_tool_calls": 0,
+      "compactions": 0,
+      "time": {
+        "tool": {
+          "value": 1.0,
+          "unit": "seconds",
+          "kind": "derived",
+          "sources": [
+            "transcript"
+          ],
+          "coverage": {
+            "observed": 1,
+            "eligible": 1,
+            "population": "transcripts"
+          },
+          "limitations": [
+            "union of call→result intervals as the harness stamped them"
+          ]
+        },
+        "turn_wall": {
+          "value": null,
+          "unit": "seconds",
+          "kind": "derived",
+          "sources": [
+            "transcript"
+          ],
+          "coverage": {
+            "observed": 0,
+            "eligible": 1,
+            "population": "transcripts with turn_duration lines"
+          },
+          "limitations": [
+            "each turn_duration is a user turn's wall time from its prompt: tools, subagents and waiting included, not model time",
+            "subagent transcripts and older harness versions write no turn_duration"
+          ]
+        },
+        "unattributed": {
+          "value": 9.0,
+          "unit": "seconds",
+          "kind": "estimated",
+          "sources": [
+            "transcript"
+          ],
+          "coverage": {
+            "observed": 1,
+            "eligible": 1,
+            "population": "transcripts"
+          },
+          "limitations": [
+            "active span minus tool time: generation, human turns, harness overhead and idleness, which no line tells apart"
+          ]
+        },
+        "waiting_in_tool": {
+          "value": 0.0,
+          "unit": "seconds",
+          "kind": "derived",
+          "sources": [
+            "transcript"
+          ],
+          "coverage": {
+            "observed": 1,
+            "eligible": 1,
+            "population": "transcripts"
+          },
+          "limitations": [
+            "the part of tool time spent in a tool whose job is to wait (sleep, wait loops)"
+          ]
+        }
+      },
+      "findings": 0
+    },
+    {
+      "agent": "pb-i03",
+      "events": 0,
+      "first": null,
+      "last": null,
+      "span_secs": 0,
+      "lease_held_secs": 0,
+      "lease_blocked_secs": 0,
+      "refusals": 0,
+      "mail_sent": 0,
+      "mail_received": 0,
+      "notices_received": 0,
+      "transcripts": 1,
+      "tool_secs": 1,
+      "waiting_tool_secs": 0,
+      "unattributed_secs": 13,
+      "tool_calls": 4,
+      "failed_tool_calls": 0,
+      "compactions": 0,
+      "time": {
+        "tool": {
+          "value": 1.0,
+          "unit": "seconds",
+          "kind": "derived",
+          "sources": [
+            "transcript"
+          ],
+          "coverage": {
+            "observed": 1,
+            "eligible": 1,
+            "population": "transcripts"
+          },
+          "limitations": [
+            "union of call→result intervals as the harness stamped them"
+          ]
+        },
+        "turn_wall": {
+          "value": null,
+          "unit": "seconds",
+          "kind": "derived",
+          "sources": [
+            "transcript"
+          ],
+          "coverage": {
+            "observed": 0,
+            "eligible": 1,
+            "population": "transcripts with turn_duration lines"
+          },
+          "limitations": [
+            "each turn_duration is a user turn's wall time from its prompt: tools, subagents and waiting included, not model time",
+            "subagent transcripts and older harness versions write no turn_duration"
+          ]
+        },
+        "unattributed": {
+          "value": 13.0,
+          "unit": "seconds",
+          "kind": "estimated",
+          "sources": [
+            "transcript"
+          ],
+          "coverage": {
+            "observed": 1,
+            "eligible": 1,
+            "population": "transcripts"
+          },
+          "limitations": [
+            "active span minus tool time: generation, human turns, harness overhead and idleness, which no line tells apart"
+          ]
+        },
+        "waiting_in_tool": {
+          "value": 0.0,
+          "unit": "seconds",
+          "kind": "derived",
+          "sources": [
+            "transcript"
+          ],
+          "coverage": {
+            "observed": 1,
+            "eligible": 1,
+            "population": "transcripts"
+          },
+          "limitations": [
+            "the part of tool time spent in a tool whose job is to wait (sleep, wait loops)"
+          ]
+        }
+      },
+      "findings": 0
+    },
+    {
+      "agent": "pb-i04",
+      "events": 0,
+      "first": null,
+      "last": null,
+      "span_secs": 0,
+      "lease_held_secs": 0,
+      "lease_blocked_secs": 0,
+      "refusals": 0,
+      "mail_sent": 0,
+      "mail_received": 0,
+      "notices_received": 0,
+      "transcripts": 1,
+      "tool_secs": 1,
+      "waiting_tool_secs": 0,
+      "unattributed_secs": 10,
+      "tool_calls": 3,
+      "failed_tool_calls": 0,
+      "compactions": 0,
+      "time": {
+        "tool": {
+          "value": 1.0,
+          "unit": "seconds",
+          "kind": "derived",
+          "sources": [
+            "transcript"
+          ],
+          "coverage": {
+            "observed": 1,
+            "eligible": 1,
+            "population": "transcripts"
+          },
+          "limitations": [
+            "union of call→result intervals as the harness stamped them"
+          ]
+        },
+        "turn_wall": {
+          "value": null,
+          "unit": "seconds",
+          "kind": "derived",
+          "sources": [
+            "transcript"
+          ],
+          "coverage": {
+            "observed": 0,
+            "eligible": 1,
+            "population": "transcripts with turn_duration lines"
+          },
+          "limitations": [
+            "each turn_duration is a user turn's wall time from its prompt: tools, subagents and waiting included, not model time",
+            "subagent transcripts and older harness versions write no turn_duration"
+          ]
+        },
+        "unattributed": {
+          "value": 10.0,
+          "unit": "seconds",
+          "kind": "estimated",
+          "sources": [
+            "transcript"
+          ],
+          "coverage": {
+            "observed": 1,
+            "eligible": 1,
+            "population": "transcripts"
+          },
+          "limitations": [
+            "active span minus tool time: generation, human turns, harness overhead and idleness, which no line tells apart"
+          ]
+        },
+        "waiting_in_tool": {
+          "value": 0.0,
+          "unit": "seconds",
+          "kind": "derived",
+          "sources": [
+            "transcript"
+          ],
+          "coverage": {
+            "observed": 1,
+            "eligible": 1,
+            "population": "transcripts"
+          },
+          "limitations": [
+            "the part of tool time spent in a tool whose job is to wait (sleep, wait loops)"
+          ]
+        }
+      },
+      "findings": 0
+    },
+    {
+      "agent": "pb-i05",
+      "events": 0,
+      "first": null,
+      "last": null,
+      "span_secs": 0,
+      "lease_held_secs": 0,
+      "lease_blocked_secs": 0,
+      "refusals": 0,
+      "mail_sent": 0,
+      "mail_received": 0,
+      "notices_received": 0,
+      "transcripts": 1,
+      "tool_secs": 1,
+      "waiting_tool_secs": 0,
+      "unattributed_secs": 8,
+      "tool_calls": 5,
+      "failed_tool_calls": 0,
+      "compactions": 0,
+      "time": {
+        "tool": {
+          "value": 1.0,
+          "unit": "seconds",
+          "kind": "derived",
+          "sources": [
+            "transcript"
+          ],
+          "coverage": {
+            "observed": 1,
+            "eligible": 1,
+            "population": "transcripts"
+          },
+          "limitations": [
+            "union of call→result intervals as the harness stamped them"
+          ]
+        },
+        "turn_wall": {
+          "value": null,
+          "unit": "seconds",
+          "kind": "derived",
+          "sources": [
+            "transcript"
+          ],
+          "coverage": {
+            "observed": 0,
+            "eligible": 1,
+            "population": "transcripts with turn_duration lines"
+          },
+          "limitations": [
+            "each turn_duration is a user turn's wall time from its prompt: tools, subagents and waiting included, not model time",
+            "subagent transcripts and older harness versions write no turn_duration"
+          ]
+        },
+        "unattributed": {
+          "value": 8.0,
+          "unit": "seconds",
+          "kind": "estimated",
+          "sources": [
+            "transcript"
+          ],
+          "coverage": {
+            "observed": 1,
+            "eligible": 1,
+            "population": "transcripts"
+          },
+          "limitations": [
+            "active span minus tool time: generation, human turns, harness overhead and idleness, which no line tells apart"
+          ]
+        },
+        "waiting_in_tool": {
+          "value": 0.0,
+          "unit": "seconds",
+          "kind": "derived",
+          "sources": [
+            "transcript"
+          ],
+          "coverage": {
+            "observed": 1,
+            "eligible": 1,
+            "population": "transcripts"
+          },
+          "limitations": [
+            "the part of tool time spent in a tool whose job is to wait (sleep, wait loops)"
+          ]
+        }
+      },
+      "findings": 0
+    },
+    {
+      "agent": "pb-i06",
+      "events": 0,
+      "first": null,
+      "last": null,
+      "span_secs": 0,
+      "lease_held_secs": 0,
+      "lease_blocked_secs": 0,
+      "refusals": 0,
+      "mail_sent": 0,
+      "mail_received": 0,
+      "notices_received": 0,
+      "transcripts": 1,
+      "tool_secs": 1,
+      "waiting_tool_secs": 0,
+      "unattributed_secs": 10,
+      "tool_calls": 4,
+      "failed_tool_calls": 0,
+      "compactions": 0,
+      "time": {
+        "tool": {
+          "value": 1.0,
+          "unit": "seconds",
+          "kind": "derived",
+          "sources": [
+            "transcript"
+          ],
+          "coverage": {
+            "observed": 1,
+            "eligible": 1,
+            "population": "transcripts"
+          },
+          "limitations": [
+            "union of call→result intervals as the harness stamped them"
+          ]
+        },
+        "turn_wall": {
+          "value": null,
+          "unit": "seconds",
+          "kind": "derived",
+          "sources": [
+            "transcript"
+          ],
+          "coverage": {
+            "observed": 0,
+            "eligible": 1,
+            "population": "transcripts with turn_duration lines"
+          },
+          "limitations": [
+            "each turn_duration is a user turn's wall time from its prompt: tools, subagents and waiting included, not model time",
+            "subagent transcripts and older harness versions write no turn_duration"
+          ]
+        },
+        "unattributed": {
+          "value": 10.0,
+          "unit": "seconds",
+          "kind": "estimated",
+          "sources": [
+            "transcript"
+          ],
+          "coverage": {
+            "observed": 1,
+            "eligible": 1,
+            "population": "transcripts"
+          },
+          "limitations": [
+            "active span minus tool time: generation, human turns, harness overhead and idleness, which no line tells apart"
+          ]
+        },
+        "waiting_in_tool": {
+          "value": 0.0,
+          "unit": "seconds",
+          "kind": "derived",
+          "sources": [
+            "transcript"
+          ],
+          "coverage": {
+            "observed": 1,
+            "eligible": 1,
+            "population": "transcripts"
+          },
+          "limitations": [
+            "the part of tool time spent in a tool whose job is to wait (sleep, wait loops)"
+          ]
+        }
+      },
+      "findings": 0
+    },
+    {
+      "agent": "pb-i07",
+      "events": 0,
+      "first": null,
+      "last": null,
+      "span_secs": 0,
+      "lease_held_secs": 0,
+      "lease_blocked_secs": 0,
+      "refusals": 0,
+      "mail_sent": 0,
+      "mail_received": 0,
+      "notices_received": 0,
+      "transcripts": 1,
+      "tool_secs": 1,
+      "waiting_tool_secs": 0,
+      "unattributed_secs": 11,
+      "tool_calls": 5,
+      "failed_tool_calls": 0,
+      "compactions": 0,
+      "time": {
+        "tool": {
+          "value": 1.0,
+          "unit": "seconds",
+          "kind": "derived",
+          "sources": [
+            "transcript"
+          ],
+          "coverage": {
+            "observed": 1,
+            "eligible": 1,
+            "population": "transcripts"
+          },
+          "limitations": [
+            "union of call→result intervals as the harness stamped them"
+          ]
+        },
+        "turn_wall": {
+          "value": null,
+          "unit": "seconds",
+          "kind": "derived",
+          "sources": [
+            "transcript"
+          ],
+          "coverage": {
+            "observed": 0,
+            "eligible": 1,
+            "population": "transcripts with turn_duration lines"
+          },
+          "limitations": [
+            "each turn_duration is a user turn's wall time from its prompt: tools, subagents and waiting included, not model time",
+            "subagent transcripts and older harness versions write no turn_duration"
+          ]
+        },
+        "unattributed": {
+          "value": 11.0,
+          "unit": "seconds",
+          "kind": "estimated",
+          "sources": [
+            "transcript"
+          ],
+          "coverage": {
+            "observed": 1,
+            "eligible": 1,
+            "population": "transcripts"
+          },
+          "limitations": [
+            "active span minus tool time: generation, human turns, harness overhead and idleness, which no line tells apart"
+          ]
+        },
+        "waiting_in_tool": {
+          "value": 0.0,
+          "unit": "seconds",
+          "kind": "derived",
+          "sources": [
+            "transcript"
+          ],
+          "coverage": {
+            "observed": 1,
+            "eligible": 1,
+            "population": "transcripts"
+          },
+          "limitations": [
+            "the part of tool time spent in a tool whose job is to wait (sleep, wait loops)"
+          ]
+        }
+      },
+      "findings": 0
+    },
+    {
+      "agent": "pb-s01",
+      "events": 0,
+      "first": null,
+      "last": null,
+      "span_secs": 0,
+      "lease_held_secs": 0,
+      "lease_blocked_secs": 0,
+      "refusals": 0,
+      "mail_sent": 0,
+      "mail_received": 0,
+      "notices_received": 0,
+      "transcripts": 1,
+      "tool_secs": 1,
+      "waiting_tool_secs": 0,
+      "unattributed_secs": 12,
+      "tool_calls": 5,
+      "failed_tool_calls": 1,
+      "compactions": 0,
+      "time": {
+        "tool": {
+          "value": 1.0,
+          "unit": "seconds",
+          "kind": "derived",
+          "sources": [
+            "transcript"
+          ],
+          "coverage": {
+            "observed": 1,
+            "eligible": 1,
+            "population": "transcripts"
+          },
+          "limitations": [
+            "union of call→result intervals as the harness stamped them"
+          ]
+        },
+        "turn_wall": {
+          "value": null,
+          "unit": "seconds",
+          "kind": "derived",
+          "sources": [
+            "transcript"
+          ],
+          "coverage": {
+            "observed": 0,
+            "eligible": 1,
+            "population": "transcripts with turn_duration lines"
+          },
+          "limitations": [
+            "each turn_duration is a user turn's wall time from its prompt: tools, subagents and waiting included, not model time",
+            "subagent transcripts and older harness versions write no turn_duration"
+          ]
+        },
+        "unattributed": {
+          "value": 12.0,
+          "unit": "seconds",
+          "kind": "estimated",
+          "sources": [
+            "transcript"
+          ],
+          "coverage": {
+            "observed": 1,
+            "eligible": 1,
+            "population": "transcripts"
+          },
+          "limitations": [
+            "active span minus tool time: generation, human turns, harness overhead and idleness, which no line tells apart"
+          ]
+        },
+        "waiting_in_tool": {
+          "value": 0.0,
+          "unit": "seconds",
+          "kind": "derived",
+          "sources": [
+            "transcript"
+          ],
+          "coverage": {
+            "observed": 1,
+            "eligible": 1,
+            "population": "transcripts"
+          },
+          "limitations": [
+            "the part of tool time spent in a tool whose job is to wait (sleep, wait loops)"
+          ]
+        }
+      },
+      "findings": 1
+    },
+    {
+      "agent": "pb-s02",
+      "events": 0,
+      "first": null,
+      "last": null,
+      "span_secs": 0,
+      "lease_held_secs": 0,
+      "lease_blocked_secs": 0,
+      "refusals": 0,
+      "mail_sent": 0,
+      "mail_received": 0,
+      "notices_received": 0,
+      "transcripts": 1,
+      "tool_secs": 1,
+      "waiting_tool_secs": 0,
+      "unattributed_secs": 9,
+      "tool_calls": 5,
+      "failed_tool_calls": 0,
+      "compactions": 0,
+      "time": {
+        "tool": {
+          "value": 1.0,
+          "unit": "seconds",
+          "kind": "derived",
+          "sources": [
+            "transcript"
+          ],
+          "coverage": {
+            "observed": 1,
+            "eligible": 1,
+            "population": "transcripts"
+          },
+          "limitations": [
+            "union of call→result intervals as the harness stamped them"
+          ]
+        },
+        "turn_wall": {
+          "value": null,
+          "unit": "seconds",
+          "kind": "derived",
+          "sources": [
+            "transcript"
+          ],
+          "coverage": {
+            "observed": 0,
+            "eligible": 1,
+            "population": "transcripts with turn_duration lines"
+          },
+          "limitations": [
+            "each turn_duration is a user turn's wall time from its prompt: tools, subagents and waiting included, not model time",
+            "subagent transcripts and older harness versions write no turn_duration"
+          ]
+        },
+        "unattributed": {
+          "value": 9.0,
+          "unit": "seconds",
+          "kind": "estimated",
+          "sources": [
+            "transcript"
+          ],
+          "coverage": {
+            "observed": 1,
+            "eligible": 1,
+            "population": "transcripts"
+          },
+          "limitations": [
+            "active span minus tool time: generation, human turns, harness overhead and idleness, which no line tells apart"
+          ]
+        },
+        "waiting_in_tool": {
+          "value": 0.0,
+          "unit": "seconds",
+          "kind": "derived",
+          "sources": [
+            "transcript"
+          ],
+          "coverage": {
+            "observed": 1,
+            "eligible": 1,
+            "population": "transcripts"
+          },
+          "limitations": [
+            "the part of tool time spent in a tool whose job is to wait (sleep, wait loops)"
+          ]
+        }
+      },
+      "findings": 0
+    },
+    {
+      "agent": "pb-s03",
+      "events": 0,
+      "first": null,
+      "last": null,
+      "span_secs": 0,
+      "lease_held_secs": 0,
+      "lease_blocked_secs": 0,
+      "refusals": 0,
+      "mail_sent": 0,
+      "mail_received": 0,
+      "notices_received": 0,
+      "transcripts": 1,
+      "tool_secs": 8,
+      "waiting_tool_secs": 7,
+      "unattributed_secs": 9,
+      "tool_calls": 5,
+      "failed_tool_calls": 0,
+      "compactions": 0,
+      "time": {
+        "tool": {
+          "value": 8.0,
+          "unit": "seconds",
+          "kind": "derived",
+          "sources": [
+            "transcript"
+          ],
+          "coverage": {
+            "observed": 1,
+            "eligible": 1,
+            "population": "transcripts"
+          },
+          "limitations": [
+            "union of call→result intervals as the harness stamped them"
+          ]
+        },
+        "turn_wall": {
+          "value": null,
+          "unit": "seconds",
+          "kind": "derived",
+          "sources": [
+            "transcript"
+          ],
+          "coverage": {
+            "observed": 0,
+            "eligible": 1,
+            "population": "transcripts with turn_duration lines"
+          },
+          "limitations": [
+            "each turn_duration is a user turn's wall time from its prompt: tools, subagents and waiting included, not model time",
+            "subagent transcripts and older harness versions write no turn_duration"
+          ]
+        },
+        "unattributed": {
+          "value": 9.0,
+          "unit": "seconds",
+          "kind": "estimated",
+          "sources": [
+            "transcript"
+          ],
+          "coverage": {
+            "observed": 1,
+            "eligible": 1,
+            "population": "transcripts"
+          },
+          "limitations": [
+            "active span minus tool time: generation, human turns, harness overhead and idleness, which no line tells apart"
+          ]
+        },
+        "waiting_in_tool": {
+          "value": 7.0,
+          "unit": "seconds",
+          "kind": "derived",
+          "sources": [
+            "transcript"
+          ],
+          "coverage": {
+            "observed": 1,
+            "eligible": 1,
+            "population": "transcripts"
+          },
+          "limitations": [
+            "the part of tool time spent in a tool whose job is to wait (sleep, wait loops)"
+          ]
+        }
+      },
+      "findings": 0
+    },
+    {
+      "agent": "w-pb-c01",
+      "events": 3,
+      "first": "2026-12-11T09:59:27.186586423Z",
+      "last": "2026-12-11T09:59:35.987394137Z",
+      "span_secs": 8,
+      "lease_held_secs": 8,
+      "lease_blocked_secs": 0,
+      "refusals": 0,
+      "mail_sent": 1,
+      "mail_received": 0,
+      "notices_received": 0,
+      "transcripts": 0,
+      "tool_secs": null,
+      "waiting_tool_secs": null,
+      "unattributed_secs": null,
+      "tool_calls": null,
+      "failed_tool_calls": null,
+      "compactions": null,
+      "findings": 0
+    },
+    {
+      "agent": "w-pb-c02",
+      "events": 4,
+      "first": "2026-12-11T09:59:46.216356527Z",
+      "last": "2026-12-11T10:00:00.207584262Z",
+      "span_secs": 13,
+      "lease_held_secs": 13,
+      "lease_blocked_secs": 0,
+      "refusals": 0,
+      "mail_sent": 1,
+      "mail_received": 0,
+      "notices_received": 0,
+      "transcripts": 0,
+      "tool_secs": null,
+      "waiting_tool_secs": null,
+      "unattributed_secs": null,
+      "tool_calls": null,
+      "failed_tool_calls": null,
+      "compactions": null,
+      "findings": 0
+    },
+    {
+      "agent": "w-pb-c03",
+      "events": 4,
+      "first": "2026-12-11T10:00:11.461701796Z",
+      "last": "2026-12-11T10:00:19.429865257Z",
+      "span_secs": 7,
+      "lease_held_secs": 7,
+      "lease_blocked_secs": 0,
+      "refusals": 0,
+      "mail_sent": 1,
+      "mail_received": 0,
+      "notices_received": 0,
+      "transcripts": 0,
+      "tool_secs": null,
+      "waiting_tool_secs": null,
+      "unattributed_secs": null,
+      "tool_calls": null,
+      "failed_tool_calls": null,
+      "compactions": null,
+      "findings": 0
+    },
+    {
+      "agent": "w-pb-c04",
+      "events": 4,
+      "first": "2026-12-11T10:00:30.706743452Z",
+      "last": "2026-12-11T10:00:43.492263569Z",
+      "span_secs": 12,
+      "lease_held_secs": 12,
+      "lease_blocked_secs": 0,
+      "refusals": 0,
+      "mail_sent": 1,
+      "mail_received": 0,
+      "notices_received": 0,
+      "transcripts": 0,
+      "tool_secs": null,
+      "waiting_tool_secs": null,
+      "unattributed_secs": null,
+      "tool_calls": null,
+      "failed_tool_calls": null,
+      "compactions": null,
+      "findings": 0
+    },
+    {
+      "agent": "w-pb-c05",
+      "events": 4,
+      "first": "2026-12-11T10:01:25.646260125Z",
+      "last": "2026-12-11T10:01:30.712530125Z",
+      "span_secs": 5,
+      "lease_held_secs": 5,
+      "lease_blocked_secs": 0,
+      "refusals": 0,
+      "mail_sent": 0,
+      "mail_received": 0,
+      "notices_received": 0,
+      "transcripts": 0,
+      "tool_secs": null,
+      "waiting_tool_secs": null,
+      "unattributed_secs": null,
+      "tool_calls": null,
+      "failed_tool_calls": null,
+      "compactions": null,
+      "findings": 0
+    },
+    {
+      "agent": "w-pb-i01",
+      "events": 3,
+      "first": "2026-12-11T09:59:26.957892106Z",
+      "last": "2026-12-11T09:59:32.529697002Z",
+      "span_secs": 5,
+      "lease_held_secs": 5,
+      "lease_blocked_secs": 0,
+      "refusals": 0,
+      "mail_sent": 0,
+      "mail_received": 0,
+      "notices_received": 0,
+      "transcripts": 0,
+      "tool_secs": null,
+      "waiting_tool_secs": null,
+      "unattributed_secs": null,
+      "tool_calls": null,
+      "failed_tool_calls": null,
+      "compactions": null,
+      "findings": 0
+    },
+    {
+      "agent": "w-pb-i02",
+      "events": 3,
+      "first": "2026-12-11T09:59:44.250997777Z",
+      "last": "2026-12-11T09:59:51.558268351Z",
+      "span_secs": 7,
+      "lease_held_secs": 7,
+      "lease_blocked_secs": 0,
+      "refusals": 0,
+      "mail_sent": 0,
+      "mail_received": 0,
+      "notices_received": 0,
+      "transcripts": 0,
+      "tool_secs": null,
+      "waiting_tool_secs": null,
+      "unattributed_secs": null,
+      "tool_calls": null,
+      "failed_tool_calls": null,
+      "compactions": null,
+      "findings": 0
+    },
+    {
+      "agent": "w-pb-i03",
+      "events": 3,
+      "first": "2026-12-11T10:00:02.563094550Z",
+      "last": "2026-12-11T10:00:12.366769157Z",
+      "span_secs": 9,
+      "lease_held_secs": 9,
+      "lease_blocked_secs": 0,
+      "refusals": 0,
+      "mail_sent": 0,
+      "mail_received": 0,
+      "notices_received": 0,
+      "transcripts": 0,
+      "tool_secs": null,
+      "waiting_tool_secs": null,
+      "unattributed_secs": null,
+      "tool_calls": null,
+      "failed_tool_calls": null,
+      "compactions": null,
+      "findings": 0
+    },
+    {
+      "agent": "w-pb-i04",
+      "events": 3,
+      "first": "2026-12-11T10:00:27.227299044Z",
+      "last": "2026-12-11T10:00:34.826944156Z",
+      "span_secs": 7,
+      "lease_held_secs": 7,
+      "lease_blocked_secs": 0,
+      "refusals": 0,
+      "mail_sent": 0,
+      "mail_received": 0,
+      "notices_received": 0,
+      "transcripts": 0,
+      "tool_secs": null,
+      "waiting_tool_secs": null,
+      "unattributed_secs": null,
+      "tool_calls": null,
+      "failed_tool_calls": null,
+      "compactions": null,
+      "findings": 0
+    },
+    {
+      "agent": "w-pb-i05",
+      "events": 3,
+      "first": "2026-12-11T10:00:45.811792683Z",
+      "last": "2026-12-11T10:00:54.299401483Z",
+      "span_secs": 8,
+      "lease_held_secs": 8,
+      "lease_blocked_secs": 0,
+      "refusals": 0,
+      "mail_sent": 0,
+      "mail_received": 0,
+      "notices_received": 0,
+      "transcripts": 0,
+      "tool_secs": null,
+      "waiting_tool_secs": null,
+      "unattributed_secs": null,
+      "tool_calls": null,
+      "failed_tool_calls": null,
+      "compactions": null,
+      "findings": 0
+    },
+    {
+      "agent": "w-pb-i06",
+      "events": 3,
+      "first": "2026-12-11T10:00:55.442775273Z",
+      "last": "2026-12-11T10:01:04.569294964Z",
+      "span_secs": 9,
+      "lease_held_secs": 9,
+      "lease_blocked_secs": 0,
+      "refusals": 0,
+      "mail_sent": 0,
+      "mail_received": 0,
+      "notices_received": 0,
+      "transcripts": 0,
+      "tool_secs": null,
+      "waiting_tool_secs": null,
+      "unattributed_secs": null,
+      "tool_calls": null,
+      "failed_tool_calls": null,
+      "compactions": null,
+      "findings": 0
+    },
+    {
+      "agent": "w-pb-i07",
+      "events": 3,
+      "first": "2026-12-11T10:01:06.028766766Z",
+      "last": "2026-12-11T10:01:15.421269070Z",
+      "span_secs": 9,
+      "lease_held_secs": 9,
+      "lease_blocked_secs": 0,
+      "refusals": 0,
+      "mail_sent": 0,
+      "mail_received": 0,
+      "notices_received": 0,
+      "transcripts": 0,
+      "tool_secs": null,
+      "waiting_tool_secs": null,
+      "unattributed_secs": null,
+      "tool_calls": null,
+      "failed_tool_calls": null,
+      "compactions": null,
+      "findings": 0
+    },
+    {
+      "agent": "w-pb-s01",
+      "events": 3,
+      "first": "2026-12-11T10:01:16.873760803Z",
+      "last": "2026-12-11T10:01:27.464806760Z",
+      "span_secs": 10,
+      "lease_held_secs": 10,
+      "lease_blocked_secs": 0,
+      "refusals": 0,
+      "mail_sent": 0,
+      "mail_received": 0,
+      "notices_received": 0,
+      "transcripts": 0,
+      "tool_secs": null,
+      "waiting_tool_secs": null,
+      "unattributed_secs": null,
+      "tool_calls": null,
+      "failed_tool_calls": null,
+      "compactions": null,
+      "findings": 0
+    },
+    {
+      "agent": "w-pb-s02",
+      "events": 3,
+      "first": "2026-12-11T10:01:39.174335466Z",
+      "last": "2026-12-11T10:01:46.971703269Z",
+      "span_secs": 7,
+      "lease_held_secs": 7,
+      "lease_blocked_secs": 0,
+      "refusals": 0,
+      "mail_sent": 0,
+      "mail_received": 0,
+      "notices_received": 0,
+      "transcripts": 0,
+      "tool_secs": null,
+      "waiting_tool_secs": null,
+      "unattributed_secs": null,
+      "tool_calls": null,
+      "failed_tool_calls": null,
+      "compactions": null,
+      "findings": 0
+    },
+    {
+      "agent": "w-pb-s03",
+      "events": 8,
+      "first": "2026-12-11T10:01:41.960147284Z",
+      "last": "2026-12-11T10:01:57.678986953Z",
+      "span_secs": 15,
+      "lease_held_secs": 6,
+      "lease_blocked_secs": 8,
+      "refusals": 4,
+      "mail_sent": 0,
+      "mail_received": 0,
+      "notices_received": 0,
+      "transcripts": 0,
+      "tool_secs": null,
+      "waiting_tool_secs": null,
+      "unattributed_secs": null,
+      "tool_calls": null,
+      "failed_tool_calls": null,
+      "compactions": null,
+      "findings": 1
+    },
+    {
+      "agent": "xb-orch",
+      "events": 45,
+      "first": "2026-12-11T09:59:37.588742835Z",
+      "last": "2026-12-11T10:02:04.520942604Z",
+      "span_secs": 146,
+      "lease_held_secs": 0,
+      "lease_blocked_secs": 0,
+      "refusals": 0,
+      "mail_sent": 0,
+      "mail_received": 0,
+      "notices_received": 0,
+      "transcripts": 0,
+      "tool_secs": null,
+      "waiting_tool_secs": null,
+      "unattributed_secs": null,
+      "tool_calls": null,
+      "failed_tool_calls": null,
+      "compactions": null,
+      "findings": 0
+    }
+  ],
+  "closure": {
+    "tracker": "absent",
+    "coverage": {
+      "value": 0.0,
+      "unit": "ratio",
+      "kind": "derived",
+      "sources": [
+        "bead-closed",
+        "plan.json"
+      ],
+      "coverage": {
+        "observed": 0,
+        "eligible": 15,
+        "population": "beads in the plan snapshot"
+      },
+      "limitations": [
+        "a bead without a tracker close is dated by its handoff or last release, both estimates, or not at all"
+      ]
+    },
+    "by_source": {
+      "bead-closed": 0,
+      "handoff": 4,
+      "last-release": 11,
+      "none": 0
+    },
+    "note": "bd records closes in .beads/interactions.jsonl only when BD_AUDIT_ENABLED=1 is set in the environment bd runs in (or `bd config set audit.enabled true`), before the work; enabling it afterwards recovers nothing"
+  },
+  "tokens": {
+    "output_tokens": {
+      "value": 21920,
+      "unit": "count",
+      "kind": "derived",
+      "sources": [
+        "transcript"
+      ],
+      "coverage": {
+        "observed": 15,
+        "eligible": 15,
+        "population": "transcripts in the window"
+      },
+      "limitations": [
+        "one request per message id, first line kept: a rule checked on Claude Code 2.1.319 to 2.1.341 transcripts (docs/format-notes.md §12) and applied unchecked to any other version",
+        "tokens of agents with no transcript on this machine are not here"
+      ]
+    },
+    "input_tokens": {
+      "value": 3455477,
+      "unit": "count",
+      "kind": "derived",
+      "sources": [
+        "transcript"
+      ],
+      "coverage": {
+        "observed": 15,
+        "eligible": 15,
+        "population": "transcripts in the window"
+      },
+      "limitations": [
+        "one request per message id, first line kept: a rule checked on Claude Code 2.1.319 to 2.1.341 transcripts (docs/format-notes.md §12) and applied unchecked to any other version",
+        "tokens of agents with no transcript on this machine are not here"
+      ]
+    },
+    "requests": {
+      "value": 68,
+      "unit": "count",
+      "kind": "derived",
+      "sources": [
+        "transcript"
+      ],
+      "coverage": {
+        "observed": 15,
+        "eligible": 15,
+        "population": "transcripts in the window"
+      },
+      "limitations": [
+        "one request per message id, first line kept: a rule checked on Claude Code 2.1.319 to 2.1.341 transcripts (docs/format-notes.md §12) and applied unchecked to any other version",
+        "tokens of agents with no transcript on this machine are not here"
+      ]
+    },
+    "by_model": {
+      "claude-sonnet-5-5": {
+        "requests": 68,
+        "input": 136,
+        "output": 21920,
+        "cache_read": 2915027,
+        "cache_creation": 540314
+      }
+    },
+    "by_agent": {
+      "pb-c01": {
+        "requests": 4,
+        "input": 8,
+        "output": 1626,
+        "cache_read": 161664,
+        "cache_creation": 36530
+      },
+      "pb-c02": {
+        "requests": 5,
+        "input": 10,
+        "output": 2627,
+        "cache_read": 220352,
+        "cache_creation": 37127
+      },
+      "pb-c03": {
+        "requests": 4,
+        "input": 8,
+        "output": 1582,
+        "cache_read": 166413,
+        "cache_creation": 35689
+      },
+      "pb-c04": {
+        "requests": 4,
+        "input": 8,
+        "output": 2170,
+        "cache_read": 169299,
+        "cache_creation": 37027
+      },
+      "pb-c05": {
+        "requests": 4,
+        "input": 8,
+        "output": 1017,
+        "cache_read": 169661,
+        "cache_creation": 36189
+      },
+      "pb-i01": {
+        "requests": 4,
+        "input": 8,
+        "output": 1036,
+        "cache_read": 160765,
+        "cache_creation": 35743
+      },
+      "pb-i02": {
+        "requests": 4,
+        "input": 8,
+        "output": 1297,
+        "cache_read": 164405,
+        "cache_creation": 34612
+      },
+      "pb-i03": {
+        "requests": 4,
+        "input": 8,
+        "output": 1526,
+        "cache_read": 164791,
+        "cache_creation": 34868
+      },
+      "pb-i04": {
+        "requests": 4,
+        "input": 8,
+        "output": 1202,
+        "cache_read": 166066,
+        "cache_creation": 34933
+      },
+      "pb-i05": {
+        "requests": 5,
+        "input": 10,
+        "output": 1437,
+        "cache_read": 217029,
+        "cache_creation": 35512
+      },
+      "pb-i06": {
+        "requests": 5,
+        "input": 10,
+        "output": 1169,
+        "cache_read": 218781,
+        "cache_creation": 36194
+      },
+      "pb-i07": {
+        "requests": 5,
+        "input": 10,
+        "output": 1346,
+        "cache_read": 219262,
+        "cache_creation": 36012
+      },
+      "pb-s01": {
+        "requests": 6,
+        "input": 12,
+        "output": 1322,
+        "cache_read": 270860,
+        "cache_creation": 35971
+      },
+      "pb-s02": {
+        "requests": 5,
+        "input": 10,
+        "output": 1134,
+        "cache_read": 222020,
+        "cache_creation": 36475
+      },
+      "pb-s03": {
+        "requests": 5,
+        "input": 10,
+        "output": 1429,
+        "cache_read": 223659,
+        "cache_creation": 37432
+      }
+    },
+    "conflicts": [],
+    "cross_transcript_duplicates": 0,
+    "usage_without_id": 0,
+    "synthetic": 0
+  },
+  "git": {
+    "note": null,
+    "shallow": false,
+    "commits": {
+      "value": 15,
+      "unit": "count",
+      "kind": "observed",
+      "sources": [
+        "git"
+      ],
+      "coverage": null,
+      "limitations": [
+        "uncommitted work is invisible; a squash merge loses per-agent trailers"
+      ]
+    },
+    "trailer_coverage": {
+      "value": 1.0,
+      "unit": "ratio",
+      "kind": "observed",
+      "sources": [
+        "git"
+      ],
+      "coverage": null,
+      "limitations": [
+        "uncommitted work is invisible; a squash merge loses per-agent trailers"
+      ]
+    },
+    "attempt_coverage": {
+      "value": 1.0,
+      "unit": "ratio",
+      "kind": "estimated",
+      "sources": [
+        "git",
+        "ledger"
+      ],
+      "coverage": null,
+      "limitations": [
+        "joined by trailer and time, or by a bead id in the message; never by hash",
+        "uncommitted work is invisible; a squash merge loses per-agent trailers"
+      ]
+    },
+    "file_overlap": {
+      "value": 1,
+      "unit": "count",
+      "kind": "derived",
+      "sources": [
+        "git",
+        "ledger"
+      ],
+      "coverage": null,
+      "limitations": [
+        "uncommitted work is invisible; a squash merge loses per-agent trailers",
+        "overlap is a fact, not a conflict and not rework"
+      ]
+    },
+    "concurrent_overlap": {
+      "value": 0,
+      "unit": "count",
+      "kind": "derived",
+      "sources": [
+        "git",
+        "ledger"
+      ],
+      "coverage": null,
+      "limitations": [
+        "uncommitted work is invisible; a squash merge loses per-agent trailers"
+      ]
+    },
+    "retouch_rate": {
+      "value": 0.0769,
+      "unit": "ratio",
+      "kind": "proxy",
+      "sources": [
+        "git",
+        "ledger"
+      ],
+      "coverage": {
+        "observed": 13,
+        "eligible": 13,
+        "population": "files changed by attributed commits"
+      },
+      "limitations": [
+        "candidates only: refactors and planned sequences re-touch too; never read as rework",
+        "uncommitted work is invisible; a squash merge loses per-agent trailers"
+      ]
+    },
+    "overlaps": [
+      {
+        "path": "src/text.rs",
+        "attempts": [
+          "w-pb-s01/pb-s01",
+          "w-pb-s02/pb-s02",
+          "w-pb-s03/pb-s03"
+        ],
+        "concurrent": false
+      }
+    ],
+    "retouch_candidates": [
+      {
+        "path": "src/text.rs",
+        "earlier": "w-pb-s01/pb-s01",
+        "later": "w-pb-s02/pb-s02",
+        "at": "2026-12-11T10:01:46Z",
+        "sha": "4899c59a15ae6a3fccf3b0e642a2e5e5411979c9"
+      }
+    ]
+  },
+  "attempts": [
+    {
+      "agent": "w-pb-i01",
+      "bead": "pb-i01",
+      "start": "2026-12-11T09:59:26.957892106Z",
+      "end": "2026-12-11T09:59:32.529697002Z",
+      "declared": 1,
+      "commits": 1,
+      "files_written": null,
+      "test_runs": null,
+      "longest_quiet_secs": null,
+      "quiet_calls": null
+    },
+    {
+      "agent": "w-pb-c01",
+      "bead": "pb-c01",
+      "start": "2026-12-11T09:59:27.186586423Z",
+      "end": "2026-12-11T09:59:35.987394137Z",
+      "declared": 1,
+      "commits": 1,
+      "files_written": null,
+      "test_runs": null,
+      "longest_quiet_secs": null,
+      "quiet_calls": null
+    },
+    {
+      "agent": "w-pb-i02",
+      "bead": "pb-i02",
+      "start": "2026-12-11T09:59:44.250997777Z",
+      "end": "2026-12-11T09:59:51.558268351Z",
+      "declared": 1,
+      "commits": 1,
+      "files_written": null,
+      "test_runs": null,
+      "longest_quiet_secs": null,
+      "quiet_calls": null
+    },
+    {
+      "agent": "w-pb-c02",
+      "bead": "pb-c02",
+      "start": "2026-12-11T09:59:46.223577910Z",
+      "end": "2026-12-11T10:00:00.207584262Z",
+      "declared": 1,
+      "commits": 1,
+      "files_written": null,
+      "test_runs": null,
+      "longest_quiet_secs": null,
+      "quiet_calls": null
+    },
+    {
+      "agent": "w-pb-i03",
+      "bead": "pb-i03",
+      "start": "2026-12-11T10:00:02.563094550Z",
+      "end": "2026-12-11T10:00:12.366769157Z",
+      "declared": 1,
+      "commits": 1,
+      "files_written": null,
+      "test_runs": null,
+      "longest_quiet_secs": null,
+      "quiet_calls": null
+    },
+    {
+      "agent": "w-pb-c03",
+      "bead": "pb-c03",
+      "start": "2026-12-11T10:00:11.469753922Z",
+      "end": "2026-12-11T10:00:19.429865257Z",
+      "declared": 1,
+      "commits": 1,
+      "files_written": null,
+      "test_runs": null,
+      "longest_quiet_secs": null,
+      "quiet_calls": null
+    },
+    {
+      "agent": "w-pb-i04",
+      "bead": "pb-i04",
+      "start": "2026-12-11T10:00:27.227299044Z",
+      "end": "2026-12-11T10:00:34.826944156Z",
+      "declared": 1,
+      "commits": 1,
+      "files_written": null,
+      "test_runs": null,
+      "longest_quiet_secs": null,
+      "quiet_calls": null
+    },
+    {
+      "agent": "w-pb-c04",
+      "bead": "pb-c04",
+      "start": "2026-12-11T10:00:30.714609779Z",
+      "end": "2026-12-11T10:00:43.492263569Z",
+      "declared": 1,
+      "commits": 1,
+      "files_written": null,
+      "test_runs": null,
+      "longest_quiet_secs": null,
+      "quiet_calls": null
+    },
+    {
+      "agent": "w-pb-i05",
+      "bead": "pb-i05",
+      "start": "2026-12-11T10:00:45.811792683Z",
+      "end": "2026-12-11T10:00:54.299401483Z",
+      "declared": 1,
+      "commits": 1,
+      "files_written": null,
+      "test_runs": null,
+      "longest_quiet_secs": null,
+      "quiet_calls": null
+    },
+    {
+      "agent": "w-pb-i06",
+      "bead": "pb-i06",
+      "start": "2026-12-11T10:00:55.442775273Z",
+      "end": "2026-12-11T10:01:04.569294964Z",
+      "declared": 1,
+      "commits": 1,
+      "files_written": null,
+      "test_runs": null,
+      "longest_quiet_secs": null,
+      "quiet_calls": null
+    },
+    {
+      "agent": "w-pb-i07",
+      "bead": "pb-i07",
+      "start": "2026-12-11T10:01:06.028766766Z",
+      "end": "2026-12-11T10:01:15.421269070Z",
+      "declared": 1,
+      "commits": 1,
+      "files_written": null,
+      "test_runs": null,
+      "longest_quiet_secs": null,
+      "quiet_calls": null
+    },
+    {
+      "agent": "w-pb-s01",
+      "bead": "pb-s01",
+      "start": "2026-12-11T10:01:16.873760803Z",
+      "end": "2026-12-11T10:01:27.464806760Z",
+      "declared": 1,
+      "commits": 1,
+      "files_written": null,
+      "test_runs": null,
+      "longest_quiet_secs": null,
+      "quiet_calls": null
+    },
+    {
+      "agent": "w-pb-c05",
+      "bead": "pb-c05",
+      "start": "2026-12-11T10:01:25.653829392Z",
+      "end": "2026-12-11T10:01:30.712530125Z",
+      "declared": 1,
+      "commits": 1,
+      "files_written": null,
+      "test_runs": null,
+      "longest_quiet_secs": null,
+      "quiet_calls": null
+    },
+    {
+      "agent": "w-pb-s02",
+      "bead": "pb-s02",
+      "start": "2026-12-11T10:01:39.174335466Z",
+      "end": "2026-12-11T10:01:46.971703269Z",
+      "declared": 1,
+      "commits": 1,
+      "files_written": null,
+      "test_runs": null,
+      "longest_quiet_secs": null,
+      "quiet_calls": null
+    },
+    {
+      "agent": "w-pb-s03",
+      "bead": "pb-s03",
+      "start": "2026-12-11T10:01:50.799662866Z",
+      "end": "2026-12-11T10:01:57.678986953Z",
+      "declared": 1,
+      "commits": 1,
+      "files_written": null,
+      "test_runs": null,
+      "longest_quiet_secs": null,
+      "quiet_calls": null
+    }
+  ],
+  "summary": [
+    {
+      "category": "waiting",
+      "findings": 1,
+      "occurrences": 1,
+      "measured_secs": 8,
+      "estimated_secs": 0,
+      "duration_unknown": 0
+    },
+    {
+      "category": "tool",
+      "findings": 1,
+      "occurrences": 1,
+      "measured_secs": 0,
+      "estimated_secs": 0,
+      "duration_unknown": 1
+    }
+  ],
+  "findings": [
+    {
+      "category": "waiting",
+      "kind": "lease-wait",
+      "agent": "w-pb-s03",
+      "counterpart": "w-pb-s02",
+      "paths": [
+        "src/text.rs"
+      ],
+      "attribution": "ledger",
+      "start": "2026-12-11T10:01:41.960147284Z",
+      "end": "2026-12-11T10:01:50.799662866Z",
+      "measured_secs": 8,
+      "estimated_secs": null,
+      "count": 1,
+      "confidence": "CONFIRMED",
+      "summary": "w-pb-s03 could not take src/text.rs for 8s (refused 4×, held by w-pb-s02 with 44m left on its lease), then acquired it",
+      "why": "both ends are ledger rows, so the blocked interval is measured; whether the agent did other work meanwhile is not recorded, so this is time the path was unavailable to it, not time it sat idle",
+      "improvement": "two agents needed this path at once: sequence that work in different waves, or split the file; when a wait is unavoidable, `pact lease acquire --wait` blocks in one call instead of repeated refusals",
+      "cause": "decomposition",
+      "evidence": [
+        {
+          "source": "ledger",
+          "line": 91,
+          "detail": "refused src/text.rs while w-pb-s02 held it"
+        },
+        {
+          "source": "ledger",
+          "line": 92,
+          "detail": "refused src/text.rs while w-pb-s02 held it"
+        },
+        {
+          "source": "ledger",
+          "line": 93,
+          "detail": "refused src/text.rs while w-pb-s02 held it"
+        },
+        {
+          "source": "ledger",
+          "line": 94,
+          "detail": "refused src/text.rs while w-pb-s02 held it"
+        },
+        {
+          "source": "ledger",
+          "line": 97,
+          "detail": "acquired src/text.rs"
+        }
+      ],
+      "evidence_kind": "derived",
+      "sources": [
+        "ledger"
+      ],
+      "figures": {
+        "holder_remaining": {
+          "value": 2698.0,
+          "unit": "seconds",
+          "kind": "observed",
+          "sources": [
+            "ledger"
+          ],
+          "coverage": null,
+          "limitations": []
+        }
+      }
+    },
+    {
+      "category": "tool",
+      "kind": "tool-failures",
+      "agent": "pb-s01",
+      "counterpart": null,
+      "paths": [],
+      "attribution": "inferred 0.50",
+      "start": "2026-12-11T10:01:19.450Z",
+      "end": "2026-12-11T10:01:19.453Z",
+      "measured_secs": null,
+      "estimated_secs": null,
+      "count": 1,
+      "confidence": "CONFIRMED",
+      "summary": "1 of 5 tool calls returned an error (Edit 1)",
+      "why": "each is a turn whose result could not be used; a few are normal exploration, a pattern is not — see the retry and build findings for which these were",
+      "improvement": "failures that name a missing tool, path or permission are environment problems an onboarding check could catch before the agent starts",
+      "cause": "unattributed",
+      "evidence": [
+        {
+          "source": "transcript",
+          "file": "/home/chussenot/.claude/projects/-home-chussenot-Documents-chussenot-pb-runs-pb-b04-A-wt-pb-s01/730e2196-9a2d-414d-bd15-519c58015a5c.jsonl",
+          "line": 44,
+          "detail": "failed Edit `/home/chussenot/Documents/chussenot/pb-runs/pb-b04-A/wt/pb-s01/src/text.rs`: <tool_use_error>InputValidationError: Edit failed due to the following issue:"
+        }
+      ],
+      "evidence_kind": "observed",
+      "sources": [
+        "transcript"
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "kind": "lease-wait",
+      "category": "waiting",
+      "cause": "decomposition",
+      "findings": 1,
+      "occurrences": 1,
+      "agents": [
+        "w-pb-s03"
+      ],
+      "suggestion": "two agents needed this path at once: sequence that work in different waves, or split the file; when a wait is unavoidable, `pact lease acquire --wait` blocks in one call instead of repeated refusals"
+    },
+    {
+      "kind": "tool-failures",
+      "category": "tool",
+      "cause": "unattributed",
+      "findings": 1,
+      "occurrences": 1,
+      "agents": [
+        "pb-s01"
+      ],
+      "suggestion": "failures that name a missing tool, path or permission are environment problems an onboarding check could catch before the agent starts"
+    }
+  ],
+  "unknowable": [
+    "model reasoning time: no line records when generation starts or stops",
+    "idle time: a gap between transcript lines is unattributed, not idle",
+    "task dependencies outside .pact/plan.json and the handoff threads: a dependency nobody wrote down is invisible",
+    "read status without receipts: pact keeps .pact/read/ local by default",
+    "what an agent did while a lease was refused to it",
+    "whether a retried command failed for a transient reason (a lock, the network)"
+  ]
+}

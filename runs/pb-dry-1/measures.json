@@ -1,0 +1,286 @@
+{
+ "run": "pb-dry-1",
+ "arm": "A",
+ "measures": {
+  "elapsed_first_start_to_last_verified_merge": {
+   "value": 277.402,
+   "unit": "seconds",
+   "kind": "derived",
+   "sources": [
+    "ledger",
+    "merged-row"
+   ],
+   "coverage": {
+    "observed": 15,
+    "eligible": 15,
+    "population": "workload beads verified-merged"
+   },
+   "limitations": [
+    "start: the first ledger row naming a workload bead, not the agent's spawn (no dispatch row exists, D20)",
+    "a run with fewer than all beads verified ends at its last verified merge: read it with the count beside it"
+   ]
+  },
+  "time_to_last_verified_merge_from_first_dispatch": {
+   "value": 283.986,
+   "unit": "seconds",
+   "kind": "derived",
+   "sources": [
+    "harness-log",
+    "merged-row"
+   ],
+   "coverage": {
+    "observed": 15,
+    "eligible": 15,
+    "population": "workload beads verified-merged"
+   },
+   "limitations": [
+    "the dispatch time is this kit's own log, not a pact row"
+   ]
+  },
+  "verified_merges": {
+   "value": 15,
+   "unit": "count",
+   "kind": "observed",
+   "sources": [
+    "merged-row"
+   ],
+   "coverage": {
+    "observed": 15,
+    "eligible": 15,
+    "population": "workload beads"
+   },
+   "limitations": []
+  },
+  "ready_to_first_observed_activity_total": {
+   "value": 200.682,
+   "unit": "seconds",
+   "kind": "derived",
+   "sources": [
+    "recount:plan.json",
+    "recount:ledger"
+   ],
+   "coverage": {
+    "observed": 4,
+    "eligible": 15,
+    "population": "workload beads"
+   },
+   "limitations": [
+    "sum over beads of first observed activity minus ready; not a dispatch delay",
+    "a bead whose dependency never landed has no ready time"
+   ]
+  },
+  "critical_path_duration": {
+   "value": 277.402,
+   "unit": "seconds",
+   "kind": "estimated",
+   "sources": [
+    "recount:ledger",
+    "recount:plan.json",
+    "recount:merged-row"
+   ],
+   "coverage": {
+    "observed": 5,
+    "eligible": 5,
+    "population": "steps on the critical path"
+   },
+   "limitations": [
+    "critical path basis: plan-edges"
+   ]
+  },
+  "critical_path_work": {
+   "value": 48.091,
+   "unit": "seconds",
+   "kind": "estimated",
+   "sources": [
+    "recount:ledger",
+    "recount:plan.json",
+    "recount:merged-row"
+   ],
+   "coverage": {
+    "observed": 5,
+    "eligible": 5,
+    "population": "steps on the critical path"
+   },
+   "limitations": [
+    "bounds of each step's observed activity (first row to last release), not continuous work: an agent may have worked before its first row",
+    "critical path basis: plan-edges"
+   ]
+  },
+  "critical_path_wait": {
+   "value": 28.624,
+   "unit": "seconds",
+   "kind": "estimated",
+   "sources": [
+    "recount:ledger",
+    "recount:plan.json",
+    "recount:merged-row"
+   ],
+   "coverage": {
+    "observed": 5,
+    "eligible": 5,
+    "population": "steps on the critical path"
+   },
+   "limitations": [
+    "only lease waits and released-but-not-merged intervals count as evidence; any other wait is in unattributed",
+    "released-but-not-merged includes the merge verification run (the integrator's work) and anything the worker did after its last release",
+    "critical path basis: plan-edges"
+   ]
+  },
+  "critical_path_unattributed": {
+   "value": 200.687,
+   "unit": "seconds",
+   "kind": "estimated",
+   "sources": [
+    "recount:ledger",
+    "recount:plan.json",
+    "recount:merged-row"
+   ],
+   "coverage": {
+    "observed": 5,
+    "eligible": 5,
+    "population": "steps on the critical path"
+   },
+   "limitations": [
+    "time no record explains: agent start-up, reading before the first lease, model time; never read as idle",
+    "critical path basis: plan-edges"
+   ]
+  },
+  "critical_path_start_delay": {
+   "value": 200.682,
+   "unit": "seconds",
+   "kind": "estimated",
+   "sources": [
+    "recount:ledger",
+    "recount:plan.json",
+    "recount:merged-row"
+   ],
+   "coverage": {
+    "observed": 4,
+    "eligible": 5,
+    "population": "steps on the critical path"
+   },
+   "limitations": [
+    "not a dispatch delay: nothing records when the agent was started; this time is inside unattributed unless a record covers it",
+    "a step with no recorded dependency has no ready time",
+    "critical path basis: plan-edges"
+   ]
+  },
+  "critical_path_merge_delay": {
+   "value": 28.623,
+   "unit": "seconds",
+   "kind": "estimated",
+   "sources": [
+    "recount:ledger",
+    "recount:plan.json",
+    "recount:merged-row"
+   ],
+   "coverage": {
+    "observed": 5,
+    "eligible": 5,
+    "population": "steps on the critical path"
+   },
+   "limitations": [
+    "last release \u2192 landing; counted inside wait",
+    "critical path basis: plan-edges"
+   ]
+  },
+  "merge_delay_total": {
+   "value": 87.223,
+   "unit": "seconds",
+   "kind": "estimated",
+   "sources": [
+    "recount:merged-row",
+    "recount:last-release"
+   ],
+   "coverage": {
+    "observed": 15,
+    "eligible": 15,
+    "population": "workload beads"
+   },
+   "limitations": [
+    "recount's merge lag: merged minus closed (the close estimated from the last release; bd is not used in this pilot)"
+   ]
+  },
+  "idle_slot_seconds": {
+   "value": 0.0,
+   "unit": "seconds",
+   "kind": "observed",
+   "sources": [
+    "harness-log"
+   ],
+   "coverage": null,
+   "limitations": [
+    "slot-seconds during which the harness had a free slot and no startable bead; time a slot sat free while a merge ran is not counted"
+   ]
+  },
+  "output_tokens": {
+   "value": 20662,
+   "unit": "count",
+   "kind": "derived",
+   "sources": [
+    "recount:transcript"
+   ],
+   "coverage": {
+    "observed": 15,
+    "eligible": 15,
+    "population": "transcripts in the window"
+   },
+   "limitations": [
+    "one request per message id, first line kept: a rule checked on Claude Code 2.1.319 to 2.1.341 transcripts (docs/format-notes.md \u00a712) and applied unchecked to any other version",
+    "tokens of agents with no transcript on this machine are not here"
+   ]
+  },
+  "cost_usd": {
+   "value": 2.648,
+   "unit": "usd",
+   "kind": "estimated",
+   "sources": [
+    "claude-code:api_request"
+   ],
+   "coverage": {
+    "observed": 15,
+    "eligible": 15,
+    "population": "worker sessions found in telemetry"
+   },
+   "limitations": [
+    "Claude Code's own cost_usd estimate, not an invoice"
+   ]
+  },
+  "unattributed_on_critical_path": {
+   "value": 200.687,
+   "unit": "seconds",
+   "kind": "estimated",
+   "sources": [
+    "recount:ledger",
+    "recount:plan.json",
+    "recount:merged-row"
+   ],
+   "coverage": {
+    "observed": 5,
+    "eligible": 5,
+    "population": "steps on the critical path"
+   },
+   "limitations": [
+    "time no record explains: agent start-up, reading before the first lease, model time; never read as idle",
+    "critical path basis: plan-edges"
+   ]
+  },
+  "failed_or_repeated_verifications": {
+   "value": 0,
+   "unit": "count",
+   "kind": "observed",
+   "sources": [
+    "harness-log",
+    "merged-row"
+   ],
+   "coverage": {
+    "observed": 15,
+    "eligible": 15,
+    "population": "workload beads"
+   },
+   "limitations": [
+    "retry-max is 0: a failed bead is not retried, and its dependents never start"
+   ]
+  }
+ }
+}

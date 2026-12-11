@@ -1,0 +1,254 @@
+{
+  "advisory": true,
+  "candidates": [
+    {
+      "bead": "pb-c01",
+      "rank": 1,
+      "ready_since": "2026-12-11T09:44:54.559235368+00:00",
+      "ready_secs": 0,
+      "dependents": 4,
+      "chain": 4,
+      "held": [],
+      "within_cap": true,
+      "reasons": [
+        "no dependencies",
+        "critical-path: 4 dependent(s) downstream, longest chain 4",
+        "ready 0s"
+      ],
+      "missing": []
+    },
+    {
+      "bead": "pb-i01",
+      "rank": 2,
+      "ready_since": "2026-12-11T09:44:54.559235368+00:00",
+      "ready_secs": 0,
+      "dependents": 0,
+      "chain": 0,
+      "held": [],
+      "within_cap": true,
+      "reasons": [
+        "no dependencies",
+        "no unlanded dependents",
+        "ready 0s"
+      ],
+      "missing": []
+    },
+    {
+      "bead": "pb-i02",
+      "rank": 3,
+      "ready_since": "2026-12-11T09:44:54.559235368+00:00",
+      "ready_secs": 0,
+      "dependents": 0,
+      "chain": 0,
+      "held": [],
+      "within_cap": true,
+      "reasons": [
+        "no dependencies",
+        "no unlanded dependents",
+        "ready 0s",
+        "tied with pb-i01 on chain and age: ordered by id"
+      ],
+      "missing": []
+    },
+    {
+      "bead": "pb-i03",
+      "rank": 4,
+      "ready_since": "2026-12-11T09:44:54.559235368+00:00",
+      "ready_secs": 0,
+      "dependents": 0,
+      "chain": 0,
+      "held": [],
+      "within_cap": true,
+      "reasons": [
+        "no dependencies",
+        "no unlanded dependents",
+        "ready 0s",
+        "tied with pb-i02 on chain and age: ordered by id"
+      ],
+      "missing": []
+    },
+    {
+      "bead": "pb-i04",
+      "rank": 5,
+      "ready_since": "2026-12-11T09:44:54.559235368+00:00",
+      "ready_secs": 0,
+      "dependents": 0,
+      "chain": 0,
+      "held": [],
+      "within_cap": false,
+      "reasons": [
+        "no dependencies",
+        "no unlanded dependents",
+        "ready 0s",
+        "tied with pb-i03 on chain and age: ordered by id",
+        "beyond policy.concurrency-cap 4: 0 in flight by live leases, 4 slot(s)"
+      ],
+      "missing": []
+    },
+    {
+      "bead": "pb-i05",
+      "rank": 6,
+      "ready_since": "2026-12-11T09:44:54.559235368+00:00",
+      "ready_secs": 0,
+      "dependents": 0,
+      "chain": 0,
+      "held": [],
+      "within_cap": false,
+      "reasons": [
+        "no dependencies",
+        "no unlanded dependents",
+        "ready 0s",
+        "tied with pb-i04 on chain and age: ordered by id",
+        "beyond policy.concurrency-cap 4: 0 in flight by live leases, 4 slot(s)"
+      ],
+      "missing": []
+    },
+    {
+      "bead": "pb-i06",
+      "rank": 7,
+      "ready_since": "2026-12-11T09:44:54.559235368+00:00",
+      "ready_secs": 0,
+      "dependents": 0,
+      "chain": 0,
+      "held": [],
+      "within_cap": false,
+      "reasons": [
+        "no dependencies",
+        "no unlanded dependents",
+        "ready 0s",
+        "tied with pb-i05 on chain and age: ordered by id",
+        "beyond policy.concurrency-cap 4: 0 in flight by live leases, 4 slot(s)"
+      ],
+      "missing": []
+    },
+    {
+      "bead": "pb-i07",
+      "rank": 8,
+      "ready_since": "2026-12-11T09:44:54.559235368+00:00",
+      "ready_secs": 0,
+      "dependents": 0,
+      "chain": 0,
+      "held": [],
+      "within_cap": false,
+      "reasons": [
+        "no dependencies",
+        "no unlanded dependents",
+        "ready 0s",
+        "tied with pb-i06 on chain and age: ordered by id",
+        "beyond policy.concurrency-cap 4: 0 in flight by live leases, 4 slot(s)"
+      ],
+      "missing": []
+    },
+    {
+      "bead": "pb-s01",
+      "rank": 9,
+      "ready_since": "2026-12-11T09:44:54.559235368+00:00",
+      "ready_secs": 0,
+      "dependents": 0,
+      "chain": 0,
+      "held": [],
+      "within_cap": false,
+      "reasons": [
+        "no dependencies",
+        "no unlanded dependents",
+        "ready 0s",
+        "tied with pb-i07 on chain and age: ordered by id",
+        "beyond policy.concurrency-cap 4: 0 in flight by live leases, 4 slot(s)"
+      ],
+      "missing": []
+    },
+    {
+      "bead": "pb-s02",
+      "rank": 10,
+      "ready_since": "2026-12-11T09:44:54.559235368+00:00",
+      "ready_secs": 0,
+      "dependents": 0,
+      "chain": 0,
+      "held": [],
+      "within_cap": false,
+      "reasons": [
+        "no dependencies",
+        "no unlanded dependents",
+        "ready 0s",
+        "tied with pb-s01 on chain and age: ordered by id",
+        "beyond policy.concurrency-cap 4: 0 in flight by live leases, 4 slot(s)"
+      ],
+      "missing": []
+    },
+    {
+      "bead": "pb-s03",
+      "rank": 11,
+      "ready_since": "2026-12-11T09:44:54.559235368+00:00",
+      "ready_secs": 0,
+      "dependents": 0,
+      "chain": 0,
+      "held": [],
+      "within_cap": false,
+      "reasons": [
+        "no dependencies",
+        "no unlanded dependents",
+        "ready 0s",
+        "tied with pb-s02 on chain and age: ordered by id",
+        "beyond policy.concurrency-cap 4: 0 in flight by live leases, 4 slot(s)"
+      ],
+      "missing": []
+    }
+  ],
+  "blocked": [
+    {
+      "bead": "pb-c02",
+      "blocked_by": [
+        "pb-c01"
+      ]
+    },
+    {
+      "bead": "pb-c03",
+      "blocked_by": [
+        "pb-c02"
+      ]
+    },
+    {
+      "bead": "pb-c04",
+      "blocked_by": [
+        "pb-c03"
+      ]
+    },
+    {
+      "bead": "pb-c05",
+      "blocked_by": [
+        "pb-c04"
+      ]
+    }
+  ],
+  "stalled": [],
+  "in_flight": {
+    "count": 0,
+    "beads": [],
+    "source": "live-leases"
+  },
+  "slots": 4,
+  "policy": {
+    "policy.concurrency-cap": {
+      "value": "4",
+      "parsed": 4
+    },
+    "policy.dispatch-max": {
+      "value": null,
+      "parsed": null
+    },
+    "policy.merge-lag-max": {
+      "value": null,
+      "parsed": null
+    },
+    "policy.retry-max": {
+      "value": "0",
+      "parsed": 0
+    }
+  },
+  "missing": [
+    "merge state unknown: no `merged` row in the event log, so nothing is listed as merged or as waiting to merge",
+    "no dispatched rows: in-flight attempts estimated from live leases; an agent spawned that has not yet acquired a lease is not counted, and the bead it was given is still offered",
+    "policy.dispatch-max not set",
+    "policy.merge-lag-max not set"
+  ]
+}

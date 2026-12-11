@@ -1,0 +1,27 @@
+# Run records
+
+One directory per run, as `harness/collect.sh` left it, without the worktrees,
+build caches and worker logs (those hold tool output and are not kept).
+
+| Runs | What | Harness | Base |
+|---|---|---|---|
+| `pb-dry-1` | 1-agent dry run, cap 1 | `0938816` | `02fc2a1` |
+| `fleet-6di15` | pact-6di.15 field run: cap 4, batch merges | `202ebf8` | `02fc2a1` |
+| `pb-b01-A` … `pb-b10-A` | Experiment B: arm A `plan next`, arm B oldest-ready-first, cap 2 | `5c4d4c0` | `c03f73d` |
+| `pb-a01-c1` … `pb-a20-c8` | Experiment A: caps 1, 2, 4, 8 | `5c4d4c0` | `c03f73d` |
+| `wt-field` | pact-02v.1 worktrunk field run (second attempt), with its driver | — | `c03f73d` |
+
+Files: `events.jsonl` and `messages.jsonl` are pact's ledger and mail for the
+run; `plan.json` the plan snapshot; `harness.jsonl` the harness's own log
+(dispatch, merged, idle); `next/` every `pact plan next` answer the dispatcher
+read; `friction.json` recount 0.7.0's export; `measures.json`, `measures.txt`
+and `cost.tsv` what `collect.sh` derived. pact 0.23.0 throughout.
+
+Not kept: `pb-b01-A-aborted`, Experiment B's first run on base `02fc2a1`,
+stopped when `fleet-6di15` showed the union-merge defect; and the first
+`wt-field` attempt, which hit a usage limit and landed nothing.
+
+The write-ups are in pact, `docs/studies/adaptive-agent-fleet-engineering/`
+(`experiment-a.md`, `experiment-b.md`) and `docs/studies/worktrunk.md`.
+To recompute a table: `harness/measure.py` over a run directory, or read
+`measures.json`.

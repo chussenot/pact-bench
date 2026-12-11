@@ -1,0 +1,59 @@
+{
+  "advisory": true,
+  "candidates": [
+    {
+      "bead": "pb-c04",
+      "rank": 1,
+      "ready_since": "2026-12-11T11:16:33.447439455+00:00",
+      "ready_secs": 0,
+      "dependents": 1,
+      "chain": 1,
+      "held": [],
+      "within_cap": true,
+      "reasons": [
+        "dependencies landed: pb-c03",
+        "critical-path: 1 dependent(s) downstream, longest chain 1",
+        "ready 0s"
+      ],
+      "missing": []
+    }
+  ],
+  "blocked": [
+    {
+      "bead": "pb-c05",
+      "blocked_by": [
+        "pb-c04"
+      ]
+    }
+  ],
+  "stalled": [],
+  "in_flight": {
+    "count": 0,
+    "beads": [],
+    "source": "live-leases"
+  },
+  "slots": 4,
+  "policy": {
+    "policy.concurrency-cap": {
+      "value": "4",
+      "parsed": 4
+    },
+    "policy.dispatch-max": {
+      "value": null,
+      "parsed": null
+    },
+    "policy.merge-lag-max": {
+      "value": null,
+      "parsed": null
+    },
+    "policy.retry-max": {
+      "value": "0",
+      "parsed": 0
+    }
+  },
+  "missing": [
+    "no dispatched rows: in-flight attempts estimated from live leases; an agent spawned that has not yet acquired a lease is not counted, and the bead it was given is still offered",
+    "policy.dispatch-max not set",
+    "policy.merge-lag-max not set"
+  ]
+}
