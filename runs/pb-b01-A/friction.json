@@ -3,14 +3,14 @@
   "schema": 1,
   "repo": "/home/chussenot/Documents/chussenot/pb-runs/pb-b01-A/repo",
   "window": {
-    "since": "2026-12-11T09:50:09.365Z",
-    "until": "2026-12-11T09:54:48Z"
+    "since": null,
+    "until": null
   },
   "gap_secs": 7200,
   "sources": {
     "events_path": "/home/chussenot/Documents/chussenot/pb-runs/pb-b01-A/repo/.pact/events.jsonl",
     "events": 106,
-    "events_in_window": 99,
+    "events_in_window": 106,
     "event_parse_failures": 0,
     "retention": {
       "state": "bounded-retention",
@@ -24,19 +24,19 @@
     "messages_in_window": 4,
     "read_receipts": true,
     "plan": "present",
-    "transcripts": 15,
+    "transcripts": 19,
     "transcripts_keyed": 0,
-    "transcripts_inferred": 15,
+    "transcripts_inferred": 19,
     "transcripts_unattributed": 0
   },
   "runs": [
     {
       "index": 1,
       "run": "pb-b01-A",
-      "start": "2026-12-11T09:50:13.935802718Z",
+      "start": "2026-12-11T09:50:09.343610087Z",
       "end": "2026-12-11T09:52:47.960646086Z",
-      "wall_secs": 154,
-      "events": 99,
+      "wall_secs": 158,
+      "events": 106,
       "agents": {
         "w-pb-c01": {
           "first": "2026-12-11T09:50:13.935802718Z",
@@ -114,13 +114,13 @@
           "events": 8
         },
         "xb-orch": {
-          "first": "2026-12-11T09:50:25.483707942Z",
+          "first": "2026-12-11T09:50:09.343610087Z",
           "last": "2026-12-11T09:52:47.960646086Z",
-          "events": 45
+          "events": 52
         }
       },
-      "agent_span_secs": 275,
-      "peak_concurrency": 3,
+      "agent_span_secs": 291,
+      "peak_concurrency": 2,
       "completion_order": [
         "w-pb-c01",
         "w-pb-i01",
@@ -299,6 +299,23 @@
             "population": "merged rows in the run"
           },
           "limitations": []
+        },
+        "time_to_last_verified_merge": {
+          "value": 158.614,
+          "unit": "seconds",
+          "kind": "derived",
+          "sources": [
+            "ledger",
+            "merged-row"
+          ],
+          "coverage": {
+            "observed": 15,
+            "eligible": 15,
+            "population": "merged rows in the run"
+          },
+          "limitations": [
+            "starts at the run's first row, which can precede the first spawn (context rows)"
+          ]
         },
         "merges": [
           {
@@ -1694,24 +1711,24 @@
       "mail_sent": 0,
       "mail_received": 0,
       "notices_received": 0,
-      "transcripts": 1,
-      "tool_secs": 1,
+      "transcripts": 2,
+      "tool_secs": 2,
       "waiting_tool_secs": 0,
-      "unattributed_secs": 9,
-      "tool_calls": 3,
+      "unattributed_secs": 19,
+      "tool_calls": 6,
       "failed_tool_calls": 0,
       "compactions": 0,
       "time": {
         "tool": {
-          "value": 1.0,
+          "value": 2.0,
           "unit": "seconds",
           "kind": "derived",
           "sources": [
             "transcript"
           ],
           "coverage": {
-            "observed": 1,
-            "eligible": 1,
+            "observed": 2,
+            "eligible": 2,
             "population": "transcripts"
           },
           "limitations": [
@@ -1727,7 +1744,7 @@
           ],
           "coverage": {
             "observed": 0,
-            "eligible": 1,
+            "eligible": 2,
             "population": "transcripts with turn_duration lines"
           },
           "limitations": [
@@ -1736,15 +1753,15 @@
           ]
         },
         "unattributed": {
-          "value": 9.0,
+          "value": 19.0,
           "unit": "seconds",
           "kind": "estimated",
           "sources": [
             "transcript"
           ],
           "coverage": {
-            "observed": 1,
-            "eligible": 1,
+            "observed": 2,
+            "eligible": 2,
             "population": "transcripts"
           },
           "limitations": [
@@ -1759,8 +1776,8 @@
             "transcript"
           ],
           "coverage": {
-            "observed": 1,
-            "eligible": 1,
+            "observed": 2,
+            "eligible": 2,
             "population": "transcripts"
           },
           "limitations": [
@@ -1782,28 +1799,29 @@
       "mail_sent": 0,
       "mail_received": 0,
       "notices_received": 0,
-      "transcripts": 1,
-      "tool_secs": 1,
+      "transcripts": 2,
+      "tool_secs": 2,
       "waiting_tool_secs": 0,
-      "unattributed_secs": 16,
-      "tool_calls": 3,
+      "unattributed_secs": 21,
+      "tool_calls": 5,
       "failed_tool_calls": 0,
       "compactions": 0,
       "time": {
         "tool": {
-          "value": 1.0,
+          "value": 2.0,
           "unit": "seconds",
           "kind": "derived",
           "sources": [
             "transcript"
           ],
           "coverage": {
-            "observed": 1,
-            "eligible": 1,
+            "observed": 2,
+            "eligible": 2,
             "population": "transcripts"
           },
           "limitations": [
-            "union of call→result intervals as the harness stamped them"
+            "union of call→result intervals as the harness stamped them",
+            "1 calls without a result are not in it"
           ]
         },
         "turn_wall": {
@@ -1815,7 +1833,7 @@
           ],
           "coverage": {
             "observed": 0,
-            "eligible": 1,
+            "eligible": 2,
             "population": "transcripts with turn_duration lines"
           },
           "limitations": [
@@ -1824,15 +1842,15 @@
           ]
         },
         "unattributed": {
-          "value": 16.0,
+          "value": 21.0,
           "unit": "seconds",
           "kind": "estimated",
           "sources": [
             "transcript"
           ],
           "coverage": {
-            "observed": 1,
-            "eligible": 1,
+            "observed": 2,
+            "eligible": 2,
             "population": "transcripts"
           },
           "limitations": [
@@ -1847,8 +1865,8 @@
             "transcript"
           ],
           "coverage": {
-            "observed": 1,
-            "eligible": 1,
+            "observed": 2,
+            "eligible": 2,
             "population": "transcripts"
           },
           "limitations": [
@@ -1856,7 +1874,7 @@
           ]
         }
       },
-      "findings": 0
+      "findings": 1
     },
     {
       "agent": "pb-c03",
@@ -2134,24 +2152,24 @@
       "mail_sent": 0,
       "mail_received": 0,
       "notices_received": 0,
-      "transcripts": 1,
-      "tool_secs": 1,
+      "transcripts": 2,
+      "tool_secs": 2,
       "waiting_tool_secs": 0,
-      "unattributed_secs": 10,
-      "tool_calls": 4,
+      "unattributed_secs": 18,
+      "tool_calls": 8,
       "failed_tool_calls": 0,
       "compactions": 0,
       "time": {
         "tool": {
-          "value": 1.0,
+          "value": 2.0,
           "unit": "seconds",
           "kind": "derived",
           "sources": [
             "transcript"
           ],
           "coverage": {
-            "observed": 1,
-            "eligible": 1,
+            "observed": 2,
+            "eligible": 2,
             "population": "transcripts"
           },
           "limitations": [
@@ -2167,7 +2185,7 @@
           ],
           "coverage": {
             "observed": 0,
-            "eligible": 1,
+            "eligible": 2,
             "population": "transcripts with turn_duration lines"
           },
           "limitations": [
@@ -2176,15 +2194,15 @@
           ]
         },
         "unattributed": {
-          "value": 10.0,
+          "value": 18.0,
           "unit": "seconds",
           "kind": "estimated",
           "sources": [
             "transcript"
           ],
           "coverage": {
-            "observed": 1,
-            "eligible": 1,
+            "observed": 2,
+            "eligible": 2,
             "population": "transcripts"
           },
           "limitations": [
@@ -2199,8 +2217,8 @@
             "transcript"
           ],
           "coverage": {
-            "observed": 1,
-            "eligible": 1,
+            "observed": 2,
+            "eligible": 2,
             "population": "transcripts"
           },
           "limitations": [
@@ -2222,11 +2240,11 @@
       "mail_sent": 0,
       "mail_received": 0,
       "notices_received": 0,
-      "transcripts": 1,
+      "transcripts": 2,
       "tool_secs": 1,
       "waiting_tool_secs": 0,
-      "unattributed_secs": 6,
-      "tool_calls": 4,
+      "unattributed_secs": 8,
+      "tool_calls": 5,
       "failed_tool_calls": 0,
       "compactions": 0,
       "time": {
@@ -2238,12 +2256,13 @@
             "transcript"
           ],
           "coverage": {
-            "observed": 1,
-            "eligible": 1,
+            "observed": 2,
+            "eligible": 2,
             "population": "transcripts"
           },
           "limitations": [
-            "union of call→result intervals as the harness stamped them"
+            "union of call→result intervals as the harness stamped them",
+            "1 calls without a result are not in it"
           ]
         },
         "turn_wall": {
@@ -2255,7 +2274,7 @@
           ],
           "coverage": {
             "observed": 0,
-            "eligible": 1,
+            "eligible": 2,
             "population": "transcripts with turn_duration lines"
           },
           "limitations": [
@@ -2264,15 +2283,15 @@
           ]
         },
         "unattributed": {
-          "value": 6.0,
+          "value": 8.0,
           "unit": "seconds",
           "kind": "estimated",
           "sources": [
             "transcript"
           ],
           "coverage": {
-            "observed": 1,
-            "eligible": 1,
+            "observed": 2,
+            "eligible": 2,
             "population": "transcripts"
           },
           "limitations": [
@@ -2287,8 +2306,8 @@
             "transcript"
           ],
           "coverage": {
-            "observed": 1,
-            "eligible": 1,
+            "observed": 2,
+            "eligible": 2,
             "population": "transcripts"
           },
           "limitations": [
@@ -2296,7 +2315,7 @@
           ]
         }
       },
-      "findings": 0
+      "findings": 1
     },
     {
       "agent": "pb-i03",
@@ -3319,10 +3338,10 @@
     },
     {
       "agent": "xb-orch",
-      "events": 45,
-      "first": "2026-12-11T09:50:25.483707942Z",
+      "events": 52,
+      "first": "2026-12-11T09:50:09.343610087Z",
       "last": "2026-12-11T09:52:47.960646086Z",
-      "span_secs": 142,
+      "span_secs": 158,
       "lease_held_secs": 0,
       "lease_blocked_secs": 0,
       "refusals": 0,
@@ -3368,15 +3387,15 @@
   },
   "tokens": {
     "output_tokens": {
-      "value": 21877,
+      "value": 25063,
       "unit": "count",
       "kind": "derived",
       "sources": [
         "transcript"
       ],
       "coverage": {
-        "observed": 15,
-        "eligible": 15,
+        "observed": 19,
+        "eligible": 19,
         "population": "transcripts in the window"
       },
       "limitations": [
@@ -3385,15 +3404,15 @@
       ]
     },
     "input_tokens": {
-      "value": 3611789,
+      "value": 4154389,
       "unit": "count",
       "kind": "derived",
       "sources": [
         "transcript"
       ],
       "coverage": {
-        "observed": 15,
-        "eligible": 15,
+        "observed": 19,
+        "eligible": 19,
         "population": "transcripts in the window"
       },
       "limitations": [
@@ -3402,15 +3421,15 @@
       ]
     },
     "requests": {
-      "value": 71,
+      "value": 82,
       "unit": "count",
       "kind": "derived",
       "sources": [
         "transcript"
       ],
       "coverage": {
-        "observed": 15,
-        "eligible": 15,
+        "observed": 19,
+        "eligible": 19,
         "population": "transcripts in the window"
       },
       "limitations": [
@@ -3420,27 +3439,27 @@
     },
     "by_model": {
       "claude-sonnet-5-5": {
-        "requests": 71,
-        "input": 142,
-        "output": 21877,
-        "cache_read": 3073335,
-        "cache_creation": 538312
+        "requests": 82,
+        "input": 164,
+        "output": 25063,
+        "cache_read": 3476589,
+        "cache_creation": 677636
       }
     },
     "by_agent": {
       "pb-c01": {
-        "requests": 4,
-        "input": 8,
-        "output": 1491,
-        "cache_read": 163560,
-        "cache_creation": 34435
+        "requests": 8,
+        "input": 16,
+        "output": 3033,
+        "cache_read": 325134,
+        "cache_creation": 70934
       },
       "pb-c02": {
-        "requests": 4,
-        "input": 8,
-        "output": 2516,
-        "cache_read": 166359,
-        "cache_creation": 36173
+        "requests": 6,
+        "input": 12,
+        "output": 2794,
+        "cache_read": 231175,
+        "cache_creation": 70078
       },
       "pb-c03": {
         "requests": 5,
@@ -3464,18 +3483,18 @@
         "cache_creation": 37008
       },
       "pb-i01": {
-        "requests": 5,
-        "input": 10,
-        "output": 1224,
-        "cache_read": 212323,
-        "cache_creation": 34017
+        "requests": 9,
+        "input": 18,
+        "output": 2464,
+        "cache_read": 373257,
+        "cache_creation": 70050
       },
       "pb-i02": {
-        "requests": 4,
-        "input": 8,
-        "output": 1239,
-        "cache_read": 164872,
-        "cache_creation": 34801
+        "requests": 5,
+        "input": 10,
+        "output": 1365,
+        "cache_read": 180802,
+        "cache_creation": 67688
       },
       "pb-i03": {
         "requests": 5,
@@ -3839,11 +3858,11 @@
     },
     {
       "category": "tool",
-      "findings": 1,
-      "occurrences": 1,
+      "findings": 3,
+      "occurrences": 3,
       "measured_secs": 0,
       "estimated_secs": 0,
-      "duration_unknown": 1
+      "duration_unknown": 3
     }
   ],
   "findings": [
@@ -3939,9 +3958,81 @@
       "sources": [
         "transcript"
       ]
+    },
+    {
+      "category": "tool",
+      "kind": "call-without-result",
+      "agent": "pb-i02",
+      "counterpart": null,
+      "paths": [],
+      "attribution": "inferred 0.50",
+      "start": "2026-12-11T09:47:30.255Z",
+      "end": null,
+      "measured_secs": null,
+      "estimated_secs": null,
+      "count": 1,
+      "confidence": "UNKNOWN",
+      "summary": "1 tool call(s) have no recorded result",
+      "why": "a call issued and never answered is a transcript cut short, a process killed while the tool ran, or a session still in progress; which one is not recorded, and neither is how long the call took",
+      "improvement": "if these sit at the end of finished agents' transcripts, check whether those agents were stopped mid-command (a timeout, a crash) rather than finishing",
+      "cause": "unattributed",
+      "evidence": [
+        {
+          "source": "transcript",
+          "file": "/home/chussenot/.claude/projects/-home-chussenot-Documents-chussenot-pb-runs-pb-b01-A-wt-pb-i02/a87085bf-b55c-460a-912e-8d62eddd4ae7.jsonl",
+          "line": 32,
+          "detail": "no result for Bash `pact msg thread bead:pb-i02; pact lease acquire src/ind/roman.rs --note \"pb-i02: to_roman\"; echo exit=$?; cat src/ind/roman.rs; cat src/ind/mod.rs`"
+        }
+      ],
+      "evidence_kind": "estimated",
+      "sources": [
+        "transcript"
+      ]
+    },
+    {
+      "category": "tool",
+      "kind": "call-without-result",
+      "agent": "pb-c02",
+      "counterpart": null,
+      "paths": [],
+      "attribution": "inferred 0.50",
+      "start": "2026-12-11T09:47:31.455Z",
+      "end": null,
+      "measured_secs": null,
+      "estimated_secs": null,
+      "count": 1,
+      "confidence": "UNKNOWN",
+      "summary": "1 tool call(s) have no recorded result",
+      "why": "a call issued and never answered is a transcript cut short, a process killed while the tool ran, or a session still in progress; which one is not recorded, and neither is how long the call took",
+      "improvement": "if these sit at the end of finished agents' transcripts, check whether those agents were stopped mid-command (a timeout, a crash) rather than finishing",
+      "cause": "unattributed",
+      "evidence": [
+        {
+          "source": "transcript",
+          "file": "/home/chussenot/.claude/projects/-home-chussenot-Documents-chussenot-pb-runs-pb-b01-A-wt-pb-c02/c27cfc88-6929-4170-ab3e-af43775e98e6.jsonl",
+          "line": 44,
+          "detail": "no result for Bash `cat src/expr/parse.rs | head; echo ---; cat src/expr/mod.rs`"
+        }
+      ],
+      "evidence_kind": "estimated",
+      "sources": [
+        "transcript"
+      ]
     }
   ],
   "recommendations": [
+    {
+      "kind": "call-without-result",
+      "category": "tool",
+      "cause": "unattributed",
+      "findings": 2,
+      "occurrences": 2,
+      "agents": [
+        "pb-i02",
+        "pb-c02"
+      ],
+      "suggestion": "if these sit at the end of finished agents' transcripts, check whether those agents were stopped mid-command (a timeout, a crash) rather than finishing"
+    },
     {
       "kind": "lease-wait",
       "category": "waiting",

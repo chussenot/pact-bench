@@ -3,14 +3,14 @@
   "schema": 1,
   "repo": "/home/chussenot/Documents/chussenot/pb-runs/pb-a08-c1/repo",
   "window": {
-    "since": "2026-12-11T10:39:04.770Z",
-    "until": "2026-12-11T10:46:06Z"
+    "since": null,
+    "until": null
   },
   "gap_secs": 7200,
   "sources": {
     "events_path": "/home/chussenot/Documents/chussenot/pb-runs/pb-a08-c1/repo/.pact/events.jsonl",
     "events": 101,
-    "events_in_window": 94,
+    "events_in_window": 101,
     "event_parse_failures": 0,
     "retention": {
       "state": "bounded-retention",
@@ -33,10 +33,10 @@
     {
       "index": 1,
       "run": "pb-a08-c1",
-      "start": "2026-12-11T10:39:09.716684929Z",
+      "start": "2026-12-11T10:39:04.738677035Z",
       "end": "2026-12-11T10:44:06.349618506Z",
-      "wall_secs": 296,
-      "events": 94,
+      "wall_secs": 301,
+      "events": 101,
       "agents": {
         "w-pb-c01": {
           "first": "2026-12-11T10:39:09.716684929Z",
@@ -114,13 +114,13 @@
           "events": 3
         },
         "xb-orch": {
-          "first": "2026-12-11T10:39:22.870726574Z",
+          "first": "2026-12-11T10:39:04.738677035Z",
           "last": "2026-12-11T10:44:06.349618506Z",
-          "events": 45
+          "events": 52
         }
       },
-      "agent_span_secs": 399,
-      "peak_concurrency": 2,
+      "agent_span_secs": 417,
+      "peak_concurrency": 1,
       "completion_order": [
         "w-pb-c01",
         "w-pb-c02",
@@ -299,6 +299,23 @@
             "population": "merged rows in the run"
           },
           "limitations": []
+        },
+        "time_to_last_verified_merge": {
+          "value": 301.607,
+          "unit": "seconds",
+          "kind": "derived",
+          "sources": [
+            "ledger",
+            "merged-row"
+          ],
+          "coverage": {
+            "observed": 15,
+            "eligible": 15,
+            "population": "merged rows in the run"
+          },
+          "limitations": [
+            "starts at the run's first row, which can precede the first spawn (context rows)"
+          ]
         },
         "merges": [
           {
@@ -3319,10 +3336,10 @@
     },
     {
       "agent": "xb-orch",
-      "events": 45,
-      "first": "2026-12-11T10:39:22.870726574Z",
+      "events": 52,
+      "first": "2026-12-11T10:39:04.738677035Z",
       "last": "2026-12-11T10:44:06.349618506Z",
-      "span_secs": 283,
+      "span_secs": 301,
       "lease_held_secs": 0,
       "lease_blocked_secs": 0,
       "refusals": 0,

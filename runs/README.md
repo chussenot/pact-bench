@@ -14,7 +14,7 @@ build caches and worker logs (those hold tool output and are not kept).
 Files: `events.jsonl` and `messages.jsonl` are pact's ledger and mail for the
 run; `plan.json` the plan snapshot; `harness.jsonl` the harness's own log
 (dispatch, merged, idle); `next/` every `pact plan next` answer the dispatcher
-read; `friction.json` recount 0.7.0's export; `measures.json`, `measures.txt`
+read; `friction.json` recount's export, regenerated at recount `07c294b` so it carries each run's time to its last verified merge; `measures.json`, `measures.txt`
 and `cost.tsv` what `collect.sh` derived. pact 0.23.0 throughout.
 
 Not kept: `pb-b01-A-aborted`, Experiment B's first run on base `02fc2a1`,
@@ -25,3 +25,10 @@ The write-ups are in pact, `docs/studies/adaptive-agent-fleet-engineering/`
 (`experiment-a.md`, `experiment-b.md`) and `docs/studies/worktrunk.md`.
 To recompute a table: `harness/measure.py` over a run directory, or read
 `measures.json`.
+
+With recount at that commit or later, the two experiments are one command each:
+
+```sh
+recount experiment runs/pb-b*/friction.json --metric run.time_to_last_verified_merge --better lower
+recount experiment runs/pb-a*/friction.json --metric run.time_to_last_verified_merge --better lower --by policy.concurrency-cap
+```
