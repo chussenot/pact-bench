@@ -1,0 +1,14 @@
+{"at":"2026-12-11T17:26:42.803Z","event":"start","arm":"A","base":"c03f73d","stub":"no"}
+{"at":"2026-12-11T17:26:42.824Z","event":"dispatch","bead":"pb-c01","decision":"1","in_flight":"0"}
+{"at":"2026-12-11T17:27:01.719Z","event":"merged","bead":"pb-c01","worker_exit":"0","verdict":"verified"}
+{"at":"2026-12-11T17:27:01.735Z","event":"dispatch","bead":"pb-c02","decision":"2","in_flight":"0"}
+{"at":"2026-12-11T17:27:26.626Z","event":"merged","bead":"pb-c02","worker_exit":"0","verdict":"verified"}
+{"at":"2026-12-11T17:27:26.644Z","event":"dispatch","bead":"pb-c03","decision":"3","in_flight":"0"}
+{"at":"2026-12-11T17:27:51.538Z","event":"merged","bead":"pb-c03","worker_exit":"0","verdict":"verified"}
+{"at":"2026-12-11T17:27:51.555Z","event":"dispatch","bead":"pb-c04","decision":"4","in_flight":"0"}
+{"at":"2026-12-11T17:28:16.475Z","event":"merged","bead":"pb-c04","worker_exit":"0","verdict":"verified"}
+{"at":"2026-12-11T17:28:16.493Z","event":"dispatch","bead":"pb-c05","decision":"5","in_flight":"0"}
+{"at":"2026-12-11T17:28:31.405Z","event":"merged","bead":"pb-c05","worker_exit":"0","verdict":"verified"}
+{"at":"2026-12-11T17:28:31.421Z","event":"idle-start","free":"1"}
+{"at":"2026-12-11T17:28:31.427Z","event":"idle-end"}
+{"at":"2026-12-11T17:28:31.439Z","event":"end","landed":"5","failed":"0"}

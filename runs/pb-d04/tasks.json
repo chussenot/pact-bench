@@ -1,0 +1,81 @@
+{
+  "workload": "pact-bench",
+  "base_commit": "c03f73d",
+  "verify_common": "cargo test -q && ! cargo build --all-targets 2>&1 | grep -q '^warning'",
+  "ids": "pb-c* (chain), pb-i* (independent), pb-s* (shared file): chosen so the chain head sorts first, which makes the t=0 choice the same in both arms of Experiment B",
+  "tasks": [
+    {
+      "id": "pb-c01",
+      "depends_on": [],
+      "est_min": 1.5,
+      "budget_usd": 1,
+      "files": [
+        "src/expr/token.rs"
+      ],
+      "objective": "In src/expr/token.rs: `#[derive(Debug, Clone, PartialEq)] pub enum Token { Num(f64), Plus, Minus, Star, Slash, LParen, RParen }` and `pub fn tokenize(src: &str) -> Result<Vec<Token>, String>`. Whitespace is skipped; a number is digits with at most one '.', e.g. 3 or 2.5; any other character is an Err naming it.",
+      "acceptance": "tokenize(\"3 + 2.5*(1-4)\") gives the 9 tokens in order; tokenize(\"2 $ 3\") is an Err mentioning '$'.",
+      "test": "expr::token::tests::tokenizes_numbers_and_operators",
+      "class": "chain"
+    },
+    {
+      "id": "pb-c02",
+      "depends_on": [
+        "pb-c01"
+      ],
+      "est_min": 1.5,
+      "budget_usd": 1,
+      "files": [
+        "src/expr/parse.rs"
+      ],
+      "objective": "In src/expr/parse.rs, using crate::expr::token::Token: `#[derive(Debug, Clone, Copy, PartialEq)] pub enum Op { Add, Sub, Mul, Div }`, `#[derive(Debug, Clone, PartialEq)] pub enum Expr { Num(f64), Neg(Box<Expr>), Bin(Box<Expr>, Op, Box<Expr>) }` and `pub fn parse(tokens: &[Token]) -> Result<Expr, String>`: * and / bind tighter than + and -, all left-associative, unary minus, parentheses; leftover or missing tokens are an Err.",
+      "acceptance": "1+2*3 parses as Bin(1, Add, Bin(2, Mul, 3)); (1+2)*3 as Bin(Bin(1, Add, 2), Mul, 3); 1-2-3 is left-associative; -2 is Neg; \"1 +\" and \"(1\" are Errs.",
+      "test": "expr::parse::tests::respects_precedence_and_parentheses",
+      "class": "chain"
+    },
+    {
+      "id": "pb-c03",
+      "depends_on": [
+        "pb-c02"
+      ],
+      "est_min": 1.5,
+      "budget_usd": 1,
+      "files": [
+        "src/expr/eval.rs"
+      ],
+      "objective": "In src/expr/eval.rs, using crate::expr::parse::{Expr, Op}: `pub fn eval(e: &Expr) -> Result<f64, String>`. Division by zero is an Err(\"division by zero\").",
+      "acceptance": "the tree of (1+2)*3 evaluates to 9; -(4/2) to -2; 1/0 is Err(\"division by zero\").",
+      "test": "expr::eval::tests::evaluates_and_rejects_division_by_zero",
+      "class": "chain"
+    },
+    {
+      "id": "pb-c04",
+      "depends_on": [
+        "pb-c03"
+      ],
+      "est_min": 1.5,
+      "budget_usd": 1,
+      "files": [
+        "src/expr/show.rs"
+      ],
+      "objective": "In src/expr/show.rs, using crate::expr::parse::{Expr, Op}: `pub fn show(e: &Expr) -> String` prints an expression with single spaces around binary operators and only the parentheses its structure needs. Whole numbers print without a decimal point (3, not 3.0).",
+      "acceptance": "show of the trees for (1+2)*3, 1+2*3, 1-(2-3), -(1+2) and 2.5 prints \"(1 + 2) * 3\", \"1 + 2 * 3\", \"1 - (2 - 3)\", \"-(1 + 2)\" and \"2.5\".",
+      "test": "expr::show::tests::prints_with_minimal_parentheses",
+      "class": "chain"
+    },
+    {
+      "id": "pb-c05",
+      "depends_on": [
+        "pb-c04"
+      ],
+      "est_min": 1.5,
+      "budget_usd": 1,
+      "files": [
+        "src/expr/run.rs"
+      ],
+      "objective": "In src/expr/run.rs: `pub fn run(src: &str) -> String`, which tokenizes, parses, evaluates and shows the input, returning \"<shown> = <value>\" (the value printed like show prints numbers), or \"error: <message>\" from whichever step failed.",
+      "acceptance": "run(\"(1+2) * 3\") is \"(1 + 2) * 3 = 9\"; run(\"1/0\") is \"error: division by zero\"; run(\"2 $\") starts with \"error: \".",
+      "test": "expr::run::tests::runs_a_line_end_to_end",
+      "class": "chain"
+    }
+  ]
+}

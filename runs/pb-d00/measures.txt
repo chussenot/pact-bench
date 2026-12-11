@@ -1,0 +1,81 @@
+recount friction — /home/chussenot/Documents/chussenot/pb-runs/pb-d00/repo
+  sources  ledger 34 of 45 events in window · messages 4 in window · read receipts present · transcripts 5 (0 keyed, 5 inferred, 0 unattributed)
+  ledger   bounded-retention · 45 lines (pact keeps the last 4000 once past 5000): pact keeps the last 4000 rows once the file passes 5000 and marks nothing; earlier history may have been removed, and nothing here can show whether it was
+  context  arm=A · arm.pb-c01=structured · arm.pb-c02=free · arm.pb-c03=structured · arm.pb-c04=free · experiment=pb-d · merge-policy=one-at-a-time · policy.concurrency-cap=1 · policy.retry-max=0 · run=pb-d00 · workload=pact-bench@c03f73d (in force at the end of the ledger)
+  policy   policy.concurrency-cap=1 · policy.retry-max=0 (declared, not measured)
+
+FLEET EXECUTION (1 run(s), split at 2h00m of ledger silence)
+  run 1  2026-12-11T17:18:06Z → 2026-12-11T17:19:42Z  wall-clock 1m · 6 agents · observed agent-time 2m · peak 1 concurrent
+         last to finish: xb-orch · critical path estimated (plan-edges): pb-c05 ← pb-c04 ← pb-c03 ← pb-c02 ← pb-c01
+         on that path: 1m · work 48s · wait 27s · unattributed 21s · start delay 21s · merge delay 27s (estimated)
+         merges: 5 verified (merged rows) · verify time 1.909s
+  agent-time is the sum of each agent's first→last ledger activity: bounds, not continuous work
+
+WAVES AND BEADS (plan.json written 2026-12-11T17:18:01Z; 5 planned, 5 with ledger rows, 0 unplanned, 5 merge(s))
+  wave  beads  start                 span       gap to next  gates
+     1   1/1   2026-12-11T17:18:06Z        12s           4s  
+     2   1/1   2026-12-11T17:18:23Z        16s           5s  
+     3   1/1   2026-12-11T17:18:45Z        16s           4s  
+     4   1/1   2026-12-11T17:19:07Z        16s           5s  
+     5   1/1   2026-12-11T17:19:29Z        13s            —  
+  longest lease windows (first row → close; a lower bound on the work when leases are taken late): pb-c02 11s · pb-c04 11s · pb-c03 10s · pb-c01 8s · pb-c05 6s
+  outcomes: 5 verified-merged · 0 merged-unverified · 0 closed-unmerged · 0 abandoned · 0 open
+    estimated, not recorded: closed-unmerged, abandoned, open — the tracker's export (.beads/interactions.jsonl) is absent: a bead closed in the tracker without a handoff counts as open or abandoned here
+  close times: 0 from the tracker (bead-closed), 4 estimated from a handoff, 1 estimated from the last release, 0 with no closure evidence
+  handoffs: 4 (2 structured, 2 free text) · read by the receiver 4 of 4 (no read row is unknown, not unread) · receiver first active after it 4 of 4
+  critical path (estimated, plan edges, 1m from first start to last available): pb-c05 ← pb-c04 ← pb-c03 ← pb-c02 ← pb-c01
+
+FRICTION SUMMARY
+  closure       0 of 5 beads in the plan snapshot closed in the tracker · 4 handoff (estimated) · 1 last release (estimated) · 0 no evidence
+                bd records closes in .beads/interactions.jsonl only when BD_AUDIT_ENABLED=1 is set in the environment bd runs in (or `bd config set audit.enabled true`), before the work; enabling it afterwards recovers nothing
+  git           5 commits · 100% with a Pact-Agent trailer · 0 files touched by 2+ attempts (0 concurrently) · 0 re-touch candidates (not rework)
+  tokens        20 requests · 8480 output · 1010613 input (incl. cache) · from 5 of 5 transcripts; each request id once, subagents apart
+  no friction findings
+
+PER AGENT  (ledger: span = first→last row per run, held/blocked measured; transcripts: stretches split at --gap)
+  pb-c01                 no ledger rows in the window
+                         transcripts 1 · tool time 1s (waiting 0s) · unattributed 9s · calls 3 (0 failed) · compactions 0
+  pb-c02                 no ledger rows in the window
+                         transcripts 1 · tool time 1s (waiting 0s) · unattributed 13s · calls 3 (0 failed) · compactions 0
+  pb-c03                 no ledger rows in the window
+                         transcripts 1 · tool time 1s (waiting 0s) · unattributed 13s · calls 4 (0 failed) · compactions 0
+  pb-c04                 no ledger rows in the window
+                         transcripts 1 · tool time 1s (waiting 0s) · unattributed 13s · calls 3 (0 failed) · compactions 0
+  pb-c05                 no ledger rows in the window
+                         transcripts 1 · tool time 1s (waiting 0s) · unattributed 8s · calls 4 (0 failed) · compactions 0
+  w-pb-c01               span     8s · held     8s · blocked     0s · refused   0 · mail out/in 1/0 · notices in 0
+                         no attributed transcript: time inside the span is unknown
+  w-pb-c02               span    11s · held    11s · blocked     0s · refused   0 · mail out/in 1/0 · notices in 0
+                         no attributed transcript: time inside the span is unknown
+  w-pb-c03               span    10s · held    10s · blocked     0s · refused   0 · mail out/in 1/0 · notices in 0
+                         no attributed transcript: time inside the span is unknown
+  w-pb-c04               span    11s · held    11s · blocked     0s · refused   0 · mail out/in 1/0 · notices in 0
+                         no attributed transcript: time inside the span is unknown
+  w-pb-c05               span     6s · held     6s · blocked     0s · refused   0 · mail out/in 0/0 · notices in 0
+                         no attributed transcript: time inside the span is unknown
+  xb-orch                span     1m · held     0s · blocked     0s · refused   0 · mail out/in 0/0 · notices in 0
+                         no attributed transcript: time inside the span is unknown
+
+NOT MEASURABLE FROM THESE INPUTS
+  - model reasoning time: no line records when generation starts or stops
+  - idle time: a gap between transcript lines is unattributed, not idle
+  - task dependencies outside .pact/plan.json and the handoff threads: a dependency nobody wrote down is invisible
+  - read status without receipts: pact keeps .pact/read/ local by default
+  - what an agent did while a lease was refused to it
+  - whether a retried command failed for a transient reason (a lock, the network)
+elapsed_first_start_to_last_verified_merge           95.863 seconds  derived
+time_to_last_verified_merge_from_first_dispatch     100.652 seconds  derived
+verified_merges                                           5 count    observed
+ready_to_first_observed_activity_total               21.371 seconds  derived
+critical_path_duration                               95.863 seconds  estimated
+critical_path_work                                   47.816 seconds  estimated
+critical_path_wait                                   26.671 seconds  estimated
+critical_path_unattributed                           21.376 seconds  estimated
+critical_path_start_delay                            21.371 seconds  estimated
+critical_path_merge_delay                             26.67 seconds  estimated
+merge_delay_total                                    26.699 seconds  estimated
+idle_slot_seconds                                     0.005 seconds  observed
+output_tokens                                          8480 count    derived
+cost_usd                                              0.891 usd      estimated
+unattributed_on_critical_path                        21.376 seconds  estimated
+failed_or_repeated_verifications                          0 count    observed

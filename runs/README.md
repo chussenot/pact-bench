@@ -9,6 +9,7 @@ build caches and worker logs (those hold tool output and are not kept).
 | `fleet-6di15` | pact-6di.15 field run: cap 4, batch merges | `202ebf8` | `02fc2a1` |
 | `pb-b01-A` … `pb-b10-A` | Experiment B: arm A `plan next`, arm B oldest-ready-first, cap 2 | `5c4d4c0` | `c03f73d` |
 | `pb-a01-c1` … `pb-a20-c8` | Experiment A: caps 1, 2, 4, 8 | `5c4d4c0` | `c03f73d` |
+| `pb-d00` … `pb-d10` | Experiment D: structured against free-text handoffs on the chain alone, cap 1; `pb-d00` is the dry run | `34313c2`, task list cut to the chain | `c03f73d` |
 | `wt-field` | pact-02v.1 worktrunk field run (second attempt), with its driver | — | `c03f73d` |
 
 Files: `events.jsonl` and `messages.jsonl` are pact's ledger and mail for the
@@ -32,3 +33,6 @@ With recount at that commit or later, the two experiments are one command each:
 recount experiment runs/pb-b*/friction.json --metric run.time_to_last_verified_merge --better lower
 recount experiment runs/pb-a*/friction.json --metric run.time_to_last_verified_merge --better lower --by policy.concurrency-cap
 ```
+
+Experiment D is analysed per edge, not per run:
+`python3 harness/experiment-d-edges.py runs`.

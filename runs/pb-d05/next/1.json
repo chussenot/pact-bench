@@ -1,0 +1,78 @@
+{
+  "advisory": true,
+  "candidates": [
+    {
+      "bead": "pb-c01",
+      "rank": 1,
+      "ready_since": "2026-12-11T17:26:42.754403151+00:00",
+      "ready_secs": 0,
+      "dependents": 4,
+      "chain": 4,
+      "held": [],
+      "within_cap": true,
+      "reasons": [
+        "no dependencies",
+        "critical-path: 4 dependent(s) downstream, longest chain 4",
+        "ready 0s"
+      ],
+      "missing": []
+    }
+  ],
+  "blocked": [
+    {
+      "bead": "pb-c02",
+      "blocked_by": [
+        "pb-c01"
+      ]
+    },
+    {
+      "bead": "pb-c03",
+      "blocked_by": [
+        "pb-c02"
+      ]
+    },
+    {
+      "bead": "pb-c04",
+      "blocked_by": [
+        "pb-c03"
+      ]
+    },
+    {
+      "bead": "pb-c05",
+      "blocked_by": [
+        "pb-c04"
+      ]
+    }
+  ],
+  "stalled": [],
+  "in_flight": {
+    "count": 0,
+    "beads": [],
+    "source": "live-leases"
+  },
+  "slots": 1,
+  "policy": {
+    "policy.concurrency-cap": {
+      "value": "1",
+      "parsed": 1
+    },
+    "policy.dispatch-max": {
+      "value": null,
+      "parsed": null
+    },
+    "policy.merge-lag-max": {
+      "value": null,
+      "parsed": null
+    },
+    "policy.retry-max": {
+      "value": "0",
+      "parsed": 0
+    }
+  },
+  "missing": [
+    "merge state unknown: no `merged` row in the event log, so nothing is listed as merged or as waiting to merge",
+    "no dispatched rows: in-flight attempts estimated from live leases; an agent spawned that has not yet acquired a lease is not counted, and the bead it was given is still offered",
+    "policy.dispatch-max not set",
+    "policy.merge-lag-max not set"
+  ]
+}
