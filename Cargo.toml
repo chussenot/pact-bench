@@ -1,0 +1,8 @@
+[package]
+name = "pact-bench"
+version = "0.1.0"
+edition = "2021"
+description = "A fixed workload for pact scheduling experiments: small tasks in three classes."
+publish = false
+
+[dependencies]
