@@ -1,6 +1,6 @@
 {
  "workload": "pact-bench",
- "base_commit": "02fc2a1",
+ "base_commit": "c03f73d",
  "verify_common": "cargo test -q && ! cargo build --all-targets 2>&1 | grep -q '^warning'",
  "ids": "pb-c* (chain), pb-i* (independent), pb-s* (shared file): chosen so the chain head sorts first, which makes the t=0 choice the same in both arms of Experiment B",
  "tasks": [
@@ -85,7 +85,7 @@
    "files": [
     "src/text.rs"
    ],
-   "objective": "Append to src/text.rs (two other tasks append to it too; keep your code in one block at the end, with its own test module named as below, and change nothing else in the file): `pub fn word_count(s: &str) -> usize`, counting maximal runs of non-whitespace.",
+   "objective": "In src/text.rs, replace the line `// slot: pb-s01` with your code, as one block with its own test module named as below. Two other tasks fill the other slots: change nothing else in the file, and keep the separator lines. Your code: `pub fn word_count(s: &str) -> usize`, counting maximal runs of non-whitespace.",
    "acceptance": "\"\" is 0, \"  a  b\\tc\\n\" is 3.",
    "test": "text::tests_word_count::counts_words",
    "class": "shared"
@@ -98,7 +98,7 @@
    "files": [
     "src/text.rs"
    ],
-   "objective": "Append to src/text.rs (two other tasks append to it too; keep your code in one block at the end, with its own test module named as below, and change nothing else in the file): `pub fn is_palindrome(s: &str) -> bool`, ignoring case and every non-alphanumeric character.",
+   "objective": "In src/text.rs, replace the line `// slot: pb-s02` with your code, as one block with its own test module named as below. Two other tasks fill the other slots: change nothing else in the file, and keep the separator lines. Your code: `pub fn is_palindrome(s: &str) -> bool`, ignoring case and every non-alphanumeric character.",
    "acceptance": "\"A man, a plan, a canal: Panama\" is true, \"pact\" is false, \"\" is true.",
    "test": "text::tests_palindrome::ignores_case_and_punctuation",
    "class": "shared"
@@ -111,7 +111,7 @@
    "files": [
     "src/text.rs"
    ],
-   "objective": "Append to src/text.rs (two other tasks append to it too; keep your code in one block at the end, with its own test module named as below, and change nothing else in the file): `pub fn caesar(s: &str, shift: i32) -> String`, shifting ASCII letters by `shift` (negative allowed, wrapping), keeping case, leaving everything else unchanged.",
+   "objective": "In src/text.rs, replace the line `// slot: pb-s03` with your code, as one block with its own test module named as below. Two other tasks fill the other slots: change nothing else in the file, and keep the separator lines. Your code: `pub fn caesar(s: &str, shift: i32) -> String`, shifting ASCII letters by `shift` (negative allowed, wrapping), keeping case, leaving everything else unchanged.",
    "acceptance": "caesar(\"Hello, World!\", 3) is \"Khoor, Zruog!\"; caesar(\"abc\", -1) is \"zab\"; shifting by 26 is the identity.",
    "test": "text::tests_caesar::shifts_and_wraps",
    "class": "shared"

@@ -10,10 +10,13 @@ of the work:
 | shared file | `pb-s01`, `pb-s02`, `pb-s03` | three tasks appending to `src/text.rs`: lease contention |
 | independent | `pb-i01` … `pb-i07` | seven tasks with one file each |
 
-The base commit (`harness/tasks.json` → `base_commit`) declares every module
-and leaves each one empty, so a task touches only the files its manifest entry
-lists. `src/text.rs` merges with `merge=union`, so the shared class measures
-lease contention rather than merge conflicts.
+The base commit (`harness/tasks.json` → `base_commit`, tag `workload-v2`)
+declares every module and leaves each one empty, so a task touches only the
+files its manifest entry lists. `src/text.rs` holds one slot line per
+shared-file task, separated by unchanged lines, so git's three-way merge keeps
+all three and the class measures lease contention rather than merge conflicts.
+The first base, `02fc2a1`, used `merge=union` instead, which could interleave
+two appended blocks into code that does not compile (field run `fleet-6di15`).
 
 **Ids.** Each is `pb-` plus three characters, the shortest pact's bead-id
 grammar accepts (`pb-c1` is not an id, and a ledger row naming it carries no
