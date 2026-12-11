@@ -18,6 +18,8 @@
 #              XB_SRC         the pact-bench checkout (default: this repository)
 #              XB_CAP         concurrency cap (default 2; Experiment A varies it)
 #              XB_EXPERIMENT  the `experiment` context value (default xb)
+#              XB_STRUCTURED  beads whose worker writes a structured handoff
+#                             (Experiment D); recorded as arm.<bead> rows
 #              XB_BATCH=1     land every branch that finished since the last pass
 #                             in ONE `pact merge` (fleet-patterns' batch merge)
 set -euo pipefail
@@ -79,6 +81,10 @@ cp "$K/plan.jsonl" "$K/tasks.json" "$OUT/"
   pact context set workload "$WORKLOAD@$BASE"
   pact context set policy.concurrency-cap $CAP
   pact context set policy.retry-max 0
+  # Experiment D: the handoff form is assigned per sender, so per edge.
+  for b in $(jq -r '[.tasks[].depends_on[]] | unique[]' "$K/tasks.json"); do
+    [[ -n ${XB_STRUCTURED+x} ]] && pact context set "arm.$b" "$([[ " $XB_STRUCTURED " == *" $b "* ]] && echo structured || echo free)"
+  done
   pact context set merge-policy "$([[ ${XB_BATCH:-} == 1 ]] && echo batch || echo one-at-a-time)"
 } >/dev/null)
 log start '{arm: $arm, base: $base, stub: $stub}' --arg arm "$ARM" --arg base "$BASE" --arg stub "${STUB:-no}"

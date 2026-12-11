@@ -9,7 +9,9 @@ files=$(t '.files | join(" ")'); test=$(t .test); budget=$(t .budget_usd)
 dependents=$(jq -r --arg b "$b" '[.tasks[] | select(.depends_on | index($b)) | .id] | join(", ")' "$K/tasks.json")
 verify="$(jq -r .verify_common "$K/tasks.json") && cargo test -q -- --exact $test 2>&1 | grep -q '1 passed'"
 handoff="No bead depends on yours."
-[[ -n $dependents ]] && handoff="Beads that depend on yours: $dependents. Before you exit, run: pact handoff $b --confidence high|medium|low --findings \"<the interface they will use, and anything you did not check>\""
+structured=""
+[[ " ${XB_STRUCTURED:-} " == *" $b "* ]] && structured=" --state \"<what is done>\" --evidence \"<what you ran and what it showed>\" --remaining \"<what is left, or nothing>\" --accept \"<how the next agent can check your work>\""
+[[ -n $dependents ]] && handoff="Beads that depend on yours: $dependents. Before you exit, run: pact handoff $b --confidence high|medium|low --findings \"<the interface they will use, and anything you did not check>\"$structured"
 prompt="You are w-$b, one agent of a small pact-coordinated fleet on pact-bench, a small Rust library. Your bead: $b.
 
 Objective: $(t .objective)
