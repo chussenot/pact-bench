@@ -6,16 +6,18 @@ of the work:
 
 | Class | Tasks | What it exercises |
 |---|---|---|
-| chain | `pb-c1` → `pb-c2` → `pb-c3` → `pb-c4` → `pb-c5` | a dependency chain of depth 5: tokenize, parse, eval, show, run |
-| shared file | `pb-s1`, `pb-s2`, `pb-s3` | three tasks appending to `src/text.rs`: lease contention |
-| independent | `pb-i1` … `pb-i7` | seven tasks with one file each |
+| chain | `pb-c01` → `pb-c02` → `pb-c03` → `pb-c04` → `pb-c05` | a dependency chain of depth 5: tokenize, parse, eval, show, run |
+| shared file | `pb-s01`, `pb-s02`, `pb-s03` | three tasks appending to `src/text.rs`: lease contention |
+| independent | `pb-i01` … `pb-i07` | seven tasks with one file each |
 
 The base commit (`harness/tasks.json` → `base_commit`) declares every module
 and leaves each one empty, so a task touches only the files its manifest entry
 lists. `src/text.rs` merges with `merge=union`, so the shared class measures
 lease contention rather than merge conflicts.
 
-**Neutral start.** The ids are chosen so the chain head sorts first. In
+**Ids.** Each is `pb-` plus three characters, the shortest pact's bead-id
+grammar accepts (`pb-c1` is not an id, and a ledger row naming it carries no
+bead). **Neutral start.** The ids are chosen so the chain head sorts first. In
 Experiment B, the baseline's tie-break by id therefore starts the chain head at
 t = 0 like `pact plan next` does, and the arms differ only in what they choose
 after each chain bead lands. With cap 2 and ten non-chain beads ready from the

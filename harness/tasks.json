@@ -5,7 +5,7 @@
  "ids": "pb-c* (chain), pb-i* (independent), pb-s* (shared file): chosen so the chain head sorts first, which makes the t=0 choice the same in both arms of Experiment B",
  "tasks": [
   {
-   "id": "pb-c1",
+   "id": "pb-c01",
    "depends_on": [],
    "est_min": 1.5,
    "budget_usd": 1,
@@ -18,9 +18,9 @@
    "class": "chain"
   },
   {
-   "id": "pb-c2",
+   "id": "pb-c02",
    "depends_on": [
-    "pb-c1"
+    "pb-c01"
    ],
    "est_min": 1.5,
    "budget_usd": 1,
@@ -33,9 +33,9 @@
    "class": "chain"
   },
   {
-   "id": "pb-c3",
+   "id": "pb-c03",
    "depends_on": [
-    "pb-c2"
+    "pb-c02"
    ],
    "est_min": 1.5,
    "budget_usd": 1,
@@ -48,9 +48,9 @@
    "class": "chain"
   },
   {
-   "id": "pb-c4",
+   "id": "pb-c04",
    "depends_on": [
-    "pb-c3"
+    "pb-c03"
    ],
    "est_min": 1.5,
    "budget_usd": 1,
@@ -63,9 +63,9 @@
    "class": "chain"
   },
   {
-   "id": "pb-c5",
+   "id": "pb-c05",
    "depends_on": [
-    "pb-c4"
+    "pb-c04"
    ],
    "est_min": 1.5,
    "budget_usd": 1,
@@ -78,7 +78,7 @@
    "class": "chain"
   },
   {
-   "id": "pb-s1",
+   "id": "pb-s01",
    "depends_on": [],
    "est_min": 1.0,
    "budget_usd": 1,
@@ -91,7 +91,7 @@
    "class": "shared"
   },
   {
-   "id": "pb-s2",
+   "id": "pb-s02",
    "depends_on": [],
    "est_min": 1.0,
    "budget_usd": 1,
@@ -104,7 +104,7 @@
    "class": "shared"
   },
   {
-   "id": "pb-s3",
+   "id": "pb-s03",
    "depends_on": [],
    "est_min": 1.0,
    "budget_usd": 1,
@@ -117,7 +117,7 @@
    "class": "shared"
   },
   {
-   "id": "pb-i1",
+   "id": "pb-i01",
    "depends_on": [],
    "est_min": 1.0,
    "budget_usd": 1,
@@ -130,7 +130,7 @@
    "class": "independent"
   },
   {
-   "id": "pb-i2",
+   "id": "pb-i02",
    "depends_on": [],
    "est_min": 1.0,
    "budget_usd": 1,
@@ -143,7 +143,7 @@
    "class": "independent"
   },
   {
-   "id": "pb-i3",
+   "id": "pb-i03",
    "depends_on": [],
    "est_min": 1.0,
    "budget_usd": 1,
@@ -156,7 +156,7 @@
    "class": "independent"
   },
   {
-   "id": "pb-i4",
+   "id": "pb-i04",
    "depends_on": [],
    "est_min": 1.0,
    "budget_usd": 1,
@@ -169,7 +169,7 @@
    "class": "independent"
   },
   {
-   "id": "pb-i5",
+   "id": "pb-i05",
    "depends_on": [],
    "est_min": 1.0,
    "budget_usd": 1,
@@ -182,7 +182,7 @@
    "class": "independent"
   },
   {
-   "id": "pb-i6",
+   "id": "pb-i06",
    "depends_on": [],
    "est_min": 1.0,
    "budget_usd": 1,
@@ -195,7 +195,7 @@
    "class": "independent"
   },
   {
-   "id": "pb-i7",
+   "id": "pb-i07",
    "depends_on": [],
    "est_min": 1.0,
    "budget_usd": 1,
