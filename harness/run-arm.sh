@@ -18,6 +18,8 @@
 #              XB_SRC         the pact-bench checkout (default: this repository)
 #              XB_CAP         concurrency cap (default 2; Experiment A varies it)
 #              XB_EXPERIMENT  the `experiment` context value (default xb)
+#              XB_BATCH=1     land every branch that finished since the last pass
+#                             in ONE `pact merge` (fleet-patterns' batch merge)
 set -euo pipefail
 
 K=$(cd "$(dirname "$0")" && pwd)
@@ -77,10 +79,11 @@ cp "$K/plan.jsonl" "$K/tasks.json" "$OUT/"
   pact context set workload "$WORKLOAD@$BASE"
   pact context set policy.concurrency-cap $CAP
   pact context set policy.retry-max 0
+  pact context set merge-policy "$([[ ${XB_BATCH:-} == 1 ]] && echo batch || echo one-at-a-time)"
 } >/dev/null)
 log start '{arm: $arm, base: $base, stub: $stub}' --arg arm "$ARM" --arg base "$BASE" --arg stub "${STUB:-no}"
 
-declare -A PID=() T0=()
+declare -A PID=() T0=() CODE=()
 ids=$(jq -r '.tasks[].id' "$K/tasks.json")
 deps() { jq -r --arg b "$1" '.tasks[] | select(.id == $b) | .depends_on[]' "$K/tasks.json"; }
 verify_of() {
@@ -132,12 +135,25 @@ spawn() {
   VER=$((VER + 1))
 }
 
+# merge <bead>...: land one bead, or under XB_BATCH several in one
+# `pact merge` whose verify is every bead's checks joined. Beads whose worker
+# failed or committed nothing are not merged and come out failed.
 merge() {
-  local b=$1 code=$2 v verdict
-  v=$( [[ -n $STUB ]] && echo true || verify_of "$b")
-  if ((code == 0)) && [[ -n $(git -C "$W" log --oneline "xb-main..cc/$b-1" 2>/dev/null) ]]; then
-    (cd "$W" && pact merge "cc/$b-1" --verify "$v") > "$OUT/logs/$b.merge" 2>&1 || true
+  local b v br=() vs=()
+  for b in "$@"; do
+    if ((CODE[$b] == 0)) && [[ -n $(git -C "$W" log --oneline "xb-main..cc/$b-1" 2>/dev/null) ]]; then
+      br+=("cc/$b-1"); vs+=("$( [[ -n $STUB ]] && echo true || verify_of "$b")")
+    fi
+  done
+  if ((${#br[@]})); then
+    v=$(printf '%s && ' "${vs[@]}"); v=${v% && }
+    (cd "$W" && pact merge "${br[@]}" --verify "$v") > "$OUT/logs/$1.merge" 2>&1 || true
   fi
+  for b in "$@"; do merge_one "$b" "${CODE[$b]}"; done
+}
+
+merge_one() {
+  local b=$1 code=$2 verdict
   # The verdict pact recorded, not a reading of its output text.
   verdict=$(jq -r --arg br "cc/$b-1" 'select(.kind == "merged" and any(.merged[]?; .branch == $br)) | .verdict' \
     "$W/.pact/events.jsonl" | tail -1)
@@ -159,13 +175,19 @@ merge() {
 # --- the loop --------------------------------------------------------------------
 START=$(now); n=0; idle_since=""; VER=0; ASKED=-1
 while :; do
+  done_=()
   for b in "${!PID[@]}"; do
     if ! kill -0 "${PID[$b]}" 2>/dev/null; then
       code=0; wait "${PID[$b]}" || code=$?
       unset "PID[$b]"
-      merge "$b" "$code"
+      CODE[$b]=$code; done_+=("$b")
     fi
   done
+  if [[ ${XB_BATCH:-} == 1 ]]; then
+    ((${#done_[@]})) && merge "${done_[@]}"
+  else
+    for b in "${done_[@]}"; do merge "$b"; done
+  fi
   # Ask again only when something changed: a dispatch or a merge.
   while ((${#PID[@]} < CAP)) && ((VER != ASKED)); do
     ASKED=$VER
