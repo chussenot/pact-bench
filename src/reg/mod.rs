@@ -1,4 +1,4 @@
-//! A registry of integer operations. Each `pb-o*` task adds one: the function
+//! A registry of integer operations. Each `pb-a*` task adds one: the function
 //! in its own file, and one line at the end of the list in `ops`. Four tasks
 //! add their line at the same place, from worktrees forked before the others
 //! land: their branches conflict when merged, on purpose.
