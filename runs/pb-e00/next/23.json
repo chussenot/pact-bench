@@ -1,0 +1,64 @@
+{
+  "advisory": true,
+  "candidates": [],
+  "blocked": [],
+  "stalled": [],
+  "in_flight": {
+    "count": 1,
+    "beads": [
+      "pb-a02"
+    ],
+    "source": "live-leases"
+  },
+  "slots": 7,
+  "policy": {
+    "policy.concurrency-cap": {
+      "value": "8",
+      "parsed": 8
+    },
+    "policy.dispatch-max": {
+      "value": null,
+      "parsed": null
+    },
+    "policy.merge-lag-max": {
+      "value": null,
+      "parsed": null
+    },
+    "policy.retry-max": {
+      "value": "3",
+      "parsed": 3
+    }
+  },
+  "missing": [
+    "no dispatched rows: in-flight attempts estimated from live leases; an agent spawned that has not yet acquired a lease is not counted, and the bead it was given is still offered",
+    "policy.dispatch-max not set",
+    "policy.merge-lag-max not set"
+  ],
+  "outside_manifest": [
+    {
+      "bead": "pb-a01",
+      "path": "src/reg/mod.rs",
+      "agent": "w-pb-a01"
+    },
+    {
+      "bead": "pb-a04",
+      "path": "src/reg/mod.rs",
+      "agent": "w-pb-a04"
+    },
+    {
+      "bead": "pb-a02",
+      "path": "src/reg/mod.rs",
+      "agent": "w-pb-a02"
+    },
+    {
+      "bead": "pb-m1a",
+      "path": "src/sem/mix.rs",
+      "agent": "w-pb-m1a"
+    },
+    {
+      "bead": "pb-a03",
+      "path": "src/reg/mod.rs",
+      "agent": "w-pb-a03"
+    }
+  ]
+}

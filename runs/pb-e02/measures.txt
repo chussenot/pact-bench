@@ -1,0 +1,172 @@
+recount friction — /home/chussenot/Documents/chussenot/pb-runs/pb-e02/repo
+  sources  ledger 200 of 208 events in window · messages absent · read receipts absent: read status unknown · transcripts 17 (0 keyed, 17 inferred, 0 unattributed)
+  ledger   bounded-retention · 208 lines (pact keeps the last 4000 once past 5000): pact keeps the last 4000 rows once the file passes 5000 and marks nothing; earlier history may have been removed, and nothing here can show whether it was
+  context  arm=A · experiment=pb-e · merge-policy=one-at-a-time · policy.concurrency-cap=8 · policy.retry-max=3 · run=pb-e02 · worker-sync=before-commit · workload=pact-bench-v3@7e79d90 (in force at the end of the ledger)
+  policy   policy.concurrency-cap=8 · policy.retry-max=3 (declared, not measured)
+
+FLEET EXECUTION (1 run(s), split at 2h00m of ledger silence)
+  run 1  2026-12-15T10:10:33Z → 2026-12-15T10:12:24Z  wall-clock 1m · 13 agents · observed agent-time 7m · peak 8 concurrent
+         last to finish: xb-orch · critical path unavailable: xb-orch
+         merges: 2 reverted, 12 verified (merged rows) · verify time 7.848s · the merge verification command did not pass or did not run for: cc/pb-m1a-1 reverted, cc/pb-m2a-1 reverted
+  agent-time is the sum of each agent's first→last ledger activity: bounds, not continuous work
+
+WAVES AND BEADS (plan.json written 2026-12-15T10:10:25Z; 12 planned, 12 with ledger rows, 0 unplanned, 17 merge(s))
+  wave  beads  start                 span       gap to next  gates
+     1  12/12  2026-12-15T10:10:33Z         1m            —  
+  longest lease windows (first row → close; a lower bound on the work when leases are taken late): pb-a04 1m · pb-a02 1m · pb-a03 46s · pb-m2a 36s · pb-m1a 32s
+  outcomes: 12 verified-merged · 0 merged-unverified · 0 closed-unmerged · 0 abandoned · 0 open
+    estimated, not recorded: closed-unmerged, abandoned, open — the tracker's export (.beads/interactions.jsonl) is absent: a bead closed in the tracker without a handoff counts as open or abandoned here
+  close times: 0 from the tracker (bead-closed), 0 estimated from a handoff, 12 estimated from the last release, 0 with no closure evidence
+
+FRICTION SUMMARY
+  closure       0 of 12 beads in the plan snapshot closed in the tracker · 0 handoff (estimated) · 12 last release (estimated) · 0 no evidence
+                bd records closes in .beads/interactions.jsonl only when BD_AUDIT_ENABLED=1 is set in the environment bd runs in (or `bd config set audit.enabled true`), before the work; enabling it afterwards recovers nothing
+  git           14 commits · 100% with a Pact-Agent trailer · 3 files touched by 2+ attempts (1 concurrently) · 3 re-touch candidates (not rework)
+  tokens        96 requests · 21949 output · 4972592 input (incl. cache) · from 17 of 17 transcripts; each request id once, subagents apart
+  waiting         8 finding(s),    8 occurrence(s) · measured 3m · estimated 0s · 0 of unknown duration
+  tool            1 finding(s),    1 occurrence(s) · measured 0s · estimated 0s · 1 of unknown duration
+  rework          2 finding(s),    2 occurrence(s) · measured 0s · estimated 0s · 2 of unknown duration
+
+TOP FINDINGS
+  1. [CONFIRMED] waiting · lease-wait · measured 47s · 2026-12-15T10:10:34Z
+     w-pb-a04 could not take src/reg/mod.rs for 47s (refused 7×, held by w-pb-a01 with 45m left on its lease), then acquired it
+       · ledger line 18: refused src/reg/mod.rs while w-pb-a01 held it
+       · ledger line 33: refused src/reg/mod.rs while w-pb-a01 held it
+       · ledger line 40: refused src/reg/mod.rs while w-pb-a01 held it
+     why: both ends are ledger rows, so the blocked interval is measured; whether the agent did other work meanwhile is not recorded, so this is time the path was unavailable to it, not time it sat idle
+     cause: task decomposition
+  2. [CONFIRMED] waiting · waited-in-tool · measured 45s · 2026-12-15T10:10:36Z
+     `pact lease acquire src/reg/square.rs src/reg/mod.rs --note "pb-a04: add square op" --wait 20m; echo exit=$?` blocked for 45s
+     attribution: inferred 0.50
+       · f3dba1e6-1cda-44f4-891d-552b97d3970e.jsonl:52: waited Bash `pact lease acquire src/reg/square.rs src/reg/mod.rs --note "pb-a04: add square op" --wait 20m; echo exit=$?`: note: `pact lease acquire src/reg/mod.rs --wait 44m58s` blocks here until w-pb-a01 releases it, without ending your turn. `pact watch add src/reg/mod.rs` instead if you have other work to do first AND…
+     why: a call and its result are both stamped, so this wait is measured; it is the efficient way to wait, and its length is the cost of whatever it waited on
+     cause: unattributed
+  3. [CONFIRMED] waiting · lease-wait · measured 32s · 2026-12-15T10:11:06Z
+     w-pb-a02 could not take src/reg/mod.rs for 32s (refused 6×, held by w-pb-a03 with 45m left on its lease), then acquired it
+       · ledger line 109: refused src/reg/mod.rs while w-pb-a03 held it
+       · ledger line 117: refused src/reg/mod.rs while w-pb-a03 held it
+       · ledger line 122: refused src/reg/mod.rs while w-pb-a03 held it
+     cause: task decomposition
+  4. [CONFIRMED] waiting · lease-wait · measured 31s · 2026-12-15T10:10:34Z
+     w-pb-a03 could not take src/reg/mod.rs for 31s (refused 6×, held by w-pb-a01 with 45m left on its lease), then acquired it
+       · ledger line 15: refused src/reg/mod.rs while w-pb-a01 held it
+       · ledger line 28: refused src/reg/mod.rs while w-pb-a01 held it
+       · ledger line 37: refused src/reg/mod.rs while w-pb-a01 held it
+     cause: task decomposition
+  5. [CONFIRMED] waiting · waited-in-tool · measured 30s · 2026-12-15T10:10:35Z
+     `pact lease acquire src/reg/negate.rs src/reg/mod.rs --note "pb-a03: add negate op" --wait 20m; echo exit=$?` blocked for 30s
+     attribution: inferred 0.50
+       · 5c5f691f-5f25-46b9-acec-7b4e069b1739.jsonl:57: waited Bash `pact lease acquire src/reg/negate.rs src/reg/mod.rs --note "pb-a03: add negate op" --wait 20m; echo exit=$?`: note: `pact lease acquire src/reg/mod.rs --wait 44m59s` blocks here until w-pb-a01 releases it, without ending your turn. `pact watch add src/reg/mod.rs` instead if you have other work to do first AND…
+     cause: unattributed
+  6. [CONFIRMED] waiting · waited-in-tool · measured 30s · 2026-12-15T10:11:08Z
+     `pact lease acquire src/reg/halve.rs src/reg/mod.rs --note "pb-a02: rework, attempt 2" --wait 20m; echo exit=$?` blocked for 30s
+     attribution: inferred 0.50
+       · 77a5e5b6-6470-4dc4-a2a8-97a096eb865a.jsonl:46: waited Bash `pact lease acquire src/reg/halve.rs src/reg/mod.rs --note "pb-a02: rework, attempt 2" --wait 20m; echo exit=$?`: note: `pact lease acquire src/reg/mod.rs --wait 44m58s` blocks here until w-pb-a03 releases it, without ending your turn. `pact watch add src/reg/mod.rs` instead if you have other work to do first AND…
+     cause: unattributed
+  7. [CONFIRMED] waiting · lease-wait · measured 8s · 2026-12-15T10:10:34Z
+     w-pb-a02 could not take src/reg/mod.rs for 8s (refused 4×, held by w-pb-a01 with 45m left on its lease), then acquired it
+       · ledger line 12: refused src/reg/mod.rs while w-pb-a01 held it
+       · ledger line 24: refused src/reg/mod.rs while w-pb-a01 held it
+       · ledger line 32: refused src/reg/mod.rs while w-pb-a01 held it
+     cause: task decomposition
+  8. [CONFIRMED] waiting · lease-wait · measured 5s · 2026-12-15T10:11:46Z
+     w-pb-a04 could not take src/reg/mod.rs for 5s (refused 3×, held by w-pb-a02 with 44m left on its lease), then acquired it
+       · ledger line 179: refused src/reg/mod.rs while w-pb-a02 held it
+       · ledger line 182: refused src/reg/mod.rs while w-pb-a02 held it
+       · ledger line 185: refused src/reg/mod.rs while w-pb-a02 held it
+     cause: task decomposition
+  9. [CONFIRMED] rework · reverted-merge · 2026-12-15T10:11:12Z
+     cc/pb-m1a-1 (pb-m1a) was reverted: the merge verification command failed on the merged result
+       · ledger line 131: reverted: cc/pb-m1a-1 into xb-main (verify 0.68s)
+     why: the branch did not land; the work behind it is waiting on a fix
+     cause: agent behaviour
+  10. [CONFIRMED] rework · reverted-merge · 2026-12-15T10:11:17Z
+     cc/pb-m2a-1 (pb-m2a) was reverted: the merge verification command failed on the merged result
+       · ledger line 140: reverted: cc/pb-m2a-1 into xb-main (verify 0.741s)
+     cause: agent behaviour
+  … 1 more; --json carries every finding with all its evidence
+
+PER AGENT  (ledger: span = first→last row per run, held/blocked measured; transcripts: stretches split at --gap)
+  pb-a01                 no ledger rows in the window
+                         transcripts 1 · tool time 3s (waiting 0s) · unattributed 7s · calls 5 (0 failed) · compactions 0
+  pb-a02                 no ledger rows in the window
+                         transcripts 2 · tool time 42s (waiting 37s) · unattributed 23s · calls 15 (1 failed) · compactions 0
+  pb-a03                 no ledger rows in the window
+                         transcripts 1 · tool time 35s (waiting 30s) · unattributed 5s · calls 11 (0 failed) · compactions 0
+  pb-a04                 no ledger rows in the window
+                         transcripts 3 · tool time 53s (waiting 48s) · unattributed 30s · calls 16 (0 failed) · compactions 0
+  pb-i01                 no ledger rows in the window
+                         transcripts 1 · tool time 2s (waiting 0s) · unattributed 6s · calls 3 (0 failed) · compactions 0
+  pb-i02                 no ledger rows in the window
+                         transcripts 1 · tool time 2s (waiting 0s) · unattributed 10s · calls 5 (0 failed) · compactions 0
+  pb-i03                 no ledger rows in the window
+                         transcripts 1 · tool time 1s (waiting 0s) · unattributed 8s · calls 4 (0 failed) · compactions 0
+  pb-i04                 no ledger rows in the window
+                         transcripts 1 · tool time 1s (waiting 0s) · unattributed 8s · calls 3 (0 failed) · compactions 0
+  pb-m1a                 no ledger rows in the window
+                         transcripts 2 · tool time 8s (waiting 0s) · unattributed 16s · calls 9 (0 failed) · compactions 0
+  pb-m1b                 no ledger rows in the window
+                         transcripts 1 · tool time 4s (waiting 0s) · unattributed 8s · calls 5 (0 failed) · compactions 0
+  pb-m2a                 no ledger rows in the window
+                         transcripts 2 · tool time 5s (waiting 0s) · unattributed 21s · calls 9 (0 failed) · compactions 0
+  pb-m2b                 no ledger rows in the window
+                         transcripts 1 · tool time 2s (waiting 0s) · unattributed 7s · calls 5 (0 failed) · compactions 0
+  w-pb-a01               span     6s · held     6s · blocked     0s · refused   0 · mail out/in 0/0 · notices in 0
+                         no attributed transcript: time inside the span is unknown
+  w-pb-a02               span     1m · held    21s · blocked    40s · refused  10 · mail out/in 0/0 · notices in 0
+                         no attributed transcript: time inside the span is unknown
+  w-pb-a03               span    46s · held    14s · blocked    31s · refused   6 · mail out/in 0/0 · notices in 0
+                         no attributed transcript: time inside the span is unknown
+  w-pb-a04               span     1m · held    25s · blocked    52s · refused  10 · mail out/in 0/0 · notices in 0
+                         no attributed transcript: time inside the span is unknown
+  w-pb-i01               span     6s · held     6s · blocked     0s · refused   0 · mail out/in 0/0 · notices in 0
+                         no attributed transcript: time inside the span is unknown
+  w-pb-i02               span     9s · held     9s · blocked     0s · refused   0 · mail out/in 0/0 · notices in 0
+                         no attributed transcript: time inside the span is unknown
+  w-pb-i03               span     8s · held     8s · blocked     0s · refused   0 · mail out/in 0/0 · notices in 0
+                         no attributed transcript: time inside the span is unknown
+  w-pb-i04               span     6s · held     6s · blocked     0s · refused   0 · mail out/in 0/0 · notices in 0
+                         no attributed transcript: time inside the span is unknown
+  w-pb-m1a               span    32s · held    18s · blocked     0s · refused   0 · mail out/in 0/0 · notices in 0
+                         no attributed transcript: time inside the span is unknown
+  w-pb-m1b               span     9s · held     9s · blocked     0s · refused   0 · mail out/in 0/0 · notices in 0
+                         no attributed transcript: time inside the span is unknown
+  w-pb-m2a               span    36s · held    19s · blocked     0s · refused   0 · mail out/in 0/0 · notices in 0
+                         no attributed transcript: time inside the span is unknown
+  w-pb-m2b               span     8s · held     8s · blocked     0s · refused   0 · mail out/in 0/0 · notices in 0
+                         no attributed transcript: time inside the span is unknown
+  xb-orch                span     1m · held    10s · blocked     0s · refused   0 · mail out/in 0/0 · notices in 0
+                         no attributed transcript: time inside the span is unknown
+
+LANDED BRANCHES (from merge commits; observation only)
+  12 branch(es), 66 pair(s): 8 share a file, 0 share lines, 0 would not merge; 0 identical patch(es); out of declared scope: unknown
+
+RECOMMENDATIONS FOR PACT AND THE FLEET
+  - lease-wait (5 occurrence(s) in 5 finding(s); cause: task decomposition; L0, in 1 of 1 run(s)): two agents needed this path at once: sequence that work in different waves, or split the file; when a wait is unavoidable, `pact lease acquire --wait` blocks in one call instead of repeated refusals
+      a trial would lower policy.concurrency-cap (in force: 8); a hypothesis, not a default
+  - waited-in-tool (3 occurrence(s) in 3 finding(s); cause: unattributed; L0, in 1 of 1 run(s)): look at what held the resource: a recurring long wait on one path is a decomposition problem, not an agent one
+  - reverted-merge (2 occurrence(s) in 2 finding(s); cause: agent behaviour; L0, in 1 of 1 run(s)): fix the branch and merge it again; the verdict row names what failed
+  - tool-failures (1 occurrence(s) in 1 finding(s); cause: unattributed; L0, in 1 of 1 run(s)): failures that name a missing tool, path or permission are environment problems an onboarding check could catch before the agent starts
+
+NOT MEASURABLE FROM THESE INPUTS
+  - model reasoning time: no line records when generation starts or stops
+  - idle time: a gap between transcript lines is unattributed, not idle
+  - task dependencies outside .pact/plan.json and the handoff threads: a dependency nobody wrote down is invisible
+  - read status without receipts: pact keeps .pact/read/ local by default
+  - what an agent did while a lease was refused to it
+  - whether a retried command failed for a transient reason (a lock, the network)
+elapsed_first_start_to_last_verified_merge          111.078 seconds  derived
+time_to_last_verified_merge_from_first_dispatch      119.45 seconds  derived
+verified_merges                                          12 count    observed
+ready_to_first_observed_activity_total                 None seconds  estimated
+critical_path_duration                                 None seconds  estimated
+critical_path_work                                     None seconds  estimated
+critical_path_wait                                     None seconds  estimated
+critical_path_unattributed                             None seconds  estimated
+critical_path_start_delay                              None seconds  estimated
+critical_path_merge_delay                              None seconds  estimated
+merge_delay_total                                    85.604 seconds  estimated
+idle_slot_seconds                                    91.027 seconds  observed
+output_tokens                                         21949 count    derived
+cost_usd                                              3.212 usd      estimated
+failed_or_repeated_verifications                          5 count    observed

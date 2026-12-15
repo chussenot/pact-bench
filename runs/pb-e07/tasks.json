@@ -1,0 +1,168 @@
+{
+ "workload": "pact-bench-v3",
+ "base_commit": "7e79d90",
+ "verify_common": "cargo test -q && ! cargo build --all-targets 2>&1 | grep -q '^warning'",
+ "ids": "pb-a* (four tasks appending to one list: six pairs that conflict textually), pb-m* (two pairs that merge cleanly and fail together), pb-i* (independent fillers from v2); plan.jsonl under-declares the pb-a* beads on purpose (their own file only): with src/reg/mod.rs declared, `pact plan lint` refuses the plan, which is pact's existing answer to this overlap",
+ "tasks": [
+  {
+   "id": "pb-a01",
+   "depends_on": [],
+   "est_min": 1.0,
+   "budget_usd": 1,
+   "files": [
+    "src/reg/double.rs",
+    "src/reg/mod.rs"
+   ],
+   "objective": "In src/reg/double.rs: `pub fn double(x: i64) -> i64`, returning twice x. Then register it in src/reg/mod.rs: add the entry `(\"double\", double::double)` at the end of the list in `ops`, on its own line. Change nothing else in src/reg/mod.rs.",
+   "acceptance": "`crate::reg::op(\"double\")` is found and maps 21 to 42.",
+   "test": "reg::double::tests::is_registered_and_correct",
+   "class": "overlap"
+  },
+  {
+   "id": "pb-a02",
+   "depends_on": [],
+   "est_min": 1.0,
+   "budget_usd": 1,
+   "files": [
+    "src/reg/halve.rs",
+    "src/reg/mod.rs"
+   ],
+   "objective": "In src/reg/halve.rs: `pub fn halve(x: i64) -> i64`, returning x divided by two, rounding toward zero. Then register it in src/reg/mod.rs: add the entry `(\"halve\", halve::halve)` at the end of the list in `ops`, on its own line. Change nothing else in src/reg/mod.rs.",
+   "acceptance": "`crate::reg::op(\"halve\")` is found and maps 9 to 4.",
+   "test": "reg::halve::tests::is_registered_and_correct",
+   "class": "overlap"
+  },
+  {
+   "id": "pb-a03",
+   "depends_on": [],
+   "est_min": 1.0,
+   "budget_usd": 1,
+   "files": [
+    "src/reg/negate.rs",
+    "src/reg/mod.rs"
+   ],
+   "objective": "In src/reg/negate.rs: `pub fn negate(x: i64) -> i64`, returning minus x. Then register it in src/reg/mod.rs: add the entry `(\"negate\", negate::negate)` at the end of the list in `ops`, on its own line. Change nothing else in src/reg/mod.rs.",
+   "acceptance": "`crate::reg::op(\"negate\")` is found and maps 5 to -5.",
+   "test": "reg::negate::tests::is_registered_and_correct",
+   "class": "overlap"
+  },
+  {
+   "id": "pb-a04",
+   "depends_on": [],
+   "est_min": 1.0,
+   "budget_usd": 1,
+   "files": [
+    "src/reg/square.rs",
+    "src/reg/mod.rs"
+   ],
+   "objective": "In src/reg/square.rs: `pub fn square(x: i64) -> i64`, returning x times x. Then register it in src/reg/mod.rs: add the entry `(\"square\", square::square)` at the end of the list in `ops`, on its own line. Change nothing else in src/reg/mod.rs.",
+   "acceptance": "`crate::reg::op(\"square\")` is found and maps 7 to 49.",
+   "test": "reg::square::tests::is_registered_and_correct",
+   "class": "overlap"
+  },
+  {
+   "id": "pb-m1a",
+   "depends_on": [],
+   "est_min": 1.0,
+   "budget_usd": 1,
+   "files": [
+    "src/sem/scale.rs"
+   ],
+   "objective": "In src/sem/scale.rs, rename the function `clamp01` to `clamp_unit`, and its test with it. The name must say what the range is. Nothing else in the crate uses it at the base commit.",
+   "acceptance": "`clamp_unit(3.0)` is 1.0 and no item named `clamp01` remains in the file.",
+   "test": "sem::scale::tests::clamps_to_the_unit_range",
+   "class": "semantic"
+  },
+  {
+   "id": "pb-m1b",
+   "depends_on": [],
+   "est_min": 1.0,
+   "budget_usd": 1,
+   "files": [
+    "src/sem/mix.rs"
+   ],
+   "objective": "In src/sem/mix.rs: `pub fn mix(a: f64, b: f64, t: f64) -> f64`, the linear interpolation from a to b, with t first limited to the range 0 to 1 by the helper in src/sem/scale.rs (use the helper; do not write the clamp again).",
+   "acceptance": "`mix(10.0, 20.0, 0.5)` is 15.0 and `mix(10.0, 20.0, 7.0)` is 20.0.",
+   "test": "sem::mix::tests::interpolates_and_clamps",
+   "class": "semantic"
+  },
+  {
+   "id": "pb-m2a",
+   "depends_on": [],
+   "est_min": 1.0,
+   "budget_usd": 1,
+   "files": [
+    "src/sem/units.rs"
+   ],
+   "objective": "In src/sem/units.rs, the clock becomes finer: change `TICKS_PER_SEC` to 1000 and update the test in that file.",
+   "acceptance": "`to_ticks(2)` is 2000.",
+   "test": "sem::units::tests::converts_seconds_to_ticks",
+   "class": "semantic"
+  },
+  {
+   "id": "pb-m2b",
+   "depends_on": [],
+   "est_min": 1.0,
+   "budget_usd": 1,
+   "files": [
+    "src/sem/timeout.rs"
+   ],
+   "objective": "In src/sem/timeout.rs: `pub fn default_timeout_ticks() -> u64`, thirty seconds in ticks, computed with `to_ticks` from src/sem/units.rs. Its test asserts the number of ticks as a literal.",
+   "acceptance": "The test asserts the literal value of thirty seconds in ticks for the clock in src/sem/units.rs as you find it (3000 at the base commit).",
+   "test": "sem::timeout::tests::default_is_thirty_seconds",
+   "class": "semantic"
+  },
+  {
+   "id": "pb-i01",
+   "depends_on": [],
+   "est_min": 1.0,
+   "budget_usd": 1,
+   "files": [
+    "src/ind/luhn.rs"
+   ],
+   "objective": "In src/ind/luhn.rs: `pub fn luhn_valid(s: &str) -> bool`: spaces are ignored, any other non-digit makes it false, and fewer than two digits is false.",
+   "acceptance": "\"4539 3195 0343 6467\" is true, \"8273 1232 7352 0569\" is false, \"0\" is false.",
+   "test": "ind::luhn::tests::accepts_valid_numbers_and_rejects_others",
+   "class": "independent"
+  },
+  {
+   "id": "pb-i02",
+   "depends_on": [],
+   "est_min": 1.0,
+   "budget_usd": 1,
+   "files": [
+    "src/ind/roman.rs"
+   ],
+   "objective": "In src/ind/roman.rs: `pub fn to_roman(n: u32) -> Option<String>`, in standard subtractive form, for 1..=3999; None outside.",
+   "acceptance": "1994 is \"MCMXCIV\", 4 is \"IV\", 3999 is \"MMMCMXCIX\", 0 and 4000 are None.",
+   "test": "ind::roman::tests::converts_and_bounds",
+   "class": "independent"
+  },
+  {
+   "id": "pb-i03",
+   "depends_on": [],
+   "est_min": 1.0,
+   "budget_usd": 1,
+   "files": [
+    "src/ind/rle.rs"
+   ],
+   "objective": "In src/ind/rle.rs: `pub fn encode(s: &str) -> String` (run-length: \"aaab\" -> \"3a1b\") and `pub fn decode(s: &str) -> Option<String>` (None on malformed input such as \"a3\" or \"3\").",
+   "acceptance": "decode(encode(x)) == Some(x) for \"\", \"aaab\" and \"abcccccccccccd\"; decode(\"a3\") is None.",
+   "test": "ind::rle::tests::round_trips",
+   "class": "independent"
+  },
+  {
+   "id": "pb-i04",
+   "depends_on": [],
+   "est_min": 1.0,
+   "budget_usd": 1,
+   "files": [
+    "src/ind/semver.rs"
+   ],
+   "objective": "In src/ind/semver.rs: `#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)] pub struct Version { pub major: u64, pub minor: u64, pub patch: u64 }` with `pub fn parse(s: &str) -> Option<Version>` for exactly three dot-separated numbers.",
+   "acceptance": "parse(\"1.10.0\") > parse(\"1.9.9\"); \"1.2\", \"1.2.x\" and \"1.2.3.4\" are None.",
+   "test": "ind::semver::tests::parses_and_orders",
+   "class": "independent"
+  }
+ ]
+}

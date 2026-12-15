@@ -1,0 +1,84 @@
+{
+  "advisory": true,
+  "candidates": [
+    {
+      "bead": "pb-m2a",
+      "rank": 1,
+      "ready_since": "2026-12-15T10:10:25.419473461+00:00",
+      "ready_secs": 34,
+      "dependents": 0,
+      "chain": 0,
+      "held": [],
+      "within_cap": true,
+      "reasons": [
+        "no dependencies",
+        "no unlanded dependents",
+        "ready 34s"
+      ],
+      "missing": []
+    },
+    {
+      "bead": "pb-m2b",
+      "rank": 2,
+      "ready_since": "2026-12-15T10:10:25.419473461+00:00",
+      "ready_secs": 34,
+      "dependents": 0,
+      "chain": 0,
+      "held": [],
+      "within_cap": true,
+      "reasons": [
+        "no dependencies",
+        "no unlanded dependents",
+        "ready 34s",
+        "tied with pb-m2a on chain and age: ordered by id"
+      ],
+      "missing": []
+    }
+  ],
+  "blocked": [],
+  "stalled": [],
+  "in_flight": {
+    "count": 2,
+    "beads": [
+      "pb-m1a",
+      "pb-m1b"
+    ],
+    "source": "live-leases"
+  },
+  "slots": 6,
+  "policy": {
+    "policy.concurrency-cap": {
+      "value": "8",
+      "parsed": 8
+    },
+    "policy.dispatch-max": {
+      "value": null,
+      "parsed": null
+    },
+    "policy.merge-lag-max": {
+      "value": null,
+      "parsed": null
+    },
+    "policy.retry-max": {
+      "value": "3",
+      "parsed": 3
+    }
+  },
+  "missing": [
+    "no dispatched rows: in-flight attempts estimated from live leases; an agent spawned that has not yet acquired a lease is not counted, and the bead it was given is still offered",
+    "policy.dispatch-max not set",
+    "policy.merge-lag-max not set"
+  ],
+  "outside_manifest": [
+    {
+      "bead": "pb-a01",
+      "path": "src/reg/mod.rs",
+      "agent": "w-pb-a01"
+    },
+    {
+      "bead": "pb-a02",
+      "path": "src/reg/mod.rs",
+      "agent": "w-pb-a02"
+    }
+  ]
+}

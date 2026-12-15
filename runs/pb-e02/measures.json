@@ -1,0 +1,224 @@
+{
+ "run": "pb-e02",
+ "arm": "A",
+ "measures": {
+  "elapsed_first_start_to_last_verified_merge": {
+   "value": 111.078,
+   "unit": "seconds",
+   "kind": "derived",
+   "sources": [
+    "ledger",
+    "merged-row"
+   ],
+   "coverage": {
+    "observed": 12,
+    "eligible": 12,
+    "population": "workload beads verified-merged"
+   },
+   "limitations": [
+    "start: the first ledger row naming a workload bead, not the agent's spawn (no dispatch row exists, D20)",
+    "a run with fewer than all beads verified ends at its last verified merge: read it with the count beside it"
+   ]
+  },
+  "time_to_last_verified_merge_from_first_dispatch": {
+   "value": 119.45,
+   "unit": "seconds",
+   "kind": "derived",
+   "sources": [
+    "harness-log",
+    "merged-row"
+   ],
+   "coverage": {
+    "observed": 12,
+    "eligible": 12,
+    "population": "workload beads verified-merged"
+   },
+   "limitations": [
+    "the dispatch time is this kit's own log, not a pact row"
+   ]
+  },
+  "verified_merges": {
+   "value": 12,
+   "unit": "count",
+   "kind": "observed",
+   "sources": [
+    "merged-row"
+   ],
+   "coverage": {
+    "observed": 12,
+    "eligible": 12,
+    "population": "workload beads"
+   },
+   "limitations": []
+  },
+  "ready_to_first_observed_activity_total": {
+   "value": null,
+   "unit": "seconds",
+   "kind": "estimated",
+   "sources": [
+    "recount:plan.json",
+    "recount:ledger"
+   ],
+   "coverage": {
+    "observed": 0,
+    "eligible": 12,
+    "population": "workload beads"
+   },
+   "limitations": [
+    "sum over beads of first observed activity minus ready; not a dispatch delay",
+    "a bead whose dependency never landed has no ready time"
+   ]
+  },
+  "critical_path_duration": {
+   "value": null,
+   "unit": "seconds",
+   "kind": "estimated",
+   "sources": [
+    "recount"
+   ],
+   "coverage": null,
+   "limitations": [
+    "recount found no critical path for this run"
+   ]
+  },
+  "critical_path_work": {
+   "value": null,
+   "unit": "seconds",
+   "kind": "estimated",
+   "sources": [
+    "recount"
+   ],
+   "coverage": null,
+   "limitations": [
+    "recount found no critical path for this run"
+   ]
+  },
+  "critical_path_wait": {
+   "value": null,
+   "unit": "seconds",
+   "kind": "estimated",
+   "sources": [
+    "recount"
+   ],
+   "coverage": null,
+   "limitations": [
+    "recount found no critical path for this run"
+   ]
+  },
+  "critical_path_unattributed": {
+   "value": null,
+   "unit": "seconds",
+   "kind": "estimated",
+   "sources": [
+    "recount"
+   ],
+   "coverage": null,
+   "limitations": [
+    "recount found no critical path for this run"
+   ]
+  },
+  "critical_path_start_delay": {
+   "value": null,
+   "unit": "seconds",
+   "kind": "estimated",
+   "sources": [
+    "recount"
+   ],
+   "coverage": null,
+   "limitations": [
+    "recount found no critical path for this run"
+   ]
+  },
+  "critical_path_merge_delay": {
+   "value": null,
+   "unit": "seconds",
+   "kind": "estimated",
+   "sources": [
+    "recount"
+   ],
+   "coverage": null,
+   "limitations": [
+    "recount found no critical path for this run"
+   ]
+  },
+  "merge_delay_total": {
+   "value": 85.604,
+   "unit": "seconds",
+   "kind": "estimated",
+   "sources": [
+    "recount:merged-row",
+    "recount:last-release"
+   ],
+   "coverage": {
+    "observed": 12,
+    "eligible": 12,
+    "population": "workload beads"
+   },
+   "limitations": [
+    "recount's merge lag: merged minus closed (the close estimated from the last release; bd is not used in this pilot)"
+   ]
+  },
+  "idle_slot_seconds": {
+   "value": 91.027,
+   "unit": "seconds",
+   "kind": "observed",
+   "sources": [
+    "harness-log"
+   ],
+   "coverage": null,
+   "limitations": [
+    "slot-seconds during which the harness had a free slot and no startable bead; time a slot sat free while a merge ran is not counted"
+   ]
+  },
+  "output_tokens": {
+   "value": 21949,
+   "unit": "count",
+   "kind": "derived",
+   "sources": [
+    "recount:transcript"
+   ],
+   "coverage": {
+    "observed": 17,
+    "eligible": 17,
+    "population": "transcripts in the window"
+   },
+   "limitations": [
+    "one request per message id, first line kept: a rule checked on Claude Code 2.1.319 to 2.1.341 transcripts (docs/format-notes.md \u00a712) and applied unchecked to any other version",
+    "tokens of agents with no transcript on this machine are not here"
+   ]
+  },
+  "cost_usd": {
+   "value": 3.212,
+   "unit": "usd",
+   "kind": "estimated",
+   "sources": [
+    "claude-code:api_request"
+   ],
+   "coverage": {
+    "observed": 17,
+    "eligible": 12,
+    "population": "worker sessions found in telemetry"
+   },
+   "limitations": [
+    "Claude Code's own cost_usd estimate, not an invoice"
+   ]
+  },
+  "failed_or_repeated_verifications": {
+   "value": 5,
+   "unit": "count",
+   "kind": "observed",
+   "sources": [
+    "harness-log",
+    "merged-row"
+   ],
+   "coverage": {
+    "observed": 12,
+    "eligible": 12,
+    "population": "workload beads"
+   },
+   "limitations": [
+    "retry-max is 0: a failed bead is not retried, and its dependents never start"
+   ]
+  }
+ }
+}
