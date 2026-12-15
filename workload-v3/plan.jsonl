@@ -1,7 +1,7 @@
-{"id": "pb-o01", "wave": 1, "files": ["src/reg/double.rs", "src/reg/mod.rs"], "depends_on": []}
-{"id": "pb-o02", "wave": 1, "files": ["src/reg/halve.rs", "src/reg/mod.rs"], "depends_on": []}
-{"id": "pb-o03", "wave": 1, "files": ["src/reg/negate.rs", "src/reg/mod.rs"], "depends_on": []}
-{"id": "pb-o04", "wave": 1, "files": ["src/reg/square.rs", "src/reg/mod.rs"], "depends_on": []}
+{"id": "pb-a01", "wave": 1, "files": ["src/reg/double.rs"], "depends_on": []}
+{"id": "pb-a02", "wave": 1, "files": ["src/reg/halve.rs"], "depends_on": []}
+{"id": "pb-a03", "wave": 1, "files": ["src/reg/negate.rs"], "depends_on": []}
+{"id": "pb-a04", "wave": 1, "files": ["src/reg/square.rs"], "depends_on": []}
 {"id": "pb-m1a", "wave": 1, "files": ["src/sem/scale.rs"], "depends_on": []}
 {"id": "pb-m1b", "wave": 1, "files": ["src/sem/mix.rs"], "depends_on": []}
 {"id": "pb-m2a", "wave": 1, "files": ["src/sem/units.rs"], "depends_on": []}

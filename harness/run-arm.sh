@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# run-arm.sh <A|B> <run-id> [--stub]
+# run-arm.sh <A|B> <run-id> [--stub|--ref]
 #
 # One run of a pact scheduling experiment on pact-bench, start to finish, with no human and no model
 # in the scheduling loop. Both arms run this same script; they differ in ONE
@@ -20,6 +20,10 @@
 #              XB_EXPERIMENT  the `experiment` context value (default xb)
 #              XB_STRUCTURED  beads whose worker writes a structured handoff
 #                             (Experiment D); recorded as arm.<bead> rows
+#              XB_RETRY_MAX   reworks allowed per bead after a failed landing
+#                             (default 0): the same branch, a new agent
+#              XB_SYNC=1      workers merge the mainline into their branch
+#                             before they commit, if it moved (worker.sh)
 #              XB_BATCH=1     land every branch that finished since the last pass
 #                             in ONE `pact merge` (fleet-patterns' batch merge)
 set -euo pipefail
@@ -48,7 +52,8 @@ log() { jq -cn --arg at "$(now)" --arg ev "$1" "${@:3}" "{at: \$at, event: \$ev}
 
 # --- preflight: refuse anything that would make two runs differ -------------
 [[ $ARM == A || $ARM == B ]] || die "arm must be A or B"
-[[ -z $STUB || $STUB == --stub ]] || die "third argument can only be --stub"
+[[ -z $STUB || $STUB == --stub || $STUB == --ref ]] || die "third argument can only be --stub or --ref"
+RETRY_MAX=${XB_RETRY_MAX:-0}
 "$PACT_BIN" --version | grep -q "^pact $PACT_VERSION" || die "$PACT_BIN is not pact $PACT_VERSION"
 git -C "$XB_SRC" cat-file -e "$BASE^{commit}" 2>/dev/null || die "$XB_SRC has no commit $BASE"
 [[ -e $OUT ]] && die "$OUT exists: a run id is used once"
@@ -80,7 +85,8 @@ cp "$K/plan.jsonl" "$K/tasks.json" "$OUT/"
   pact context set arm "$ARM"
   pact context set workload "$WORKLOAD@$BASE"
   pact context set policy.concurrency-cap $CAP
-  pact context set policy.retry-max 0
+  pact context set policy.retry-max $RETRY_MAX
+  pact context set worker-sync "$([[ ${XB_SYNC:-} == 1 ]] && echo before-commit || echo none)"
   # Experiment D: the handoff form is assigned per sender, so per edge.
   for b in $(jq -r '[.tasks[].depends_on[]] | unique[]' "$K/tasks.json"); do
     [[ -n ${XB_STRUCTURED+x} ]] && pact context set "arm.$b" "$([[ " $XB_STRUCTURED " == *" $b "* ]] && echo structured || echo free)"
@@ -89,7 +95,7 @@ cp "$K/plan.jsonl" "$K/tasks.json" "$OUT/"
 } >/dev/null)
 log start '{arm: $arm, base: $base, stub: $stub}' --arg arm "$ARM" --arg base "$BASE" --arg stub "${STUB:-no}"
 
-declare -A PID=() T0=() CODE=()
+declare -A PID=() T0=() CODE=() ATT=()
 ids=$(jq -r '.tasks[].id' "$K/tasks.json")
 deps() { jq -r --arg b "$1" '.tasks[] | select(.id == $b) | .depends_on[]' "$K/tasks.json"; }
 verify_of() {
@@ -123,9 +129,19 @@ choose() {
   return 0  # nothing startable is an answer, not an error
 }
 
+# spawn <bead> [attempt]: attempt 1 makes the worktree; a rework reuses it.
 spawn() {
-  local b=$1
+  local b=$1 att=${2:-1}
+  ATT[$b]=$att
   echo running > "$OUT/state/$b"
+  if ((att > 1)); then
+    local worker=$K/worker.sh
+    [[ $STUB == --ref ]] && worker=$K/ref-worker.sh
+    CARGO_TARGET_DIR=$OUT/wt-target/$b "$worker" "$b" "$OUT" "$att" > "$OUT/logs/$b.$att.log" 2>&1 &
+    PID[$b]=$!
+    VER=$((VER + 1))
+    return
+  fi
   git -C "$W" worktree add -q -b "cc/$b-1" "$OUT/wt/$b" xb-main
   # One target dir per checkout. cargo judges a path crate fresh by mtimes, so a
   # target shared across checkouts serves one checkout's build to another whose
@@ -134,7 +150,8 @@ spawn() {
   # worker's first build recompiles the crate and reuses every dependency.
   cp -a --reflink=auto "$OUT/target" "$OUT/wt-target/$b"
   local worker=$K/worker.sh
-  [[ -n $STUB ]] && worker=$K/stub-worker.sh
+  [[ $STUB == --stub ]] && worker=$K/stub-worker.sh
+  [[ $STUB == --ref ]] && worker=$K/ref-worker.sh
   CARGO_TARGET_DIR=$OUT/wt-target/$b "$worker" "$b" "$OUT" > "$OUT/logs/$b.log" 2>&1 &
   PID[$b]=$!
   T0[$b]=$(epoch)
@@ -148,7 +165,7 @@ merge() {
   local b v br=() vs=()
   for b in "$@"; do
     if ((CODE[$b] == 0)) && [[ -n $(git -C "$W" log --oneline "xb-main..cc/$b-1" 2>/dev/null) ]]; then
-      br+=("cc/$b-1"); vs+=("$( [[ -n $STUB ]] && echo true || verify_of "$b")")
+      br+=("cc/$b-1"); vs+=("$( [[ $STUB == --stub ]] && echo true || verify_of "$b")")
     fi
   done
   if ((${#br[@]})); then
@@ -167,6 +184,14 @@ merge_one() {
   # pact keeps the merge mutex after a failed verify, for a human to look; this
   # harness records the failure and goes on, so it lets the mutex go.
   [[ $verdict == failed ]] && (cd "$W" && pact lease release ".pact/internal/merge-to-xb-main" >/dev/null 2>&1 || true)
+  log merged '{bead: $b, worker_exit: $c, verdict: $v, attempt: $a}' --arg b "$b" --arg c "$code" --arg v "$verdict" --arg a "${ATT[$b]}"
+  VER=$((VER + 1))
+  # A failed landing is reworked on the same branch while retries remain. The
+  # slot its worker just left is the one the rework takes.
+  if [[ $verdict == failed ]] && ((ATT[$b] <= RETRY_MAX)); then
+    spawn "$b" $((ATT[$b] + 1))
+    return
+  fi
   rm -rf "$OUT/wt-target/$b"  # this bead's build cache, made by spawn()
   if [[ $verdict == verified ]]; then
     echo landed > "$OUT/state/$b"
@@ -174,8 +199,6 @@ merge_one() {
   else
     echo failed > "$OUT/state/$b"
   fi
-  VER=$((VER + 1))
-  log merged '{bead: $b, worker_exit: $c, verdict: $v}' --arg b "$b" --arg c "$code" --arg v "$verdict"
 }
 
 # --- the loop --------------------------------------------------------------------

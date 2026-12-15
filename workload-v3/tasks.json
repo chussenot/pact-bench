@@ -1,11 +1,11 @@
 {
  "workload": "pact-bench-v3",
- "base_commit": "79ceb2e",
+ "base_commit": "7e79d90",
  "verify_common": "cargo test -q && ! cargo build --all-targets 2>&1 | grep -q '^warning'",
- "ids": "pb-o* (four tasks appending to one list: six pairs that conflict textually), pb-m* (two pairs that merge cleanly and fail together), pb-i* (independent fillers from v2)",
+ "ids": "pb-a* (four tasks appending to one list: six pairs that conflict textually), pb-m* (two pairs that merge cleanly and fail together), pb-i* (independent fillers from v2); plan.jsonl under-declares the pb-a* beads on purpose (their own file only): with src/reg/mod.rs declared, `pact plan lint` refuses the plan, which is pact's existing answer to this overlap",
  "tasks": [
   {
-   "id": "pb-o01",
+   "id": "pb-a01",
    "depends_on": [],
    "est_min": 1.0,
    "budget_usd": 1,
@@ -19,7 +19,7 @@
    "class": "overlap"
   },
   {
-   "id": "pb-o02",
+   "id": "pb-a02",
    "depends_on": [],
    "est_min": 1.0,
    "budget_usd": 1,
@@ -33,7 +33,7 @@
    "class": "overlap"
   },
   {
-   "id": "pb-o03",
+   "id": "pb-a03",
    "depends_on": [],
    "est_min": 1.0,
    "budget_usd": 1,
@@ -47,7 +47,7 @@
    "class": "overlap"
   },
   {
-   "id": "pb-o04",
+   "id": "pb-a04",
    "depends_on": [],
    "est_min": 1.0,
    "budget_usd": 1,
